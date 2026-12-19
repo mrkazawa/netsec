@@ -1,0 +1,78 @@
+[project]
+site_name = "Network Security · ISB"
+site_description = "Lesson plan, 16-week plan and assignments of Network Security (ISB02503402), Information Systems, Universitas Ciputra."
+site_author = "Yustus Eko Oktian"
+site_url = "https://mrkazawa.github.io/netsec/"
+copyright = "Network Security ISB02503402 · Information Systems, Universitas Ciputra · 2026-2"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Course" = [
+    { "Lesson plan (RPS)" = "rps.md" },
+    { "16-week plan" = "weeks.md" },
+    { "EHE v2 map" = "ehe.md" },
+    { "Case cards" = "cases.md" },
+    { "Lab and ethics rules" = "ethics.md" },
+  ] },
+  { "Assignments" = [
+    "tasks/index.md",
+    { "AFL-1 · Security Baseline Brief" = "tasks/afl-1.md" },
+    { "AFL-2 · Threat and Risk Analysis" = "tasks/afl-2.md" },
+    { "AFL-3 · Attack Evidence Investigation" = "tasks/afl-3.md" },
+    { "ALP · Secure the Network and Handle an Incident" = "tasks/alp.md" },
+    { "AI use" = "ai.md" },
+  ] },
+  { "OBE and quality" = [
+    { "OBE alignment" = "obe.md" },
+    { "Attainment and improvement" = "attainment.md" },
+    { "Module description" = "module.md" },
+    { "Accreditation evidence" = "accreditation.md" },
+  ] },
+]
+
+extra_css = ["assets/site.css"]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.tracking",
+  "navigation.top",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.sections",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "material/shield-lock-outline"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "white"
+accent = "indigo"
+toggle.icon = "material/weather-night"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "black"
+accent = "indigo"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+toc.toc_depth = 2
+pymdownx.details = {}
+pymdownx.highlight = {}
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tasklist.custom_checkbox = true
