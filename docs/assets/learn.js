@@ -156,7 +156,7 @@
       set(s, `<span class="big">${n.toFixed(1)}</span> <b>${name}</b><br><span class="dim">CVSS:4.0/${Object.entries(v).map(([k, x]) => k + ":" + x).join("/")}/SC:N/SI:N/SA:N</span>`);
     };
     box.append(q("Rate a weakness yourself"), el("div", { class: "bar" }, el("span", { class: "dim" }, "Examples:"), ex.map(([t, c]) => btn(t, () => { c.split(" ").forEach((x, i) => { v[M[i][0]] = x; }); show(); }))));
-    M.forEach(([k, t, o]) => { bs[k] = {}; box.append(el("div", { class: d.bins.length > 4 ? "item many" : "item" }, el("span", {}, t), el("div", { class: "bar" }, o.map(([c, l]) => bs[k][c] = btn(l, () => { v[k] = c; show(); }))))); });
+    M.forEach(([k, t, o]) => { bs[k] = {}; box.append(el("div", { class: "item" }, el("span", {}, t), el("div", { class: "bar" }, o.map(([c, l]) => bs[k][c] = btn(l, () => { v[k] = c; show(); }))))); });
     box.append(s, el("p", { class: "dim" }, "Base score only, without effect on other systems. Calculation: the official CVSS 4.0 code by FIRST."));
     show();
   };
