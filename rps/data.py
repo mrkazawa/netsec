@@ -60,7 +60,6 @@ EHE = {
     11: ("Cloud Computing Threats and Countermeasures", 6, 8),
     12: ("Penetration Testing Fundamentals", 3, 4),
 }
-RANGE = "https://mrkazawa.github.io/uco-ethical-hacking/modules/m%02d/"
 
 AI_GUIDE = ("UC/GUI/REC/18, Guideline for the Use of Generative Artificial Intelligence, "
             "Universitas Ciputra, effective 24 January 2025")
@@ -107,7 +106,7 @@ REFS = [
 ]
 
 TOOLS = [
-    ("[EHE Cyber Range](https://mrkazawa.github.io/uco-ethical-hacking/)", "Quizzes and simulations for each of the 12 EHE modules, in the browser", "Before class"),
+    ("[Exercises](exercises/index.md)", "Simulations, sorting tasks, stories and questions on all 12 EHE modules, in the browser", "Every learning week, before class"),
     ("[CVSS crisis simulation](https://mrkazawa.github.io/cyber/cvss/)", "Practice in rating and ordering vulnerabilities", "Week 5"),
     ("[Practice computer](practice/index.md)", "The student's own virtual machine with Ubuntu, for the ungraded practice tasks", "Every learning week, after class"),
     ("Wireshark", "Reading prepared packet captures", "Weeks 9 to 11"),

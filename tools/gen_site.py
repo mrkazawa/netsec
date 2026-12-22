@@ -15,6 +15,7 @@ from check import run, share, contributions, acts, hours, CRIT  # noqa: E402
 import accred                                                 # noqa: E402
 from viz import lbl, sankey, timeline                         # noqa: E402
 import render                                                 # noqa: E402
+import exercises                                              # noqa: E402
 from scenes import HERO, FIG  # noqa: E402
 import make_files                                             # noqa: E402
 from labs import LABS                                       # noqa: E402
@@ -37,7 +38,7 @@ def L_bloom(n): return lbl(f"bloom b{n}", f"C{n} {BLOOM[n]}")
 def L_wk(n): return lbl("wk", f"Week {n}")
 def L_ehe(n, link=True):
     s = lbl("ref", f"EHE {n}", EHE[n][0])
-    return f"[{s}]({RANGE % n})" if link else s
+    return f"[{s}](exercises/week-{next(w['wk'] for w in WEEKS if n in w['ehe']):02d}.md)" if link else s
 def L_task(m, base=None):
     s = lbl("task alp" if m["name"] == "ALP" else "task", m["name"], m["task"])
     return s if base is None else f"[{s}]({base}{m['slug']}.md)"
@@ -176,13 +177,13 @@ Check the [current exam page](https://cert.eccouncil.org/ethical-hacking-essenti
 
 ## Try it
 
-{render.widget(dict(t="mock", min=120, pass_=70, plan={e: EHE[e][1] for e in EHE}, names={e: EHE[e][0] for e in EHE}, chap={e: f"../week-{wk_of[e]['wk']:02d}/" for e in EHE}, base="../../book/", bank=render.bank(range(1, 17))))}
+{render.widget(dict(t="mock", min=120, pass_=70, plan={e: EHE[e][1] for e in EHE}, names={e: EHE[e][0] for e in EHE}, chap={e: f"../week-{wk_of[e]['wk']:02d}/" for e in EHE}, base="../../book/", bank=render.bank(range(1, 17)) + exercises.bank(range(1, 17))))}
 
 These questions were written for this course from the EHE book. They are not real exam questions.
 
 ## How to prepare
 
-1. Weeks 1 to 14: finish the questions under *Check yourself*, and learn the *Words for the exam*.
+1. Weeks 1 to 14: finish the questions under *Check yourself*, and learn the *Words for the exam*. The [exercises](../exercises/index.md) of each week have more of both.
 2. Weeks 4, 8 and 12: take the review quiz.
 3. Week 16: take a mock exam. Read the pages behind every wrong answer.
 4. Book the real exam when you reach 80% twice.
@@ -205,6 +206,30 @@ The chapters also prepare you for the EHE certificate. When you feel ready, take
 Colours always mean the same. **Red** is the attacker or a danger. **Green** is protection. **Yellow** is data and other things of value. **Blue** is network equipment. The numbers belong to the list beside the drawing.
 
 Weeks 4, 8, 12 and 16 are assessment weeks. They bring no new material, only a review. All businesses, people, messages and log lines are invented.
+""")
+# ------------------------------------------------------------------ exercises
+rows = []
+for wk, r in sorted(exercises.RANGE.items()):
+    w = WEEKS[wk - 1]
+    m = MODULES[w["mod"] - 1]
+    page(f"exercises/week-{wk:02d}.md", exercises.exercise_page(w, m, " ".join([L_sub(m), L_task(m, "../tasks/")] + [L_ehe(e, False) for e in w["ehe"]])))
+    sims = [i for i in r["items"] if i["k"] == "try"]
+    ids = " ".join(i["id"] for i in r["items"])
+    rows.append([str(wk), f"[{w['topic']}](week-{wk:02d}.md)", "<br>".join(f"[{i['t']}](week-{wk:02d}.md#{i['id']})" for i in sims) or "–", f'<span data-count="{ids}">0 of {len(r["items"])}</span>'])
+page("exercises/index.md", f"""
+# Exercises
+
+{sum(len(r["items"]) for r in exercises.RANGE.values())} short exercises in the browser, for before class: simulations, step-by-step pictures, sorting tasks and stories. Each page also has more questions and more words for the EHE exam. No grade.
+
+{table(["Week", "Exercises", "Simulations", "Finished"], rows)}
+
+*Finished* is remembered only in this browser. Your lecturer does not see it.
+
+Everything runs inside the page. The shops, people, passwords and networks are invented, and nothing leaves your computer. The [lab and ethics rules](../ethics.md) still apply: use what you learn here only on systems you own or have written permission for.
+
+Want to work on a real computer? Go to [Practice](../practice/index.md).
+
+<script src="../assets/range/core.js" defer></script>
 """)
 # ------------------------------------------------------------------ practice
 os.makedirs(os.path.join(DOCS, "practice"), exist_ok=True)
@@ -309,6 +334,7 @@ Each module has three learning weeks and one assessment week. There is no graded
 ## Where to go
 
 - [Learn](learn/index.md): one short, illustrated page per week, with a quiz
+- [Exercises](exercises/index.md): short simulations and quizzes in the browser, for before class, no grade
 - [Practice](practice/index.md): one hands-on task per week, on your own practice computer, no grade
 - [Mock exam](learn/exam.md): 75 questions, to prepare for the EHE certificate
 - [Lesson plan (RPS)](rps.md): outcomes, modules, rules and references
@@ -389,7 +415,7 @@ for w in WEEKS:
 
 **Goal:** {w['goal']}
 
-{table(["Before class", "In class", "After class"], [[dots([ch_link(w["wk"])] + w["pre"]), dots(sess), dots([w["after"]] + [f"Practice, no grade: [{x['title']}](practice/{render.slug(x)}.md), {x['min']} minutes" for x in LABS if x["wk"] == w["wk"]])]])}{al}
+{table(["Before class", "In class", "After class"], [[dots([ch_link(w["wk"])] + [p.replace("Exercises of this week", f"[Exercises of this week](exercises/week-{w['wk']:02d}.md)") for p in w["pre"]]), dots(sess), dots([w["after"]] + [f"Practice, no grade: [{x['title']}](practice/{render.slug(x)}.md), {x['min']} minutes" for x in LABS if x["wk"] == w["wk"]])]])}{al}
 """)
 page("weeks.md", f"""
 # 16-week plan
@@ -420,7 +446,7 @@ All 12 modules of Ethical Hacking Essentials v2 are used. They are ordered by th
 
 {table(["EHE module", "Chapter", "Week", "Outcome", "Used in", "Exam share"], [[f"{L_ehe(e)} {EHE[e][0]}", f"[Read](learn/{render.slug(CHAP[wk_of[e]['wk']])}.md)", f"[{wk_of[e]['wk']}](weeks.md#week-{wk_of[e]['wk']})", L_sub(MODULES[wk_of[e]['mod'] - 1]), L_task(MODULES[wk_of[e]['mod'] - 1], "tasks/"), f"{EHE[e][2]}%"] for e in EHE])}
 
-Each chapter is a short version and links to the pages of the [book](book.md). The label of a module opens its exercises in the Cyber Range.
+Each chapter is a short version and links to the pages of the [book](book.md). The label of a module opens its exercises.
 
 *Exam share* is the weight of the module in EC-Council exam 112-52 (75 questions). Passing it after week 16 is a goal of this course. It does not count for the course grade. Practise with the [mock exam](learn/exam.md).
 
@@ -743,13 +769,13 @@ One page with the fields that ASIIN expects in a module handbook.
  ["Content and weight", "<br>".join(f"{m['title']}: {m['weight']}%" for m in MODULES)],
  ["Forms of examination", "<br>".join(f"{m['name']} {m['task']}: week {m['weeks'][1]}, {m['weight']}%" for m in MODULES)],
  ["Module mark", "Weighted average of the four assignments. Mastery at 70. One resubmission per assignment below 70, maximum score 70"],
- ["Media", "EHE v2, EHE Cyber Range, Wireshark, MikroTik lab, e-Learn"],
+ ["Media", "EHE v2, browser exercises, Wireshark, MikroTik lab, e-Learn"],
  ["Reading list", "See [references](rps.md#references)"],
  ["Last amendment", COURSE["revisi"]]])}
 
 ## Workload per phase
 
-{table(["Phase", "Minutes per week", "Hours in 16 weeks"], [["Before class: reading and Cyber Range", HOURS["pre"], f"{HOURS['pre'] * 16 / 60:g}"], ["In class", HOURS["session"], f"{contact:g}"], ["After class: assignment", HOURS["after"], f"{HOURS['after'] * 16 / 60:g}"], ["**Total**", f"**{sum(HOURS.values())}**", f"**{h:g}**"]])}
+{table(["Phase", "Minutes per week", "Hours in 16 weeks"], [["Before class: chapter and exercises", HOURS["pre"], f"{HOURS['pre'] * 16 / 60:g}"], ["In class", HOURS["session"], f"{contact:g}"], ["After class: assignment", HOURS["after"], f"{HOURS['after'] * 16 / 60:g}"], ["**Total**", f"**{sum(HOURS.values())}**", f"**{h:g}**"]])}
 """)
 
 # ------------------------------------------------------------------ accreditation

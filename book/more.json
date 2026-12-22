@@ -1,0 +1,4168 @@
+{
+ "1": {
+  "questions": [
+   {
+    "q": "Which three elements make up the CIA triad?",
+    "o": [
+     "Confidentiality, Integrity, Availability",
+     "Control, Identity, Authorization",
+     "Confidentiality, Identity, Accounting",
+     "Compliance, Integrity, Authentication"
+    ],
+    "why": "CIA = Confidentiality, Integrity and Availability, the core of information security.",
+    "p": 19
+   },
+   {
+    "q": "Which two elements does the book add on top of the CIA triad?",
+    "o": [
+     "Authenticity and Non-repudiation",
+     "Accounting and Authorization",
+     "Accountability and Auditing",
+     "Authentication and Availability"
+    ],
+    "why": "Authenticity (is it genuine?) and Non-repudiation (you cannot deny you did it) extend the triad.",
+    "p": 20
+   },
+   {
+    "q": "Checksums, hashing, digital signatures and version control protect which CIA element?",
+    "o": [
+     "Integrity",
+     "Confidentiality",
+     "Availability",
+     "Authenticity"
+    ],
+    "why": "All of these help you detect that data was changed, which is integrity.",
+    "p": 19
+   },
+   {
+    "q": "Redundancy, backups, load balancing and disaster-recovery plans support which element?",
+    "o": [
+     "Availability",
+     "Confidentiality",
+     "Integrity",
+     "Non-repudiation"
+    ],
+    "why": "They keep systems and data reachable when something fails.",
+    "p": 19
+   },
+   {
+    "q": "In the Security-Functionality-Usability triangle, moving the ball toward security does what?",
+    "o": [
+     "Raises security but lowers functionality and usability",
+     "Raises all three corners",
+     "Raises usability",
+     "Lowers security and raises functionality"
+    ],
+    "why": "It is a trade-off: a ball centered in the triangle means a balance of all three.",
+    "p": 21
+   },
+   {
+    "q": "What is the correct order of AAA?",
+    "o": [
+     "Authentication, Authorization, Accounting",
+     "Authorization, Authentication, Accounting",
+     "Accounting, Authentication, Authorization",
+     "Authentication, Accounting, Authorization"
+    ],
+    "why": "First prove who you are, then get permissions, then your activity is tracked.",
+    "p": 22
+   },
+   {
+    "q": "A fingerprint is which type of authentication factor?",
+    "o": [
+     "Something you are",
+     "Something you know",
+     "Something you have",
+     "Somewhere you are"
+    ],
+    "why": "Biometrics = something you are. Passwords = know. Smart cards and security keys = have.",
+    "p": 22
+   },
+   {
+    "q": "Which AAA protocol separates authentication from authorization and uses a shared secret key?",
+    "o": [
+     "TACACS+",
+     "RADIUS",
+     "Diameter",
+     "Kerberos"
+    ],
+    "why": "TACACS+ splits authentication from authorization and offers stronger encryption than RADIUS.",
+    "p": 24
+   },
+   {
+    "q": "Which AAA protocol was built for LTE and 5G, with capability negotiation and failover?",
+    "o": [
+     "Diameter",
+     "RADIUS",
+     "TACACS+",
+     "LDAP"
+    ],
+    "why": "Diameter is described as the upgraded RADIUS for modern mobile networks.",
+    "p": 24
+   },
+   {
+    "q": "Which firewall type works at the OSI session layer (Layer 5) and verifies TCP/UDP sessions?",
+    "o": [
+     "Circuit-level gateway",
+     "Packet filtering firewall",
+     "Proxy firewall",
+     "Stateful inspection firewall"
+    ],
+    "why": "Circuit-level gateways verify sessions at Layer 5 without inspecting payload content.",
+    "p": 27
+   },
+   {
+    "q": "Which firewall tracks the state of connections, such as the TCP handshake?",
+    "o": [
+     "Stateful inspection",
+     "Packet filtering",
+     "Circuit-level gateway",
+     "WAF"
+    ],
+    "why": "Stateful inspection remembers connection state; plain packet filtering only looks at headers.",
+    "p": 26
+   },
+   {
+    "q": "Which IDPS type is installed on a single host that holds critical data?",
+    "o": [
+     "HIDPS (host-based)",
+     "NIDPS (network-based)",
+     "NAC",
+     "WAF"
+    ],
+    "why": "Host-based IDPS watches one host; network-based sits at a specific point on the network.",
+    "p": 28
+   },
+   {
+    "q": "Firewalls, VPNs and packet filters belong to which Defense in Depth layer?",
+    "o": [
+     "Perimeter security",
+     "Internal network security",
+     "Host security",
+     "Application security"
+    ],
+    "why": "Perimeter security guards the edge between your network and the outside.",
+    "p": 30
+   },
+   {
+    "q": "SSO, secure coding and input validation belong to which layer?",
+    "o": [
+     "Application security",
+     "Host security",
+     "Data security",
+     "Physical security"
+    ],
+    "why": "These controls make the applications themselves harder to abuse.",
+    "p": 30
+   },
+   {
+    "q": "What is Zero Trust's core slogan?",
+    "o": [
+     "Never trust, always verify",
+     "Trust but verify",
+     "Defense in layers",
+     "Trust the perimeter"
+    ],
+    "why": "Zero Trust treats every access request as untrusted until verified.",
+    "p": 31
+   },
+   {
+    "q": "In the Zero Trust steps, which step decides to allow, deny or require MFA?",
+    "o": [
+     "Determine access eligibility",
+     "Access requests",
+     "Visibility and analytics",
+     "Verify every access attempt"
+    ],
+    "why": "Step 3 weighs the context and then allows, denies or asks for MFA.",
+    "p": 32
+   },
+   {
+    "q": "What is the attack formula in the book?",
+    "o": [
+     "Attacks = Motive x Method x Vulnerability",
+     "Attacks = Threat + Asset",
+     "Attacks = Risk x Impact",
+     "Attacks = Vulnerability - Control"
+    ],
+    "why": "An attacker needs a motive, a method and a vulnerability to exploit.",
+    "p": 35
+   },
+   {
+    "q": "Shoulder surfing and dumpster diving are examples of which attack class?",
+    "o": [
+     "Close-in attacks",
+     "Passive attacks",
+     "Distribution attacks",
+     "Active attacks"
+    ],
+    "why": "Close-in attacks rely on physical proximity to the target.",
+    "p": 43
+   },
+   {
+    "q": "DES uses a 64-bit key. How many of those bits actually encrypt?",
+    "o": [
+     "56",
+     "64",
+     "48",
+     "32"
+    ],
+    "why": "DES: 56 bits for encryption plus 8 for error detection, which is one reason it is outdated.",
+    "p": 56
+   },
+   {
+    "q": "AES works on what block size and which key sizes?",
+    "o": [
+     "128-bit blocks; 128, 192 or 256-bit keys",
+     "64-bit blocks; 56, 112 or 168-bit keys",
+     "256-bit blocks; 32 to 448-bit keys",
+     "64-bit blocks; 128-bit keys"
+    ],
+    "why": "AES is the modern symmetric block cipher.",
+    "p": 56
+   },
+   {
+    "q": "Which of these is a stream cipher?",
+    "o": [
+     "RC4",
+     "AES",
+     "DES",
+     "Blowfish"
+    ],
+    "why": "Stream ciphers encrypt a bit or byte at a time; AES, DES and Blowfish are block ciphers.",
+    "p": 56
+   },
+   {
+    "q": "Which asymmetric algorithm uses small keys (about 160-223 bits) and suits mobile and IoT devices?",
+    "o": [
+     "ECC",
+     "RSA",
+     "DSA",
+     "Diffie-Hellman"
+    ],
+    "why": "ECC gives strong security with small keys, which is great for constrained devices.",
+    "p": 58
+   },
+   {
+    "q": "Which algorithm lets two parties exchange a key over an insecure channel but does not authenticate them?",
+    "o": [
+     "Diffie-Hellman",
+     "RSA",
+     "DSA",
+     "Blowfish"
+    ],
+    "why": "Diffie-Hellman is for key exchange only; it lacks authentication.",
+    "p": 58
+   },
+   {
+    "q": "In a digital signature, what does the signer encrypt with the private key?",
+    "o": [
+     "The hash (digest) of the document",
+     "The whole document",
+     "The public key",
+     "The recipient's password"
+    ],
+    "why": "Hash first, then sign the hash; the verifier decrypts it with the signer's public key.",
+    "p": 64
+   },
+   {
+    "q": "Which regulation covers cardholder data from payment cards?",
+    "o": [
+     "PCI DSS",
+     "HIPAA",
+     "FISMA",
+     "SOX"
+    ],
+    "why": "PCI DSS protects debit, credit and prepaid card data and has 12 requirements in 6 goals.",
+    "p": 66
+   },
+   {
+    "q": "What does ISO/IEC 27001:2022 define a framework for?",
+    "o": [
+     "An ISMS",
+     "A payment network",
+     "A privacy regulator",
+     "A hashing standard"
+    ],
+    "why": "It helps organizations establish, run and continually improve their information security management.",
+    "p": 68
+   },
+   {
+    "q": "Which HIPAA rule requires administrative, physical and technical safeguards for ePHI?",
+    "o": [
+     "Security Rule",
+     "Privacy Rule",
+     "Enforcement Rule",
+     "Administrative Simplification"
+    ],
+    "why": "The Security Rule is the one about safeguards for electronic protected health information.",
+    "p": 70
+   },
+   {
+    "q": "SOX was passed in 2002 after which corporate scandals?",
+    "o": [
+     "Enron and WorldCom",
+     "Equifax and Target",
+     "Yahoo and Sony",
+     "Lehman and Madoff"
+    ],
+    "why": "SOX brought tougher financial reporting rules after those accounting frauds.",
+    "p": 72
+   },
+   {
+    "q": "The DMCA safe harbor for online service providers lives in which section?",
+    "o": [
+     "Section 512",
+     "Section 107",
+     "Section 202a",
+     "Section 342.1"
+    ],
+    "why": "Section 512 gives providers safe harbor in exchange for notice-and-takedown.",
+    "p": 76
+   },
+   {
+    "q": "Which GDPR principle makes the controller responsible and calls for DPIAs?",
+    "o": [
+     "Accountability",
+     "Storage limitation",
+     "Accuracy",
+     "Purpose limitation"
+    ],
+    "why": "Accountability is the seventh principle.",
+    "p": 80
+   }
+  ],
+  "terms": [
+   {
+    "t": "InfoSec",
+    "m": "Protecting information and the systems that store or send it from unauthorized access, disclosure, alteration or destruction.",
+    "p": 16
+   },
+   {
+    "t": "CIA triad",
+    "m": "Confidentiality, Integrity and Availability: the three core goals of security.",
+    "p": 19
+   },
+   {
+    "t": "Authenticity",
+    "m": "Assurance that data or a party is genuine. Supported by digital certificates and cryptography.",
+    "p": 20
+   },
+   {
+    "t": "Non-repudiation",
+    "m": "You cannot credibly deny an action you did. Digital signatures and detailed logs support it.",
+    "p": 20
+   },
+   {
+    "t": "AAA",
+    "m": "Authentication, Authorization, Accounting, in that order. Protocols: RADIUS, TACACS+, Diameter.",
+    "p": 24
+   },
+   {
+    "t": "WAF",
+    "m": "Web Application Firewall: works at Layer 7 and blocks malicious HTTP/HTTPS such as SQLi and XSS.",
+    "p": 27
+   },
+   {
+    "t": "IDPS (HIDPS / NIDPS)",
+    "m": "Intrusion detection and prevention. Host-based watches one host; network-based sits at a network point.",
+    "p": 28
+   },
+   {
+    "t": "Honeypot",
+    "m": "A decoy system that lures attackers so defenders can study them and get early warning.",
+    "p": 28
+   },
+   {
+    "t": "NAC",
+    "m": "Network Access Control: only authorized, healthy, compliant devices may connect.",
+    "p": 29
+   },
+   {
+    "t": "Defense in Depth",
+    "m": "Seven layers: policies and awareness, physical, perimeter, internal network, host, application, data.",
+    "p": 30
+   },
+   {
+    "t": "Zero Trust",
+    "m": "Never trust, always verify. Continuous verification, least privilege and assumed breach.",
+    "p": 31
+   },
+   {
+    "t": "Pod slurping",
+    "m": "An insider using a USB device to rapidly copy data off a system.",
+    "p": 43
+   },
+   {
+    "t": "IATF attack classes",
+    "m": "Passive, active, close-in, insider and distribution attacks.",
+    "p": 41
+   },
+   {
+    "t": "Symmetric encryption",
+    "m": "One shared key to encrypt and decrypt. Fast. Examples: AES, DES, 3DES, Blowfish, RC4, ChaCha20.",
+    "p": 56
+   },
+   {
+    "t": "Asymmetric encryption",
+    "m": "A public key encrypts, the matching private key decrypts. Examples: RSA, ECC, DSA, Diffie-Hellman.",
+    "p": 58
+   },
+   {
+    "t": "Hash function",
+    "m": "Turns any input into a fixed-length digest; one-way, collision resistant and puzzle-friendly.",
+    "p": 59
+   },
+   {
+    "t": "PCI DSS",
+    "m": "Security standard for cardholder data with 12 requirements in 6 goals.",
+    "p": 66
+   },
+   {
+    "t": "GDPR",
+    "m": "EU data-protection regulation from 25 May 2018; up to 20 million euros or 4% of global turnover in fines.",
+    "p": 79
+   },
+   {
+    "t": "ISMS",
+    "m": "Information Security Management System, the thing ISO/IEC 27001:2022 describes how to run.",
+    "p": 68
+   }
+  ]
+ },
+ "2": {
+  "questions": [
+   {
+    "q": "What is another name for black hat hackers in the book?",
+    "o": [
+     "Crackers",
+     "Penetration testers",
+     "Script kiddies",
+     "Hacktivists"
+    ],
+    "why": "Black hats are illegal, personal-gain attackers, also called crackers.",
+    "p": 95
+   },
+   {
+    "q": "White hat hackers are also known as?",
+    "o": [
+     "Penetration testers",
+     "Crackers",
+     "Gray hats",
+     "Suicide hackers"
+    ],
+    "why": "White hats work under legal agreements and with the consent of the owners.",
+    "p": 96
+   },
+   {
+    "q": "Which hacker type works both offensively and defensively at different times and helps vendors improve products?",
+    "o": [
+     "Gray hat",
+     "White hat",
+     "Black hat",
+     "Suicide hacker"
+    ],
+    "why": "Gray hats sit between white and black.",
+    "p": 96
+   },
+   {
+    "q": "Which hackers aim to disrupt critical infrastructure for a cause and are not worried about punishment?",
+    "o": [
+     "Suicide hackers",
+     "Cyber terrorists",
+     "Hacktivists",
+     "Script kiddies"
+    ],
+    "why": "They do not fear imprisonment, hence the name.",
+    "p": 96
+   },
+   {
+    "q": "Which hackers rely on existing scripts and tools and prefer quantity over quality?",
+    "o": [
+     "Script kiddies",
+     "Hacker teams",
+     "Industrial spies",
+     "Organized hackers"
+    ],
+    "why": "Script kiddies are unskilled and run other people's tools.",
+    "p": 96
+   },
+   {
+    "q": "Hacking combined with social or political protest, to raise awareness, is done by?",
+    "o": [
+     "Hacktivists",
+     "Cyber terrorists",
+     "State-sponsored hackers",
+     "Criminal syndicates"
+    ],
+    "why": "Hacktivist = hacking + activism.",
+    "p": 96
+   },
+   {
+    "q": "Hackers employed by government agencies for espionage and warfare are called?",
+    "o": [
+     "State-sponsored hackers",
+     "Cyber terrorists",
+     "Industrial spies",
+     "Gray hats"
+    ],
+    "why": "They act on behalf of a government.",
+    "p": 96
+   },
+   {
+    "q": "Which type uses rented devices and crimeware services in structured, hierarchical groups?",
+    "o": [
+     "Organized hackers",
+     "Hacker teams",
+     "Hacktivists",
+     "Script kiddies"
+    ],
+    "why": "Organized hackers have distinct roles and a hierarchy and can stay stealthy for long periods.",
+    "p": 97
+   },
+   {
+    "q": "Who does corporate espionage with APTs and social engineering to steal trade secrets?",
+    "o": [
+     "Industrial spies",
+     "Script kiddies",
+     "Suicide hackers",
+     "Hacktivists"
+    ],
+    "why": "Industrial spies hunt designs, plans and trade secrets.",
+    "p": 97
+   },
+   {
+    "q": "What are ethical-hacker teams called in the book?",
+    "o": [
+     "Tiger Teams",
+     "Blue Teams",
+     "Purple Teams",
+     "Crimson Teams"
+    ],
+    "why": "Tiger Teams do the penetration testing and audits.",
+    "p": 102
+   },
+   {
+    "q": "Which attack should an ethical hacker avoid unless it is explicitly approved?",
+    "o": [
+     "Denial of Service",
+     "Port scanning",
+     "Footprinting",
+     "Whois lookup"
+    ],
+    "why": "DoS can take down the client's production systems.",
+    "p": 103
+   },
+   {
+    "q": "What does CVSS stand for, and what is it used for?",
+    "o": [
+     "Common Vulnerability Scoring System; prioritizing vulnerabilities",
+     "Common Vulnerability Security Standard; patching",
+     "Critical Vulnerability Scan Service; sniffing",
+     "Centralized Vulnerability Scoring Suite; logging"
+    ],
+    "why": "Vulnerability scanners use CVSS scores to rank what to fix first.",
+    "p": 112
+   },
+   {
+    "q": "Which tools do attackers use to modify or delete logs while clearing tracks?",
+    "o": [
+     "PsTools, Netcat, Trojans",
+     "Wireshark, Nmap, Snort",
+     "Burp Suite, ZAP",
+     "Nessus, OpenVAS"
+    ],
+    "why": "The book names PsTools, Netcat and Trojans for hiding evidence.",
+    "p": 115
+   },
+   {
+    "q": "What does TTP stand for?",
+    "o": [
+     "Tactics, Techniques, and Procedures",
+     "Threats, Tools, Protocols",
+     "Targets, Techniques, Payloads",
+     "Tactics, Tools, Policies"
+    ],
+    "why": "Tactics are stages, techniques are methods, procedures are specific action series.",
+    "p": 118
+   },
+   {
+    "q": "Which adversary behavior is detected by analyzing malicious DNS requests and payloads?",
+    "o": [
+     "DNS tunneling",
+     "Web shell",
+     "Data staging",
+     "Use of PowerShell"
+    ],
+    "why": "Tunneling data inside DNS shows up in strange DNS traffic.",
+    "p": 121
+   },
+   {
+    "q": "Which adversary behavior is spotted in server access/error logs and suspicious encoded strings?",
+    "o": [
+     "Use of a web shell",
+     "DNS tunneling",
+     "HTTP user agent change",
+     "Data staging"
+    ],
+    "why": "Web shells leave traces in web server logs.",
+    "p": 121
+   },
+   {
+    "q": "Registry key changes, DLL injections and mutex objects belong to which IoC category?",
+    "o": [
+     "Host-based indicators",
+     "Email indicators",
+     "Network indicators",
+     "File-based indicators"
+    ],
+    "why": "They are traces on the compromised host.",
+    "p": 123
+   },
+   {
+    "q": "Who developed the Cyber Kill Chain?",
+    "o": [
+     "Lockheed Martin",
+     "MITRE",
+     "NIST",
+     "EC-Council"
+    ],
+    "why": "The Kill Chain has seven stages.",
+    "p": 125
+   },
+   {
+    "q": "Which stage measures how effective a target's defenses are by whether the intrusion attempt is blocked?",
+    "o": [
+     "Delivery",
+     "Reconnaissance",
+     "Installation",
+     "Actions on objectives"
+    ],
+    "why": "Watering hole attacks are part of Delivery too.",
+    "p": 129
+   },
+   {
+    "q": "What does MITRE ATT&CK stand for?",
+    "o": [
+     "Adversarial Tactics, Techniques, and Common Knowledge",
+     "Advanced Threat Tracking and Control Kit",
+     "Attack Tactics, Tools, and Counter Knowledge",
+     "Adversary Threat Techniques and Common Kill-chain"
+    ],
+    "why": "It is a knowledge base of real-world attacker behavior.",
+    "p": 133
+   },
+   {
+    "q": "How many tactics does the Enterprise matrix list in the book?",
+    "o": [
+     "14",
+     "7",
+     "12",
+     "20"
+    ],
+    "why": "The Mobile and ICS matrices list 12 each.",
+    "p": 136
+   },
+   {
+    "q": "In ATT&CK, what does a technique correspond to in the matrix?",
+    "o": [
+     "Each cell",
+     "Each column",
+     "The whole matrix",
+     "A threat group"
+    ],
+    "why": "Tactics are the columns (the why or what), techniques are cells (the how).",
+    "p": 134
+   },
+   {
+    "q": "Which framework is described as linear and rigid?",
+    "o": [
+     "Cyber Kill Chain",
+     "MITRE ATT&CK",
+     "STIX",
+     "CVSS"
+    ],
+    "why": "ATT&CK is detailed and adaptable; the Kill Chain is a linear beginner-friendly model.",
+    "p": 139
+   },
+   {
+    "q": "What are the four benefits of AI-driven ethical hacking in the book?",
+    "o": [
+     "Efficiency, accuracy, scalability, cost-effectiveness",
+     "Anonymity, speed, stealth, persistence",
+     "Confidentiality, integrity, availability, accounting",
+     "Speed, secrecy, legality, privacy"
+    ],
+    "why": "AI tools such as ShellGPT or PentestGPT help testers work faster, but a human stays in charge.",
+    "p": 106
+   }
+  ],
+  "terms": [
+   {
+    "t": "Ethical hacking",
+    "m": "Using hacking skills with the owner's explicit permission to find and report weaknesses.",
+    "p": 99
+   },
+   {
+    "t": "Black hat / cracker",
+    "m": "Hacker who acts illegally for personal gain.",
+    "p": 95
+   },
+   {
+    "t": "White hat",
+    "m": "Penetration tester acting legally under agreements and with the owner's consent.",
+    "p": 96
+   },
+   {
+    "t": "Gray hat",
+    "m": "Sometimes offensive, sometimes defensive; may help vendors improve products.",
+    "p": 96
+   },
+   {
+    "t": "Hacktivist",
+    "m": "Hacks to promote a social or political cause.",
+    "p": 96
+   },
+   {
+    "t": "Tiger Team",
+    "m": "A team of ethical hackers doing penetration tests and audits.",
+    "p": 102
+   },
+   {
+    "t": "NDA",
+    "m": "Non-Disclosure Agreement: keeps the client's findings and data confidential.",
+    "p": 103
+   },
+   {
+    "t": "Enumeration",
+    "m": "Extracting valid usernames, machine names and similar details from a target.",
+    "p": 111
+   },
+   {
+    "t": "CVSS",
+    "m": "Common Vulnerability Scoring System, used to rank vulnerabilities by severity.",
+    "p": 112
+   },
+   {
+    "t": "TTPs",
+    "m": "Tactics, Techniques and Procedures: how attackers operate in stages, by methods, in specific steps.",
+    "p": 117
+   },
+   {
+    "t": "IoC",
+    "m": "Indicator of Compromise: a clue or artifact showing an intrusion. Types: atomic, computed, behavioral.",
+    "p": 122
+   },
+   {
+    "t": "Cyber Kill Chain",
+    "m": "Lockheed Martin's seven stages from reconnaissance to actions on objectives.",
+    "p": 125
+   },
+   {
+    "t": "Weaponization",
+    "m": "Kill Chain stage where an exploit and a backdoor are bundled into a payload.",
+    "p": 126
+   },
+   {
+    "t": "MITRE ATT&CK",
+    "m": "Knowledge base of attacker tactics (columns) and techniques (cells) from real-world observation.",
+    "p": 133
+   }
+  ]
+ },
+ "3": {
+  "questions": [
+   {
+    "q": "Which malware component is a carrier that already contains the malware and does not need to fetch it?",
+    "o": [
+     "Dropper",
+     "Downloader",
+     "Injector",
+     "Packer"
+    ],
+    "why": "A dropper has the malware embedded; a downloader fetches it from the internet.",
+    "p": 154
+   },
+   {
+    "q": "Which component encrypts or obfuscates malware to evade antivirus and signature detection?",
+    "o": [
+     "Crypter",
+     "Injector",
+     "Payload",
+     "Exploit"
+    ],
+    "why": "Crypters help malware slip past signature-based scanners.",
+    "p": 154
+   },
+   {
+    "q": "What does UPX stand for, and what component is it an example of?",
+    "o": [
+     "Ultimate Packer for Executables; a packer",
+     "Universal Payload Exchange; an injector",
+     "Unified Protocol Extender; a crypter",
+     "Ultimate Payload for Exploits; a dropper"
+    ],
+    "why": "Packers compress and/or encrypt an executable.",
+    "p": 155
+   },
+   {
+    "q": "Which component inserts malicious code into the memory of legitimate processes?",
+    "o": [
+     "Injector",
+     "Packer",
+     "Downloader",
+     "Obfuscator"
+    ],
+    "why": "For example, injecting a malicious DLL into a browser.",
+    "p": 155
+   },
+   {
+    "q": "Which early-2000s worm infected adjacent IP addresses in sequence?",
+    "o": [
+     "Blaster",
+     "SQL Slammer",
+     "Mirai",
+     "NoaBot"
+    ],
+    "why": "Blaster is the book's example of network propagation.",
+    "p": 149
+   },
+   {
+    "q": "Which web distribution technique uses keyword stuffing and doorway pages?",
+    "o": [
+     "Black-hat SEO",
+     "Malvertising",
+     "Clickjacking",
+     "Drive-by downloads"
+    ],
+    "why": "Black-hat SEO pushes malicious pages up the search results.",
+    "p": 151
+   },
+   {
+    "q": "Malware installed just by loading a compromised page is called?",
+    "o": [
+     "Drive-by download",
+     "Spear-phishing",
+     "Clickjacking",
+     "Dropper"
+    ],
+    "why": "No click on a download link is needed.",
+    "p": 152
+   },
+   {
+    "q": "Which Trojan type bypasses authentication and is installed without the user's knowledge (for example Poison Ivy)?",
+    "o": [
+     "Backdoor Trojan",
+     "RAT",
+     "Rootkit Trojan",
+     "Defacement Trojan"
+    ],
+    "why": "Backdoor Trojans bypass authentication, IDS and firewalls.",
+    "p": 167
+   },
+   {
+    "q": "Zeus and Dridex are examples of which Trojan type?",
+    "o": [
+     "E-banking Trojan",
+     "Point-of-sale Trojan",
+     "Mobile Trojan",
+     "Botnet Trojan"
+    ],
+    "why": "E-banking Trojans intercept account information before it is encrypted.",
+    "p": 167
+   },
+   {
+    "q": "Alina is an example of which Trojan type?",
+    "o": [
+     "Point-of-sale Trojan",
+     "E-banking Trojan",
+     "IoT Trojan",
+     "Destructive Trojan"
+    ],
+    "why": "POS Trojans scrape card data from memory at card readers.",
+    "p": 168
+   },
+   {
+    "q": "Shamoon is an example of which Trojan type?",
+    "o": [
+     "Destructive Trojan",
+     "Security software disabler",
+     "Botnet Trojan",
+     "RAT"
+    ],
+    "why": "It destroys data rather than stealing it.",
+    "p": 169
+   },
+   {
+    "q": "How many stages does the virus lifecycle have, and which is first?",
+    "o": [
+     "Six; Design",
+     "Five; Replication",
+     "Seven; Launch",
+     "Four; Detection"
+    ],
+    "why": "Design, Replication, Launch, Detection, Incorporation, Execution of the damage routine.",
+    "p": 177
+   },
+   {
+    "q": "Which virus targets the MBR and loads before the operating system?",
+    "o": [
+     "Boot sector virus",
+     "File infector",
+     "Macro virus",
+     "Cluster virus"
+    ],
+    "why": "The CIH 'Chernobyl' virus is a boot-sector example.",
+    "p": 181
+   },
+   {
+    "q": "VBS.LoveLetter (ILOVEYOU) is an example of which virus type?",
+    "o": [
+     "File extension virus",
+     "Armored virus",
+     "Shell virus",
+     "Stealth virus"
+    ],
+    "why": "It abuses double file extensions, like BAD.TXT.VBS.",
+    "p": 183
+   },
+   {
+    "q": "Which virus type fills unused space inside a file so its size does not change (e.g. Lehigh)?",
+    "o": [
+     "Cavity virus",
+     "Add-on virus",
+     "Intrusive virus",
+     "Sparse infector"
+    ],
+    "why": "No size change means it is harder to notice.",
+    "p": 184
+   },
+   {
+    "q": "What does TSR stand for in virus types?",
+    "o": [
+     "Terminate-and-Stay-Resident",
+     "Trojan-Spyware-Rootkit",
+     "Targeted Stealth Replicator",
+     "Trigger-Start-Run"
+    ],
+    "why": "A TSR virus stays in RAM after its host program ends.",
+    "p": 185
+   },
+   {
+    "q": "Which two algorithms does ransomware commonly use for encryption (per the book)?",
+    "o": [
+     "AES or RSA",
+     "DES or MD5",
+     "Blowfish",
+     "ROT13"
+    ],
+    "why": "LockBit specifically uses AES-256 for files and RSA-2048 for the AES key.",
+    "p": 193
+   },
+   {
+    "q": "Which ransomware type locks the device without encrypting files?",
+    "o": [
+     "Locker ransomware",
+     "Crypto ransomware",
+     "Leakware",
+     "RaaS"
+    ],
+    "why": "Crypto ransomware encrypts files instead.",
+    "p": 192
+   },
+   {
+    "q": "LockBit operates under which business model?",
+    "o": [
+     "Ransomware-as-a-Service",
+     "Wiper-as-a-Service",
+     "Adware-as-a-Service",
+     "Botnet-as-a-Service"
+    ],
+    "why": "Developers lease it to affiliates and share the profits.",
+    "p": 193
+   },
+   {
+    "q": "Which is the correct four-step worm process?",
+    "o": [
+     "Exploitation, Replication, Payload execution, Propagation",
+     "Delivery, Execution, Persistence, Exfiltration",
+     "Scan, Infect, Hide, Destroy",
+     "Download, Install, Run, Spread"
+    ],
+    "why": "Then the cycle repeats on new hosts.",
+    "p": 195
+   },
+   {
+    "q": "Which worm used the EternalBlue exploit and the DoublePulsar backdoor?",
+    "o": [
+     "Beapy",
+     "NoaBot",
+     "P2PInfect",
+     "Bondat"
+    ],
+    "why": "Beapy also mined Monero.",
+    "p": 196
+   },
+   {
+    "q": "P2PInfect spreads by exploiting what?",
+    "o": [
+     "Weak SSH passwords",
+     "SMB signing",
+     "Open RDP",
+     "Weak Wi-Fi keys"
+    ],
+    "why": "NoaBot targets Linux and leverages the Mirai framework.",
+    "p": 195
+   },
+   {
+    "q": "Which rootkit type survives an OS reinstall by infecting the MBR or UEFI?",
+    "o": [
+     "Bootkit",
+     "User-mode rootkit",
+     "Memory rootkit",
+     "Kernel-mode rootkit"
+    ],
+    "why": "Alureon TDL-4 and TrickBoot are examples.",
+    "p": 201
+   },
+   {
+    "q": "Which rootkit type is easier to detect than kernel-mode ones?",
+    "o": [
+     "User-mode rootkit",
+     "Hypervisor rootkit",
+     "Firmware rootkit",
+     "Bootkit"
+    ],
+    "why": "Kernel and firmware levels are deeper and harder to see.",
+    "p": 200
+   },
+   {
+    "q": "Blue Pill and SubVirt are which rootkit type?",
+    "o": [
+     "Hypervisor rootkits",
+     "Firmware rootkits",
+     "Memory rootkits",
+     "User-mode rootkits"
+    ],
+    "why": "LoJax and MoonBounce are firmware rootkits.",
+    "p": 201
+   },
+   {
+    "q": "A memory (RAM) rootkit disappears when?",
+    "o": [
+     "The system reboots",
+     "An antivirus scan runs",
+     "Only when the OS is reinstalled",
+     "Never"
+    ],
+    "why": "RAM is volatile.",
+    "p": 201
+   },
+   {
+    "q": "Which are the five PUA types in the book?",
+    "o": [
+     "Adware, Torrent, Marketing, Cryptomining, Dialers",
+     "Adware, Ransomware, Worms, Rootkits, Wipers",
+     "Spyware, Keylogger, Botnet, Wiper, Fileless",
+     "Adware, Trojan, Virus, Worm, Dialer"
+    ],
+    "why": "Dialers make unauthorized phone calls that can run up bills.",
+    "p": 203
+   },
+   {
+    "q": "Adware that collects data without permission becomes what?",
+    "o": [
+     "Spyware",
+     "Ransomware",
+     "Grayware",
+     "Scareware"
+    ],
+    "why": "Legitimate adware asks for permission first.",
+    "p": 204
+   },
+   {
+    "q": "In a botnet, what are the infected machines called and who controls them?",
+    "o": [
+     "Bots or zombies; the botmaster",
+     "Drones; the sysadmin",
+     "Agents; the root user",
+     "Nodes; the operator"
+    ],
+    "why": "They connect to the command-and-control center and wait for orders.",
+    "p": 167
+   },
+   {
+    "q": "A botnet attack on IRC chat networks is also called?",
+    "o": [
+     "Clone attacks",
+     "Replay attacks",
+     "Hollow attacks",
+     "Smurf attacks"
+    ],
+    "why": "Botnets have ten uses in the book, from DDoS to click fraud.",
+    "p": 212
+   },
+   {
+    "q": "What are the four reasons for wiper malware in the book?",
+    "o": [
+     "Financial gain, destruction of evidence, sabotage, cyberwarfare",
+     "Espionage, advertising, mining, phishing",
+     "Mining, spam, botnet, ransom",
+     "Persistence, privilege escalation, lateral movement, exfiltration"
+    ],
+    "why": "Wipers can also pose as ransomware, with decryption keys that do not exist.",
+    "p": 213
+   },
+   {
+    "q": "Where does fileless malware primarily reside?",
+    "o": [
+     "In RAM (volatile memory)",
+     "In the boot sector",
+     "In hard-drive files",
+     "On USB drives"
+    ],
+    "why": "That is why it is also called non-malware.",
+    "p": 214
+   }
+  ],
+  "terms": [
+   {
+    "t": "Malware",
+    "m": "Software intentionally designed to harm a computer, server, client or network.",
+    "p": 145
+   },
+   {
+    "t": "Crypter",
+    "m": "Encrypts or obfuscates malware so antivirus signatures do not match.",
+    "p": 154
+   },
+   {
+    "t": "Injector",
+    "m": "Inserts malicious code into the memory of a legitimate process.",
+    "p": 155
+   },
+   {
+    "t": "Packer (UPX)",
+    "m": "Compresses or encrypts an executable. UPX = Ultimate Packer for Executables.",
+    "p": 155
+   },
+   {
+    "t": "Trojan",
+    "m": "Malware disguised as legitimate software. It does not self-replicate and relies on social engineering.",
+    "p": 158
+   },
+   {
+    "t": "RAT",
+    "m": "Remote Access Trojan: gives the attacker remote control, with a server component listening on a port.",
+    "p": 166
+   },
+   {
+    "t": "Boot sector virus",
+    "m": "Infects the MBR or boot sector so it loads before the OS.",
+    "p": 181
+   },
+   {
+    "t": "Ransomware",
+    "m": "Encrypts files or locks a system and demands payment, usually in cryptocurrency.",
+    "p": 189
+   },
+   {
+    "t": "RaaS",
+    "m": "Ransomware-as-a-Service: developers lease ransomware to affiliates and share profits.",
+    "p": 193
+   },
+   {
+    "t": "Worm",
+    "m": "Standalone malware that spreads across networks by itself: exploit, replicate, execute payload, propagate.",
+    "p": 195
+   },
+   {
+    "t": "Bootkit",
+    "m": "A rootkit in the MBR or UEFI that survives an OS reinstall.",
+    "p": 200
+   },
+   {
+    "t": "Spyware",
+    "m": "Secretly records user activity and sends it to the attacker.",
+    "p": 205
+   },
+   {
+    "t": "Keylogger",
+    "m": "Records keystrokes before encryption, in software or hardware.",
+    "p": 208
+   },
+   {
+    "t": "Botnet",
+    "m": "A group of compromised machines (bots or zombies) controlled by a botmaster via a C&C center.",
+    "p": 211
+   },
+   {
+    "t": "Wiper",
+    "m": "Malware that permanently destroys data: for gain, hiding evidence, sabotage or cyberwarfare.",
+    "p": 213
+   },
+   {
+    "t": "Fileless malware",
+    "m": "Lives in RAM and abuses tools like PowerShell and WMI (living off the land).",
+    "p": 215
+   },
+   {
+    "t": "Malvertising",
+    "m": "Malicious ads served through ad networks to push malware.",
+    "p": 152
+   }
+  ]
+ },
+ "4": {
+  "questions": [
+   {
+    "q": "Which of these are active reconnaissance activities?",
+    "o": [
+     "DNS interrogation, social engineering, port scanning, user service enumeration",
+     "OSINT gathering, paid databases, partner intelligence sharing",
+     "Reading archived web pages and social media",
+     "Searching public Google results"
+    ],
+    "why": "Active recon interacts directly with the target, so the target may notice and traces may be left.",
+    "p": 236
+   },
+   {
+    "q": "What are the three reconnaissance techniques?",
+    "o": [
+     "Footprinting, scanning, enumeration",
+     "Sniffing, spoofing, hijacking",
+     "Gaining, maintaining, covering",
+     "Passive, active, hybrid"
+    ],
+    "why": "Footprinting, scanning and enumeration are the three techniques of the reconnaissance phase.",
+    "p": 237
+   },
+   {
+    "q": "How many control flags does TCP have, and how big is each?",
+    "o": [
+     "Six flags, 1 bit each",
+     "Eight flags, 1 byte each",
+     "Four flags, 2 bits each",
+     "Six flags, 1 byte each"
+    ],
+    "why": "The six TCP control flags are one bit each, six bits in total.",
+    "p": 240
+   },
+   {
+    "q": "Which four flags establish, maintain and terminate connections?",
+    "o": [
+     "SYN, ACK, FIN, RST",
+     "SYN, PSH, URG, FIN",
+     "ACK, PSH, URG, RST",
+     "SYN, ACK, PSH, FIN"
+    ],
+    "why": "PSH and URG are the other two; they carry additional instructions.",
+    "p": 241
+   },
+   {
+    "q": "Which flag tells the receiver to hand data to the application without waiting for the buffer to fill?",
+    "o": [
+     "PSH",
+     "URG",
+     "ACK",
+     "SYN"
+    ],
+    "why": "PSH (Push) is used for real-time communication.",
+    "p": 241
+   },
+   {
+    "q": "A SYN scan gets a SYN-ACK back from a port. What does that mean?",
+    "o": [
+     "The port is open",
+     "The port is closed",
+     "The port is filtered by a firewall",
+     "The host is offline"
+    ],
+    "why": "Per the book: SYN-ACK means open, RST means closed.",
+    "p": 241
+   },
+   {
+    "q": "Which Nmap option runs service version discovery?",
+    "o": [
+     "-sV",
+     "-O",
+     "-sn",
+     "-sS"
+    ],
+    "why": "-sV detects service versions. (One sentence in the book mixes this up with -O.)",
+    "p": 265
+   },
+   {
+    "q": "Which Nmap option performs OS discovery (OS fingerprinting)?",
+    "o": [
+     "-O",
+     "-sV",
+     "-sT",
+     "-v"
+    ],
+    "why": "-O is for OS detection, even though one sentence in the book mixes it up with service versions.",
+    "p": 266
+   },
+   {
+    "q": "Which Nmap flag is the TCP connect (full open) scan?",
+    "o": [
+     "-sT",
+     "-sS",
+     "-sX",
+     "-sN"
+    ],
+    "why": "-sT completes the full connection; -sS is the half-open scan.",
+    "p": 264
+   },
+   {
+    "q": "Which option pair performs an ARP ping scan for host discovery?",
+    "o": [
+     "-sn -PR",
+     "-sn -PE",
+     "-sn -PU",
+     "-sn -PO"
+    ],
+    "why": "-PE is ICMP, -PR is ARP, -PU is UDP, -PS is TCP and -PO is IP protocol.",
+    "p": 263
+   },
+   {
+    "q": "Which Google operator limits results to one domain?",
+    "o": [
+     "site:",
+     "inurl:",
+     "link:",
+     "related:"
+    ],
+    "why": "site: restricts results to the given site.",
+    "p": 248
+   },
+   {
+    "q": "Which Google operator shows the cached copy of a page?",
+    "o": [
+     "cache:",
+     "info:",
+     "link:",
+     "source:"
+    ],
+    "why": "cache: returns Google's stored copy of the page.",
+    "p": 249
+   },
+   {
+    "q": "Which port does the Whois protocol use?",
+    "o": [
+     "TCP 43",
+     "UDP 53",
+     "TCP 80",
+     "TCP 23"
+    ],
+    "why": "Whois runs on TCP port 43, with data kept by the Regional Internet Registries.",
+    "p": 255
+   },
+   {
+    "q": "Which DNS record type names a domain's mail server?",
+    "o": [
+     "MX",
+     "NS",
+     "SOA",
+     "PTR"
+    ],
+    "why": "MX = mail server, NS = name server, SOA = authority for the domain.",
+    "p": 258
+   },
+   {
+    "q": "Which DNS record maps an IP address back to a hostname?",
+    "o": [
+     "PTR",
+     "HINFO",
+     "RP",
+     "TXT"
+    ],
+    "why": "PTR is the pointer (reverse) record.",
+    "p": 258
+   },
+   {
+    "q": "Which DNS record can reveal a host's CPU type and OS?",
+    "o": [
+     "HINFO",
+     "TXT",
+     "RP",
+     "SOA"
+    ],
+    "why": "HINFO holds host information such as CPU type and operating system.",
+    "p": 258
+   },
+   {
+    "q": "NetBIOS uses which ports?",
+    "o": [
+     "UDP 137, UDP 138, TCP 139",
+     "TCP 135, 445, 3389",
+     "UDP 161, 162, 53",
+     "TCP 20, 21, 22"
+    ],
+    "why": "137 = name service, 138 = datagram, 139 = session.",
+    "p": 267
+   },
+   {
+    "q": "What are the four CVSS metric groups?",
+    "o": [
+     "Base, Threat, Environmental, Supplemental",
+     "Base, Temporal, Environmental, Impact",
+     "Exploit, Impact, Risk, Patch",
+     "Base, Vector, Scope, Threat"
+    ],
+    "why": "The module uses the four groups Base, Threat, Environmental and Supplemental.",
+    "p": 280
+   },
+   {
+    "q": "A vulnerability scores 9.4 in CVSS. What is its severity?",
+    "o": [
+     "Critical",
+     "High",
+     "Medium",
+     "Low"
+    ],
+    "why": "9.0 to 10.0 is Critical; 7.0-8.9 High; 4.0-6.9 Medium; 0.1-3.9 Low; 0.0 None.",
+    "p": 281
+   },
+   {
+    "q": "Which privilege escalation type is 'user A of an online bank reads user B's account'?",
+    "o": [
+     "Horizontal",
+     "Vertical",
+     "Diagonal",
+     "Remote"
+    ],
+    "why": "Horizontal escalation reaches another user with similar permissions; vertical reaches higher-privileged functions.",
+    "p": 300
+   },
+   {
+    "q": "Which tool is the book's keylogger example?",
+    "o": [
+     "REFOG Personal Monitor",
+     "Spyrix Personal Monitor",
+     "Snow",
+     "FudModule"
+    ],
+    "why": "REFOG = keylogger, Spyrix = spyware, FudModule = rootkit.",
+    "p": 317
+   },
+   {
+    "q": "What does steganography hide?",
+    "o": [
+     "The very existence of a message",
+     "Only the content of a message (like encryption)",
+     "The sender's IP address",
+     "The file extension"
+    ],
+    "why": "Unlike encryption, steganography conceals that a message exists at all; images are the most popular cover.",
+    "p": 321
+   },
+   {
+    "q": "Which tool hides data in spaces and tabs at the end of text lines?",
+    "o": [
+     "Snow",
+     "OpenStego",
+     "Coagula",
+     "Spam Mimic"
+    ],
+    "why": "Snow is whitespace steganography; OpenStego works on images and also does watermarking.",
+    "p": 324
+   },
+   {
+    "q": "Which command reveals hidden files on Windows, and which on Linux/macOS?",
+    "o": [
+     "dir /a and ls -a",
+     "ls -a and dir /a",
+     "attrib and ls -l",
+     "dir /h and ls -h"
+    ],
+    "why": "Hiding files is a covering-tracks trick; these commands reveal them.",
+    "p": 331
+   },
+   {
+    "q": "Which countermeasures help stop logs being rewritten after the fact?",
+    "o": [
+     "Append-only mode and a separate log server in the DMZ",
+     "Letting new events overwrite old ones",
+     "Giving every user write access to logs",
+     "Storing logs on the same host"
+    ],
+    "why": "Append-only logs, immutable logging, centralized management, FIM, SIEM and UEBA all defend this phase.",
+    "p": 334
+   },
+   {
+    "q": "Which two protections does the book list among the countermeasures for maintaining access?",
+    "o": [
+     "DEP and ASLR",
+     "WAF and DAST",
+     "SIEM and FIM",
+     "NAT and VLAN"
+    ],
+    "why": "DEP and ASLR appear among the countermeasures for maintaining access.",
+    "p": 327
+   }
+  ],
+  "terms": [
+   {
+    "t": "Passive reconnaissance",
+    "m": "Gathering information about a target without directly interacting with it, so the target cannot easily notice.",
+    "p": 236
+   },
+   {
+    "t": "Active reconnaissance",
+    "m": "Gathering information by interacting directly with the target, such as port scanning or DNS interrogation; it may leave traces.",
+    "p": 236
+   },
+   {
+    "t": "Footprinting",
+    "m": "Collecting information about an organization, its network and its systems, mostly without direct probing.",
+    "p": 237
+   },
+   {
+    "t": "Enumeration",
+    "m": "Actively retrieving usernames, machine names, shares, services and other resources from a target.",
+    "p": 242
+   },
+   {
+    "t": "TCP flags",
+    "m": "Six one-bit control flags. SYN, ACK, FIN and RST manage connections; PSH and URG carry extra instructions.",
+    "p": 241
+   },
+   {
+    "t": "GHDB",
+    "m": "Google Hacking Database: a collection of search queries that reveal sensitive information.",
+    "p": 248
+   },
+   {
+    "t": "OSINT Framework",
+    "m": "A tree of free tools organised by category for open-source intelligence work.",
+    "p": 259
+   },
+   {
+    "t": "NetBIOS",
+    "m": "A Windows naming service (16-character names; UDP 137/138, TCP 139) used in enumeration.",
+    "p": 267
+   },
+   {
+    "t": "SNMP",
+    "m": "A UDP protocol for managing network devices; agents, a management station and traps for abnormal events.",
+    "p": 270
+   },
+   {
+    "t": "Vulnerability scanning",
+    "m": "Checking whether a system is exploitable by identifying and classifying its weaknesses.",
+    "p": 277
+   },
+   {
+    "t": "CVE",
+    "m": "A dictionary of standardized vulnerability identifiers assigned by CVE Numbering Authorities.",
+    "p": 282
+   },
+   {
+    "t": "CWE",
+    "m": "A MITRE catalog of software weakness types.",
+    "p": 284
+   },
+   {
+    "t": "Credentialed scan",
+    "m": "A vulnerability scan that logs in with valid credentials for a deeper look inside the system.",
+    "p": 288
+   },
+   {
+    "t": "Privilege escalation",
+    "m": "Gaining more privileges than first acquired: horizontal (same level, another user) or vertical (higher privilege).",
+    "p": 300
+   },
+   {
+    "t": "Metasploit",
+    "m": "A penetration-testing framework with many exploits, used in the book to brute force RDP.",
+    "p": 307
+   },
+   {
+    "t": "AuditPol",
+    "m": "A Windows tool that changes security auditing settings; attackers use it to disable auditing.",
+    "p": 332
+   }
+  ]
+ },
+ "5": {
+  "questions": [
+   {
+    "q": "Which are the four password attack types?",
+    "o": [
+     "Non-electronic, active online, passive online, offline",
+     "Local, remote, hybrid, wireless",
+     "Physical, logical, social, network",
+     "Dictionary, brute-force, rainbow, hybrid"
+    ],
+    "why": "Dictionary, brute force and the rest are techniques inside those four categories.",
+    "p": 344
+   },
+   {
+    "q": "Which Windows mechanism stores user passwords as hashes in a registry file that is locked while the OS runs?",
+    "o": [
+     "SAM",
+     "KDC",
+     "LSASS",
+     "NTLM"
+    ],
+    "why": "The SAM database holds the hashes; the file lock prevents copying while Windows is running.",
+    "p": 341
+   },
+   {
+    "q": "NTLM authentication is based on which strategy?",
+    "o": [
+     "Challenge/response",
+     "Ticket granting",
+     "Public-key certificates",
+     "One-time passwords"
+    ],
+    "why": "NTLM is the default challenge/response scheme and includes the LM protocol.",
+    "p": 342
+   },
+   {
+    "q": "Which attack uses stolen username/password pairs from breaches, exploiting password reuse?",
+    "o": [
+     "Credential stuffing",
+     "Password spraying",
+     "Rule-based attack",
+     "Replay attack"
+    ],
+    "why": "Bots replay known pairs; the book names Sentry MBA and PhantomJS for this.",
+    "p": 350
+   },
+   {
+    "q": "Which tool does the book name for password spraying?",
+    "o": [
+     "Spray365",
+     "Sentry MBA",
+     "Crowbar",
+     "RainbowCrack"
+    ],
+    "why": "Spray365 targets accounts such as Azure AD ones; Sentry MBA is a credential-stuffing tool.",
+    "p": 351
+   },
+   {
+    "q": "Which algorithm are Kerberoasting tickets encrypted with, per the book?",
+    "o": [
+     "RC4",
+     "AES-256",
+     "DES",
+     "Argon2"
+    ],
+    "why": "RC4 is the algorithm named in the book.",
+    "p": 351
+   },
+   {
+    "q": "Which attack tries syllable combinations such as 'rabu' and 'bukira'?",
+    "o": [
+     "Syllable attack",
+     "Hybrid attack",
+     "Dictionary attack",
+     "Password spraying"
+    ],
+    "why": "Syllable attacks help when the password is not a known word.",
+    "p": 350
+   },
+   {
+    "q": "Dictionary attacks cannot be performed against systems that use what?",
+    "o": [
+     "Passphrases",
+     "Salts",
+     "Kerberos",
+     "MFA"
+    ],
+    "why": "A long passphrase is not in a wordlist.",
+    "p": 348
+   },
+   {
+    "q": "Which attack is a cryptanalytic time-memory trade-off?",
+    "o": [
+     "Rainbow table attack",
+     "Brute force",
+     "Dictionary attack",
+     "Replay attack"
+    ],
+    "why": "Precompute the hashes once, then look captured hashes up quickly.",
+    "p": 357
+   },
+   {
+    "q": "Which tool does the book name for rainbow table attacks?",
+    "o": [
+     "RainbowCrack",
+     "Crowbar",
+     "HashCat",
+     "Patator"
+    ],
+    "why": "RainbowCrack precomputes plaintext/hash pairs; precomputation is slow but cracking is fast.",
+    "p": 361
+   },
+   {
+    "q": "How big is the salt UNIX typically uses, per the book?",
+    "o": [
+     "12-bit",
+     "8-bit",
+     "64-bit",
+     "128-bit"
+    ],
+    "why": "The book says 12-bit for UNIX systems.",
+    "p": 366
+   },
+   {
+    "q": "Which HTTP status code is logged for each failed login, helping you spot brute force?",
+    "o": [
+     "401",
+     "403",
+     "404",
+     "500"
+    ],
+    "why": "Repeated 401s in web server logs are a brute-force signal.",
+    "p": 366
+   },
+   {
+    "q": "What password-change policy does the book recommend?",
+    "o": [
+     "Change every 30 days",
+     "Every 90 days",
+     "Every 7 days",
+     "Never change"
+    ],
+    "why": "30 days is the number in the countermeasures list.",
+    "p": 366
+   },
+   {
+    "q": "Which tool targets RDP, OpenVPN, SSH key authentication and VNC?",
+    "o": [
+     "Crowbar",
+     "HashCat",
+     "John the Ripper",
+     "RainbowCrack"
+    ],
+    "why": "Crowbar is a brute-force tool for pen tests.",
+    "p": 360
+   },
+   {
+    "q": "Which tool is billed as the fastest password recovery tool, with 300+ hash algorithms and GPU acceleration?",
+    "o": [
+     "HashCat",
+     "John the Ripper",
+     "Crowbar",
+     "L0phtCrack"
+    ],
+    "why": "HashCat supports dictionary, brute-force and hybrid modes, with wordlists such as rockyou.txt.",
+    "p": 360
+   },
+   {
+    "q": "At which layer do sniffers gather packets, according to the book?",
+    "o": [
+     "Data link layer",
+     "Network layer",
+     "Transport layer",
+     "Application layer"
+    ],
+    "why": "On a hub, which broadcasts to everyone, sniffing is especially easy.",
+    "p": 355
+   },
+   {
+    "q": "An attacker pretends to be a janitor after hours to search the trash for password notes. Which attack?",
+    "o": [
+     "Dumpster diving",
+     "Shoulder surfing",
+     "Tailgating",
+     "Keylogging"
+    ],
+    "why": "Dumpster diving is a non-electronic attack.",
+    "p": 344
+   },
+   {
+    "q": "Which hashing approaches does the book recommend for storing passwords?",
+    "o": [
+     "bcrypt, Argon2, PBKDF2",
+     "MD5, SHA-1, DES",
+     "ROT13, Base64, XOR",
+     "CRC32, Adler-32"
+    ],
+    "why": "Slow, salted password-hashing algorithms resist offline cracking.",
+    "p": 368
+   }
+  ],
+  "terms": [
+   {
+    "t": "SYSKEY",
+    "m": "A Windows feature that partially encrypts the password hashes in the SAM.",
+    "p": 341
+   },
+   {
+    "t": "Shoulder surfing",
+    "m": "Watching someone enter a password or PIN. Mask on-screen passwords and train staff.",
+    "p": 367
+   },
+   {
+    "t": "Dumpster diving",
+    "m": "Retrieving printed emails, reports or password notes from the trash.",
+    "p": 344
+   },
+   {
+    "t": "Wire sniffing",
+    "m": "Capturing credentials passively as packets cross the network, easiest on a hub.",
+    "p": 356
+   },
+   {
+    "t": "Rainbow table",
+    "m": "A precomputed table of passwords and hashes; a time-memory trade-off.",
+    "p": 357
+   },
+   {
+    "t": "Salt",
+    "m": "A random string added before hashing, defeating precomputed tables.",
+    "p": 366
+   },
+   {
+    "t": "bcrypt / Argon2 / PBKDF2",
+    "m": "The password-hashing algorithms the book recommends for storing passwords.",
+    "p": 368
+   },
+   {
+    "t": "HashCat",
+    "m": "A GPU/CPU password recovery tool with 300+ hash algorithms.",
+    "p": 360
+   },
+   {
+    "t": "Account lockout",
+    "m": "Blocking an account after too many failed logins; the main answer to online guessing.",
+    "p": 348
+   }
+  ]
+ },
+ "6": {
+  "questions": [
+   {
+    "q": "Which organization's definition does the book use: 'the psychological manipulation of people into performing actions or divulging confidential information'?",
+    "o": [
+     "OWASP",
+     "NIST",
+     "EC-Council",
+     "SANS"
+    ],
+    "why": "The book quotes OWASP's definition of social engineering.",
+    "p": 373
+   },
+   {
+    "q": "Which social-engineering principle is 'a favor begets a favor'?",
+    "o": [
+     "Reciprocation",
+     "Scarcity",
+     "Consensus",
+     "Commitment"
+    ],
+    "why": "Posing as a legitimate end user needing a small favor exploits reciprocation.",
+    "p": 385
+   },
+   {
+    "q": "What do vishers use to forge identification?",
+    "o": [
+     "Caller ID spoofing",
+     "MAC spoofing",
+     "DNS poisoning",
+     "ARP spoofing"
+    ],
+    "why": "Vishing uses VoIP, caller ID spoofing and sometimes pre-recorded messages.",
+    "p": 387
+   },
+   {
+    "q": "What are the three techniques of reverse social engineering?",
+    "o": [
+     "Sabotage, marketing, support",
+     "Sabotage, baiting, elicitation",
+     "Marketing, phishing, tailgating",
+     "Support, pretexting, whaling"
+    ],
+    "why": "Cause a problem, advertise yourself, then offer support.",
+    "p": 391
+   },
+   {
+    "q": "A fabricated, detailed scenario ('Mark from IT Services needs your credentials for a routine upgrade') is called...",
+    "o": [
+     "Pretexting",
+     "Baiting",
+     "Whaling",
+     "Eavesdropping"
+    ],
+    "why": "Pretexting builds a credible story, often with urgency and authority.",
+    "p": 392
+   },
+   {
+    "q": "What does 'quid pro quo' mean?",
+    "o": [
+     "Something for something",
+     "An eye for an eye",
+     "Trust for trust",
+     "Out of nothing"
+    ],
+    "why": "The attacker offers 'help' and gets something in return, such as typed commands that install malware.",
+    "p": 393
+   },
+   {
+    "q": "Which BEC type is impersonating the CEO or CFO to get funds transferred?",
+    "o": [
+     "CEO fraud",
+     "Invoice manipulation",
+     "Lawyer impersonation",
+     "Data theft"
+    ],
+    "why": "The five BEC types: CEO fraud, invoice manipulation, lawyer impersonation, data theft, account compromise.",
+    "p": 394
+   },
+   {
+    "q": "Which BEC type uses a hacked email account of a real employee?",
+    "o": [
+     "Account compromise",
+     "CEO fraud",
+     "Data theft",
+     "Invoice manipulation"
+    ],
+    "why": "Messages come from a legitimate, compromised account.",
+    "p": 394
+   },
+   {
+    "q": "Malware that frightens users with fake infection pop-ups, apparently from an antivirus company, is called...",
+    "o": [
+     "Scareware",
+     "Ransomware",
+     "Adware",
+     "A hoax email"
+    ],
+    "why": "Scareware relies on urgency and fake alerts.",
+    "p": 398
+   },
+   {
+    "q": "Which AI techniques does the book name for creating deepfakes?",
+    "o": [
+     "CNNs and GANs",
+     "SVMs and k-means",
+     "RSA and AES",
+     "Markov chains"
+    ],
+    "why": "Deepfakes can be used for phishing, blackmail or ransom.",
+    "p": 399
+   },
+   {
+    "q": "Phishing aimed at CEOs, CFOs, politicians and celebrities is called...",
+    "o": [
+     "Whaling",
+     "Spear phishing",
+     "Pharming",
+     "Spimming"
+    ],
+    "why": "Whaling targets high-profile executives; spear phishing targets a specific person or small group.",
+    "p": 404
+   },
+   {
+    "q": "Pharming is also called...",
+    "o": [
+     "Phishing without a lure",
+     "Phishing with a hook",
+     "Silent vishing",
+     "Blind spam"
+    ],
+    "why": "Victims are redirected without clicking any bait.",
+    "p": 404
+   },
+   {
+    "q": "Which two methods does the book describe for pharming?",
+    "o": [
+     "DNS cache poisoning and host file modification",
+     "ARP spoofing and MAC flooding",
+     "SQL injection and XSS",
+     "Port scanning and banner grabbing"
+    ],
+    "why": "Either the DNS server's IP for a site is altered, or the local host file is modified.",
+    "p": 404
+   },
+   {
+    "q": "What does SPIM stand for?",
+    "o": [
+     "Spam over Instant Messaging",
+     "Spam in Mail",
+     "Secure Phishing Internet Messaging",
+     "Short Phishing IM"
+    ],
+    "why": "The attacker is a 'spimmer' and may use bots to harvest IM IDs.",
+    "p": 404
+   },
+   {
+    "q": "Which insider type does the book call the most harmful?",
+    "o": [
+     "Professional insider",
+     "Negligent insider",
+     "Accidental insider",
+     "Compromised insider"
+    ],
+    "why": "A professional insider sells to competitors or the black market.",
+    "p": 419
+   },
+   {
+    "q": "An insider who has been compromised by an outsider is called...",
+    "o": [
+     "A compromised insider",
+     "A malicious insider",
+     "An accidental insider",
+     "A professional insider"
+    ],
+    "why": "Compromised insiders are hard to detect.",
+    "p": 419
+   },
+   {
+    "q": "Which identity theft type does the book call the most dangerous?",
+    "o": [
+     "Medical",
+     "Tax",
+     "Child",
+     "Insurance"
+    ],
+    "why": "Driver's license theft is called the easiest; synthetic is the most sophisticated.",
+    "p": 424
+   },
+   {
+    "q": "How should you check a suspicious link in an email?",
+    "o": [
+     "Hover to show the real URL and check https",
+     "Click it to see where it goes",
+     "Forward it to colleagues",
+     "Reply asking if it is safe"
+    ],
+    "why": "Also hover over the sender name to check the domain, or type the site address yourself in a new window.",
+    "p": 432
+   },
+   {
+    "q": "Which portal runs phishing simulation campaigns and MIS reports?",
+    "o": [
+     "OhPhish",
+     "Netcraft",
+     "PhishTank",
+     "Evilginx"
+    ],
+    "why": "Methods include Entice to Click, Credential Harvesting, Send Attachment, Training, Vishing, Smishing.",
+    "p": 437
+   }
+  ],
+  "terms": [
+   {
+    "t": "Impersonation",
+    "m": "Pretending to be a legitimate or authorized person such as a courier, technician, client or colleague.",
+    "p": 384
+   },
+   {
+    "t": "Vishing",
+    "m": "Voice or VoIP phishing, often with caller ID spoofing or pre-recorded messages.",
+    "p": 387
+   },
+   {
+    "t": "Eavesdropping",
+    "m": "Unauthorized listening to conversations or reading messages.",
+    "p": 390
+   },
+   {
+    "t": "Tailgating",
+    "m": "Following an authorized person through a secure entrance without their consent.",
+    "p": 392
+   },
+   {
+    "t": "Spear phishing",
+    "m": "Phishing aimed at a specific person or small group, with a higher response rate.",
+    "p": 403
+   },
+   {
+    "t": "Whaling",
+    "m": "Phishing aimed at high-profile executives and public figures.",
+    "p": 404
+   },
+   {
+    "t": "Insider threat",
+    "m": "An attack from inside by someone with trusted access; types: malicious, negligent, professional, compromised, accidental.",
+    "p": 418
+   },
+   {
+    "t": "OhPhish",
+    "m": "A web portal for phishing simulation campaigns and awareness reporting.",
+    "p": 437
+   },
+   {
+    "t": "PhishTank",
+    "m": "A collaborative clearinghouse for phishing data with an open API.",
+    "p": 435
+   }
+  ]
+ },
+ "7": {
+  "questions": [
+   {
+    "q": "A sniffer can only capture packets from within what?",
+    "o": [
+     "Its own subnet",
+     "The entire Internet",
+     "Any VLAN in the company",
+     "The default gateway"
+    ],
+    "why": "A sniffer sees only packets inside the subnet it sits in.",
+    "p": 443
+   },
+   {
+    "q": "Which device sends incoming data to every connected device without caring who the destination is?",
+    "o": [
+     "Hub",
+     "Switch",
+     "Router",
+     "Bridge"
+    ],
+    "why": "A hub broadcasts to all ports; a switch uses MAC addresses to deliver only to the intended device.",
+    "p": 445
+   },
+   {
+    "q": "Where does a switch keep its MAC-to-port table?",
+    "o": [
+     "CAM",
+     "ROM",
+     "NVRAM",
+     "DNS cache"
+    ],
+    "why": "The table lives in CAM, which has a fixed size, and that is exactly what MAC flooding abuses.",
+    "p": 448
+   },
+   {
+    "q": "What state does a switch enter once its MAC table is completely full?",
+    "o": [
+     "Fail-open mode",
+     "Fail-closed mode",
+     "Standby mode",
+     "Shutdown mode"
+    ],
+    "why": "In fail-open mode the switch broadcasts to all ports, so a sniffer sees everything.",
+    "p": 453
+   },
+   {
+    "q": "Which tool of the dsniff suite performs MAC flooding?",
+    "o": [
+     "macof",
+     "Yersinia",
+     "Kismet",
+     "XArp"
+    ],
+    "why": "macof floods the switch with random MAC and IP addresses.",
+    "p": 460
+   },
+   {
+    "q": "Which tools does the book name for DHCP starvation?",
+    "o": [
+     "Yersinia and Dhcpig",
+     "macof and arpspoof",
+     "LOIC and HOIC",
+     "Kismet and XArp"
+    ],
+    "why": "Yersinia and Dhcpig flood the DHCP server with requests using spoofed MAC addresses.",
+    "p": 455
+   },
+   {
+    "q": "Yersinia is used for Layer 2 attacks on which protocols?",
+    "o": [
+     "STP, CDP, DTP and DHCP",
+     "HTTP, FTP and SMTP",
+     "SSH, OSPF and BGP",
+     "DNS and SNMP"
+    ],
+    "why": "The book lists STP, CDP, DTP and DHCP as Yersinia's targets.",
+    "p": 463
+   },
+   {
+    "q": "Which protocol authenticates automatically based on the client's IP address and sends everything in cleartext?",
+    "o": [
+     "Rlogin",
+     "SSH",
+     "SFTP",
+     "HTTPS"
+    ],
+    "why": "Rlogin relies on the client's IP for auto-authentication and has no encryption.",
+    "p": 450
+   },
+   {
+    "q": "Which SNMP versions send data in cleartext?",
+    "o": [
+     "SNMPv1 and v2c",
+     "SNMPv3",
+     "All versions",
+     "SNMPv2u"
+    ],
+    "why": "SNMPv3 is the book's recommended secure replacement.",
+    "p": 451
+   },
+   {
+    "q": "Which tool detects ARP-based attacks by spotting duplicate IP/MAC anomalies?",
+    "o": [
+     "XArp",
+     "Yersinia",
+     "macof",
+     "Caido"
+    ],
+    "why": "XArp uses active and passive techniques to detect ARP attacks.",
+    "p": 471
+   },
+   {
+    "q": "In a DDoS attack, the compromised computers are called what?",
+    "o": [
+     "Secondary victims",
+     "Primary victims",
+     "Reflectors",
+     "Proxies"
+    ],
+    "why": "The target is the primary victim; the compromised systems are secondary victims.",
+    "p": 475
+   },
+   {
+    "q": "What does a C&C server do in a DDoS?",
+    "o": [
+     "Commands the zombie agents",
+     "Stores logs for the victim",
+     "Runs the DNS reflection",
+     "Filters malicious packets"
+    ],
+    "why": "The attacker commands the zombies through a command-and-control server.",
+    "p": 476
+   },
+   {
+    "q": "At which OSI layer does an HTTP flood operate?",
+    "o": [
+     "Application layer",
+     "Network layer",
+     "Transport layer",
+     "Data link layer"
+    ],
+    "why": "HTTP floods mimic legitimate web requests, so they live at Layer 7.",
+    "p": 480
+   },
+   {
+    "q": "Which HTTP/2 flaw powered Google's 398 million requests-per-second attack (Oct 2023)?",
+    "o": [
+     "Rapid Reset",
+     "Slow Read",
+     "Heartbleed",
+     "Ping of Death"
+    ],
+    "why": "Rapid Reset sends requests and cancels them immediately.",
+    "p": 480
+   },
+   {
+    "q": "What is the default ICMP flood threshold mentioned in the book?",
+    "o": [
+     "1000 packets per second",
+     "100 packets per second",
+     "10,000 packets per second",
+     "500 packets per second"
+    ],
+    "why": "Beyond the threshold the router rejects further ICMP echo requests from the same security zone.",
+    "p": 483
+   },
+   {
+    "q": "Which countermeasure helps against a SYN flood?",
+    "o": [
+     "TCP SYN cookie protection",
+     "Static ARP entries",
+     "DNSSEC",
+     "HSTS"
+    ],
+    "why": "SYN cookies are on the book's DoS countermeasure list.",
+    "p": 490
+   },
+   {
+    "q": "Which attack sends spoofed-source queries to open DNS resolvers so that large replies hit the victim?",
+    "o": [
+     "DNS amplification",
+     "DNS poisoning",
+     "DHCP starvation",
+     "MAC flooding"
+    ],
+    "why": "Small queries trigger large responses, which are aimed at the spoofed victim.",
+    "p": 487
+   },
+   {
+    "q": "Which tool floods a target with TCP, UDP or HTTP requests?",
+    "o": [
+     "LOIC",
+     "Wireshark",
+     "Caido",
+     "Yersinia"
+    ],
+    "why": "LOIC is the book's example of an application-based DoS tool.",
+    "p": 488
+   },
+   {
+    "q": "Which cookie flags protect session cookies?",
+    "o": [
+     "Secure and HttpOnly",
+     "SameSite and Domain",
+     "Path and Expires",
+     "Public and Private"
+    ],
+    "why": "Secure keeps the cookie on HTTPS; HttpOnly hides it from scripts.",
+    "p": 517
+   },
+   {
+    "q": "What is the difference between spoofing and hijacking?",
+    "o": [
+     "Spoofing starts a new session as the victim; hijacking takes over an existing one",
+     "They are the same thing",
+     "Hijacking starts a new session; spoofing takes over an existing one",
+     "Spoofing requires encryption"
+    ],
+    "why": "Hijacking takes over an already-authenticated session.",
+    "p": 501
+   }
+  ],
+  "terms": [
+   {
+    "t": "MAC flooding",
+    "m": "Filling a switch's MAC table with fake addresses until it enters fail-open mode and broadcasts like a hub. Tool: macof.",
+    "p": 461
+   },
+   {
+    "t": "Stateless ARP",
+    "m": "ARP does not verify who sent a message, and hosts accept unsolicited replies. This is what makes spoofing possible.",
+    "p": 445
+   },
+   {
+    "t": "XArp",
+    "m": "A tool that detects ARP-based attacks by spotting duplicate IP/MAC anomalies.",
+    "p": 471
+   },
+   {
+    "t": "Zombie / C&C",
+    "m": "Compromised computers (zombie agents) obey a command-and-control server run by the attacker.",
+    "p": 476
+   },
+   {
+    "t": "LOIC",
+    "m": "Low Orbit Ion Cannon: a tool that floods a target with TCP, UDP or HTTP requests.",
+    "p": 488
+   },
+   {
+    "t": "HSTS / HttpOnly / Secure",
+    "m": "Header and cookie flags that force HTTPS and keep session cookies away from scripts and plain HTTP.",
+    "p": 517
+   }
+  ]
+ },
+ "8": {
+  "questions": [
+   {
+    "q": "Which HTTP error tells the browser that the requested resource does not exist?",
+    "o": [
+     "404",
+     "403",
+     "500",
+     "301"
+    ],
+    "why": "A web server answers either with the page or with an error such as 404 Not Found.",
+    "p": 525
+   },
+   {
+    "q": "In a web server's server root, which subdirectory holds the configuration files?",
+    "o": [
+     "conf",
+     "logs",
+     "cgi-bin",
+     "htdocs"
+    ],
+    "why": "The server root contains conf, logs and cgi-bin (and possibly bin, modules, temp).",
+    "p": 527
+   },
+   {
+    "q": "Which server-root subdirectory holds CGI scripts?",
+    "o": [
+     "cgi-bin",
+     "conf",
+     "logs",
+     "modules"
+    ],
+    "why": "cgi-bin is where the server's CGI scripts live.",
+    "p": 527
+   },
+   {
+    "q": "Which virtual hosting type distinguishes sites by the domain name in the HTTP host header?",
+    "o": [
+     "Name-based",
+     "IP-based",
+     "Port-based",
+     "Path-based"
+    ],
+    "why": "Name-based hosting shares one IP address among many domains.",
+    "p": 528
+   },
+   {
+    "q": "Which virtual hosting type gives each site its own IP address?",
+    "o": [
+     "IP-based",
+     "Name-based",
+     "Port-based",
+     "Alias-based"
+    ],
+    "why": "IP-based: unique IP per site. Port-based: same IP, different ports.",
+    "p": 528
+   },
+   {
+    "q": "Which TCP port does SSH use, according to the book?",
+    "o": [
+     "22",
+     "21",
+     "23",
+     "443"
+    ],
+    "why": "SSH brute force targets TCP port 22.",
+    "p": 541
+   },
+   {
+    "q": "Which two tools does the book name for SSH brute force on Linux?",
+    "o": [
+     "Nmap and Ncrack",
+     "Burp Suite and ZAP",
+     "sqlmap and Nikto",
+     "Wapiti and Vega"
+    ],
+    "why": "Nmap finds the SSH servers and Ncrack brute-forces them.",
+    "p": 541
+   },
+   {
+    "q": "Which is the most common password-cracking technique according to the book?",
+    "o": [
+     "Guessing",
+     "Hybrid attack",
+     "Brute force",
+     "Phishing"
+    ],
+    "why": "People pick predictable passwords (admin, qwerty, pet names), so guessing works.",
+    "p": 542
+   },
+   {
+    "q": "What is THC Hydra?",
+    "o": [
+     "A parallelized login cracker",
+     "A SQL injection scanner",
+     "A DAST tool",
+     "A packet sniffer"
+    ],
+    "why": "Hydra supports a huge list of protocols (SSH, FTP, HTTP forms, RDP, Telnet...).",
+    "p": 544
+   },
+   {
+    "q": "On which kind of server should IIS not be installed?",
+    "o": [
+     "A domain controller",
+     "A DNS server",
+     "A file server",
+     "A proxy server"
+    ],
+    "why": "This is one of the web server hardening countermeasures.",
+    "p": 547
+   },
+   {
+    "q": "Which kinds of pages does the web server forward to the application server?",
+    "o": [
+     "Dynamic pages (.PHP, .ASP, .CFM)",
+     "Static .html and .htm pages",
+     "CSS files",
+     "Images"
+    ],
+    "why": "Static pages are served directly; dynamic ones need an application server to run scripts.",
+    "p": 553
+   },
+   {
+    "q": "What are the three operations in the web service architecture?",
+    "o": [
+     "Publish, Find, Bind",
+     "Get, Post, Put",
+     "Register, Query, Update",
+     "Request, Respond, Close"
+    ],
+    "why": "Service provider, requester and registry interact through publish, find and bind.",
+    "p": 557
+   },
+   {
+    "q": "Which HTTP method creates a resource in REST (as the book lists it)?",
+    "o": [
+     "POST",
+     "GET",
+     "PUT",
+     "DELETE"
+    ],
+    "why": "GET retrieves, POST creates, PUT updates, DELETE removes.",
+    "p": 561
+   },
+   {
+    "q": "In OWASP Top 10 (2021), what is A03?",
+    "o": [
+     "Injection",
+     "Cryptographic Failure",
+     "Insecure Design",
+     "Server-Side Request Forgery"
+    ],
+    "why": "SQL, command, LDAP injection and XSS fall here.",
+    "p": 569
+   },
+   {
+    "q": "In OWASP Top 10 (2021), what is A05?",
+    "o": [
+     "Security Misconfiguration",
+     "Vulnerable and Outdated Components",
+     "Insecure Design",
+     "Logging and Monitoring Failures"
+    ],
+    "why": "Open S3 buckets, verbose errors and misconfigured headers are classic examples.",
+    "p": 572
+   },
+   {
+    "q": "In OWASP Top 10 (2021), what is A10?",
+    "o": [
+     "Server-Side Request Forgery",
+     "Insufficient Logging",
+     "Cross-Site Scripting",
+     "Broken Authentication"
+    ],
+    "why": "The server is tricked into making unintended requests.",
+    "p": 582
+   },
+   {
+    "q": "In OWASP Top 10 (2021), what is A06?",
+    "o": [
+     "Vulnerable and Outdated Components",
+     "Security Misconfiguration",
+     "Software and Data Integrity Failures",
+     "Identification and Authentication Failures"
+    ],
+    "why": "Attackers search Exploit Database, CXSecurity and Zero Day Initiative for known flaws.",
+    "p": 576
+   },
+   {
+    "q": "Which items does the book list as types of injection under A03?",
+    "o": [
+     "SQL, command, LDAP and XSS",
+     "XXE, CSRF, SSRF and clickjacking",
+     "Only SQL",
+     "Buffer overflow and DoS"
+    ],
+    "why": "SQL injection is called the most common website vulnerability.",
+    "p": 569
+   },
+   {
+    "q": "What does the book's secure encryption example use?",
+    "o": [
+     "AES in CBC mode with a PBKDF2-derived key",
+     "A substitution cipher plus Base64",
+     "DES in ECB mode",
+     "RC4"
+    ],
+    "why": "It also uses salt, a random IV and PKCS5 padding.",
+    "p": 567
+   },
+   {
+    "q": "Which two tools does the book name for parameter tampering?",
+    "o": [
+     "WebScarab and WebSploit Framework",
+     "Nessus and GFI LanGuard",
+     "Hydra and Ncrack",
+     "Wapiti and Vega"
+    ],
+    "why": "Parameter or form tampering changes cookies, hidden fields or URL query strings.",
+    "p": 573
+   },
+   {
+    "q": "Which open-source black-box scanner reports in HTML, JSON and XML?",
+    "o": [
+     "Wapiti",
+     "Nikto",
+     "Burp Suite",
+     "Hydra"
+    ],
+    "why": "The book presents Wapiti as its web application security testing tool.",
+    "p": 597
+   },
+   {
+    "q": "What are the three main types of SQL injection?",
+    "o": [
+     "In-band, blind (inferential) and out-of-band",
+     "Union, error and time",
+     "Classic, stacked and piggyback",
+     "Active, passive and reflected"
+    ],
+    "why": "In-band includes error-based and UNION; blind includes Boolean and time-based.",
+    "p": 603
+   },
+   {
+    "q": "Which encryption strengths does the book recommend?",
+    "o": [
+     "AES-256 and RSA-2048",
+     "DES and RSA-512",
+     "3DES and DSA",
+     "AES-128 and RSA-1024"
+    ],
+    "why": "It also warns against MD5, SHA-1 and PKCS v1 / v1.5.",
+    "p": 589
+   }
+  ],
+  "terms": [
+   {
+    "t": "Virtual hosting",
+    "m": "Hosting several sites on one server: name-based (host header), IP-based (unique IP) or port-based (different ports).",
+    "p": 528
+   },
+   {
+    "t": "DNS server hijacking",
+    "m": "Compromising a DNS server so domains resolve to a rogue server and users land on malicious sites.",
+    "p": 536
+   },
+   {
+    "t": "Website defacement",
+    "m": "Unauthorized changes to the visual content of a website or page.",
+    "p": 537
+   },
+   {
+    "t": "Three-tier web architecture",
+    "m": "Presentation (client), business logic and database layers.",
+    "p": 555
+   },
+   {
+    "t": "OWASP Top 10 (2021)",
+    "m": "The ten categories A01 to A10, from Broken Access Control to Server-Side Request Forgery.",
+    "p": 563
+   },
+   {
+    "t": "Broken access control",
+    "m": "Restrictions on what users may do are not enforced, for example by force browsing or manipulating tokens.",
+    "p": 564
+   },
+   {
+    "t": "Security misconfiguration",
+    "m": "Insecure defaults, verbose errors, open storage and other settings errors. The book calls it the most common issue.",
+    "p": 572
+   },
+   {
+    "t": "SSRF",
+    "m": "Server-Side Request Forgery: tricking the server into making unintended requests, e.g. to localhost/admin. XSPA scans ports this way.",
+    "p": 583
+   },
+   {
+    "t": "SQL injection",
+    "m": "Exploiting unsanitized input to alter SQL queries. The flaw is in the web application, not the database.",
+    "p": 600
+   },
+   {
+    "t": "Out-of-band SQLi",
+    "m": "Data leaves through another channel such as DNS (xp_dirtree) or HTTP (UTL_HTTP).",
+    "p": 613
+   },
+   {
+    "t": "Parameterized query",
+    "m": "A prepared statement that keeps user input as data so it cannot change the SQL structure. The primary SQLi defence.",
+    "p": 618
+   }
+  ]
+ },
+ "9": {
+  "questions": [
+   {
+    "q": "Which spread-spectrum technique rapidly switches the carrier among frequency channels in a pseudorandom sequence?",
+    "o": [
+     "FHSS",
+     "DSSS",
+     "OFDM",
+     "MIMO"
+    ],
+    "why": "FHSS (also called FH-CDMA) hops frequencies; DSSS multiplies data with a pseudo-random noise code.",
+    "p": 628
+   },
+   {
+    "q": "Which wireless network type covers roughly 10 metres (Bluetooth, Zigbee)?",
+    "o": [
+     "WPAN",
+     "WLAN",
+     "WMAN",
+     "WWAN"
+    ],
+    "why": "Personal area networks are the smallest.",
+    "p": 629
+   },
+   {
+    "q": "Which technology is associated with WMAN?",
+    "o": [
+     "WiMAX",
+     "Zigbee",
+     "Bluetooth",
+     "Wi-Fi"
+    ],
+    "why": "WiMAX (802.16) covers cities, several kilometres.",
+    "p": 630
+   },
+   {
+    "q": "Which 802.11 amendment works at 5 GHz with OFDM and up to 54 Mbps?",
+    "o": [
+     "802.11a",
+     "802.11b",
+     "802.11g",
+     "802.11n"
+    ],
+    "why": "802.11b and g use 2.4 GHz; 802.11n uses MIMO-OFDM.",
+    "p": 635
+   },
+   {
+    "q": "Which standard is marketed as Wi-Fi 4?",
+    "o": [
+     "802.11n",
+     "802.11ac",
+     "802.11g",
+     "802.11ax"
+    ],
+    "why": "Wi-Fi 5 is 802.11ac and Wi-Fi 6 is 802.11ax.",
+    "p": 636
+   },
+   {
+    "q": "Which standard is Wi-Fi 6, and what is its maximum speed in the book?",
+    "o": [
+     "802.11ax, up to 9.6 Gbps",
+     "802.11ac, up to 1 Gbps",
+     "802.11n, up to 600 Mbps",
+     "802.11be, up to 40 Gbps"
+    ],
+    "why": "P802.11be (Wi-Fi 7) was still under development with up to 40 Gbps.",
+    "p": 636
+   },
+   {
+    "q": "What is Wi-Fi HaLow?",
+    "o": [
+     "802.11ah, 900 MHz for IoT",
+     "802.11ad, 60 GHz",
+     "802.11ac",
+     "802.11d"
+    ],
+    "why": "HaLow targets low-power, long-range IoT devices.",
+    "p": 637
+   },
+   {
+    "q": "Which 802.11 amendment provides quality of service for voice and video?",
+    "o": [
+     "802.11e",
+     "802.11d",
+     "802.11i",
+     "802.11g"
+    ],
+    "why": "802.11i is the security one (TKIP and AES).",
+    "p": 637
+   },
+   {
+    "q": "Which standard number is Zigbee?",
+    "o": [
+     "802.15.4",
+     "802.15.1",
+     "802.16",
+     "802.11b"
+    ],
+    "why": "802.15.1 is Bluetooth and 802.16 is WiMAX.",
+    "p": 635
+   },
+   {
+    "q": "Which cipher does WEP use?",
+    "o": [
+     "RC4",
+     "AES",
+     "3DES",
+     "Blowfish"
+    ],
+    "why": "WEP XORs the plaintext with an RC4 keystream.",
+    "p": 641
+   },
+   {
+    "q": "How large is the WEP initialization vector (IV)?",
+    "o": [
+     "24 bits",
+     "48 bits",
+     "128 bits",
+     "12 bits"
+    ],
+    "why": "A short 24-bit IV repeats quickly.",
+    "p": 651
+   },
+   {
+    "q": "What is the real key size of '64-bit WEP'?",
+    "o": [
+     "40 bits",
+     "24 bits",
+     "64 bits",
+     "104 bits"
+    ],
+    "why": "The 24-bit IV makes up the rest. 128-bit WEP has a 104-bit key.",
+    "p": 651
+   },
+   {
+    "q": "Which integrity check does WEP use?",
+    "o": [
+     "CRC-32 (the ICV)",
+     "Michael",
+     "CBC-MAC",
+     "HMAC-SHA-384"
+    ],
+    "why": "CRC-32 is not a cryptographic integrity check.",
+    "p": 642
+   },
+   {
+    "q": "In which year was WEP deprecated, per the book?",
+    "o": [
+     "2004",
+     "1997",
+     "2001",
+     "2006"
+    ],
+    "why": "WEP was introduced in 1997 and deprecated in 2004.",
+    "p": 641
+   },
+   {
+    "q": "Which tools does the book name for recovering WEP keys from traffic?",
+    "o": [
+     "AirSnort and WEPCrack",
+     "Reaver and Wifiphisher",
+     "BluetoothView",
+     "Ettercap and Kismet"
+    ],
+    "why": "They exploit WEP's weak IVs and key scheduling.",
+    "p": 642
+   },
+   {
+    "q": "Which encryption protocol does WPA use?",
+    "o": [
+     "TKIP",
+     "CCMP",
+     "GCMP",
+     "SAE"
+    ],
+    "why": "TKIP replaced WEP's key handling while still using RC4.",
+    "p": 643
+   },
+   {
+    "q": "What integrity algorithm does WPA use?",
+    "o": [
+     "Michael (64-bit MIC)",
+     "CBC-MAC",
+     "128-bit CMAC",
+     "CRC-32"
+    ],
+    "why": "WPA uses a 64-bit MIC from the Michael algorithm.",
+    "p": 643
+   },
+   {
+    "q": "How often does TKIP rekey?",
+    "o": [
+     "Every 10,000 packets",
+     "Every packet",
+     "Every million packets",
+     "Every hour"
+    ],
+    "why": "Automatic rekeying is one of the TKIP improvements.",
+    "p": 643
+   },
+   {
+    "q": "In the four-way handshake, what does the AP send first?",
+    "o": [
+     "ANonce",
+     "SNonce",
+     "GTK",
+     "The PMK"
+    ],
+    "why": "Then the client replies with SNonce and a MIC.",
+    "p": 644
+   },
+   {
+    "q": "Is the PMK transmitted during the four-way handshake?",
+    "o": [
+     "No, both sides already have it or compute it",
+     "Yes, inside the ANonce",
+     "Yes, encrypted inside a beacon",
+     "Only in WPA3"
+    ],
+    "why": "The handshake derives the PTK (which includes the TK) without sending the PMK.",
+    "p": 644
+   },
+   {
+    "q": "Which pair provides WPA2 encryption and integrity?",
+    "o": [
+     "AES-CCMP",
+     "RC4-TKIP",
+     "AES-GCMP",
+     "RC4-CRC32"
+    ],
+    "why": "CCMP means Counter Mode CBC-MAC Protocol.",
+    "p": 651
+   },
+   {
+    "q": "How long may a WPA2-Personal passphrase be?",
+    "o": [
+     "8 to 63 ASCII characters",
+     "1 to 32 characters",
+     "6 to 16 characters",
+     "12 to 128 characters"
+    ],
+    "why": "The passphrase is combined with the SSID to form a 256-bit PMK.",
+    "p": 646
+   },
+   {
+    "q": "What replaced the PSK exchange in WPA3-Personal?",
+    "o": [
+     "SAE",
+     "OWE",
+     "DPP",
+     "PMF"
+    ],
+    "why": "SAE resists offline dictionary attacks.",
+    "p": 647
+   },
+   {
+    "q": "What does OWE (Opportunistic Wireless Encryption) provide?",
+    "o": [
+     "Encryption for open networks",
+     "Stronger passwords",
+     "QR-code provisioning",
+     "Radio jamming protection"
+    ],
+    "why": "The book calls it unauthenticated encryption for open networks.",
+    "p": 650
+   },
+   {
+    "q": "What does Wi-Fi Easy Connect (DPP) use to onboard IoT devices?",
+    "o": [
+     "A QR code (or password)",
+     "MAC filtering",
+     "A captive portal",
+     "EAP-TLS"
+    ],
+    "why": "DPP stands for Device Provisioning Protocol.",
+    "p": 649
+   },
+   {
+    "q": "Which protocol provides authenticated encryption in WPA3-Enterprise?",
+    "o": [
+     "GCMP-256",
+     "CCMP",
+     "TKIP",
+     "RC4"
+    ],
+    "why": "Key derivation uses HMAC-SHA-384 and frame protection uses BIP-GMAC-256.",
+    "p": 648
+   },
+   {
+    "q": "Which suite can WPA3-Enterprise use for government and military networks?",
+    "o": [
+     "SuiteB-192 (CNSA)",
+     "SuiteA-128",
+     "FIPS-64",
+     "CNSA-256"
+    ],
+    "why": "It is the 192-bit security suite.",
+    "p": 649
+   },
+   {
+    "q": "Which Aircrack-ng tool puts the card into monitor mode?",
+    "o": [
+     "Airmon-ng",
+     "Airodump-ng",
+     "Aireplay-ng",
+     "Airdecap-ng"
+    ],
+    "why": "Airmon-ng toggles managed/monitor mode.",
+    "p": 668
+   },
+   {
+    "q": "Which Aircrack-ng tool captures raw 802.11 frames and gathers WEP IVs?",
+    "o": [
+     "Airodump-ng",
+     "Airmon-ng",
+     "Airtun-ng",
+     "Airolib-ng"
+    ],
+    "why": "Aireplay-ng collects IVs and handshakes; Aircrack-ng does the cracking.",
+    "p": 668
+   },
+   {
+    "q": "Which Bluetooth attack sends unsolicited messages (via the device name)?",
+    "o": [
+     "Bluejacking",
+     "Bluesnarfing",
+     "Bluebugging",
+     "BluePrinting"
+    ],
+    "why": "It is annoying but largely harmless.",
+    "p": 675
+   },
+   {
+    "q": "Which Bluetooth attack gives remote access to intercept or forward calls and texts?",
+    "o": [
+     "Bluebugging",
+     "Bluejacking",
+     "BluePrinting",
+     "Bluesnarfing"
+    ],
+    "why": "The attacker effectively takes control of the phone.",
+    "p": 675
+   },
+   {
+    "q": "Which Bluetooth attack footprints the make and model of a device?",
+    "o": [
+     "BluePrinting",
+     "BlueSniff",
+     "Bluebugging",
+     "MAC spoofing"
+    ],
+    "why": "It is reconnaissance for later attacks.",
+    "p": 675
+   },
+   {
+    "q": "Which Bluetooth protocol emulates a serial port?",
+    "o": [
+     "RFCOMM",
+     "L2CAP",
+     "SDP",
+     "OBEX"
+    ],
+    "why": "L2CAP, RFCOMM, SDP and TCS sit in the middleware layer.",
+    "p": 673
+   },
+   {
+    "q": "Which authentication approach does the book recommend for wireless networks?",
+    "o": [
+     "WPA2/WPA3-Enterprise with 802.1X",
+     "WEP with a long key",
+     "WPA with TKIP",
+     "Open network with MAC filtering"
+    ],
+    "why": "It also recommends verifying the server on the client to stop MITM.",
+    "p": 679
+   }
+  ],
+  "terms": [
+   {
+    "t": "DSSS / FHSS",
+    "m": "Spread-spectrum techniques: DSSS multiplies data with a pseudo-random noise code; FHSS hops between channels in a pseudorandom sequence.",
+    "p": 628
+   },
+   {
+    "t": "802.11i",
+    "m": "The security amendment that introduced TKIP and AES, defining WPA2-Personal and -Enterprise.",
+    "p": 637
+   },
+   {
+    "t": "WEP",
+    "m": "Wired Equivalent Privacy: RC4 with a 24-bit IV and CRC-32, introduced in 1997 and deprecated in 2004.",
+    "p": 642
+   },
+   {
+    "t": "WPA / TKIP",
+    "m": "A WEP fix using RC4 with per-packet key mixing, a 64-bit Michael MIC and rekeying every 10,000 packets.",
+    "p": 643
+   },
+   {
+    "t": "WPA2 / CCMP",
+    "m": "Introduced in 2006: AES encryption with the CCMP protocol. Personal mode uses a PSK of 8 to 63 ASCII characters.",
+    "p": 646
+   },
+   {
+    "t": "WPA3",
+    "m": "Announced in January 2018: SAE instead of PSK, OWE for open networks, PMF, stronger Enterprise suites.",
+    "p": 647
+   },
+   {
+    "t": "OWE",
+    "m": "Opportunistic Wireless Encryption: encryption for open networks without authentication.",
+    "p": 650
+   },
+   {
+    "t": "Four-way handshake",
+    "m": "ANonce, SNonce + MIC, GTK + MIC, confirmation: derives the PTK from the PMK without sending the PMK.",
+    "p": 644
+   },
+   {
+    "t": "PMK / PTK",
+    "m": "Pairwise Master Key (never transmitted) and Pairwise Transient Key (derived in the handshake, includes the temporal key).",
+    "p": 644
+   },
+   {
+    "t": "Rogue AP",
+    "m": "An unauthorized access point, often with an SSID similar to a real one, used to sniff or redirect traffic.",
+    "p": 652
+   },
+   {
+    "t": "Evil twin (honeypot AP)",
+    "m": "A rogue AP using the same SSID and a stronger signal so devices connect to it.",
+    "p": 653
+   },
+   {
+    "t": "Client mis-association",
+    "m": "A client automatically joins a neighbouring or attacker's AP that carries a trusted-looking SSID.",
+    "p": 655
+   },
+   {
+    "t": "Soft AP",
+    "m": "A fake access point created in software from an attacker's Wi-Fi card (malicious association).",
+    "p": 658
+   },
+   {
+    "t": "Jamming",
+    "m": "Denial of service by radio interference. It works because 802.11 uses CSMA/CA and waits for silence.",
+    "p": 663
+   },
+   {
+    "t": "WIPS",
+    "m": "Wireless intrusion prevention, e.g. Cisco Adaptive Wireless IPS, which detects rogue APs and wireless attacks.",
+    "p": 681
+   }
+  ]
+ },
+ "10": {
+  "questions": [
+   {
+    "q": "Which OWASP Mobile 2024 risk is M7?",
+    "o": [
+     "Insufficient Binary Protections",
+     "Insecure Communication",
+     "Inadequate Privacy Controls",
+     "Insufficient Cryptography"
+    ],
+    "why": "M7 covers code tampering and reverse engineering, e.g. weak obfuscation and no integrity checks.",
+    "p": 694
+   },
+   {
+    "q": "Outdated or flawed third-party libraries in a mobile app fall under which risk?",
+    "o": [
+     "M2 Inadequate Supply Chain Security",
+     "M8 Security Misconfiguration",
+     "M4 Insufficient Input/Output Validation",
+     "M10 Insufficient Cryptography"
+    ],
+    "why": "M2 is about weak components, libraries and app signing/distribution.",
+    "p": 690
+   },
+   {
+    "q": "The 2022 Uber breach (book example for M3) relied on which technique?",
+    "o": [
+     "MFA fatigue",
+     "SQL injection",
+     "SIM swapping",
+     "Rolling code replay"
+    ],
+    "why": "The attacker repeated push prompts until the employee approved one.",
+    "p": 691
+   },
+   {
+    "q": "'Debugging enabled in production' is a typical example of which mobile risk?",
+    "o": [
+     "M8 Security Misconfiguration",
+     "M6 Inadequate Privacy Controls",
+     "M9 Insecure Data Storage",
+     "M5 Insecure Communication"
+    ],
+    "why": "M8 includes debugging left on, unnecessary permissions and default credentials.",
+    "p": 694
+   },
+   {
+    "q": "An invisible iFrame hides a bank login under a 'Claim Your Prize' button. This is...",
+    "o": [
+     "Framing / clickjacking",
+     "A baseband attack",
+     "Dynamic runtime injection",
+     "SSLStrip"
+    ],
+    "why": "Clickjacking is also known as a user interface redress attack.",
+    "p": 698
+   },
+   {
+    "q": "Baseband attacks target which component?",
+    "o": [
+     "The GSM/3GPP baseband processor",
+     "The S@T browser on the SIM",
+     "The NFC controller",
+     "The Wi-Fi driver"
+    ],
+    "why": "A rogue cell tower talking to the baseband processor is the book's example.",
+    "p": 700
+   },
+   {
+    "q": "Which two entry points does the book name for attacks on the data center / cloud side of mobile apps?",
+    "o": [
+     "A web server and a database",
+     "A VPN gateway and a proxy",
+     "A hypervisor and a container",
+     "A DNS server and a router"
+    ],
+    "why": "Web-server attacks (XSS, CSRF...) and database attacks (SQLi, data dumping...).",
+    "p": 705
+   },
+   {
+    "q": "Which two telecom weaknesses let attackers intercept SMS codes without touching the phone?",
+    "o": [
+     "SIM-jacking (SIM swap) and SS7 exploits",
+     "BlueBorne and Simjacker",
+     "Baseband and Quishing",
+     "ARP spoofing and DNS poisoning"
+    ],
+    "why": "The book lists SIM-jacking and SS7 exploits as telecom gaps.",
+    "p": 718
+   },
+   {
+    "q": "Which attack clones a legitimate QR login code so a victim unknowingly logs the attacker in?",
+    "o": [
+     "QRLJacking",
+     "Quishing",
+     "Smishing",
+     "Simjacking"
+    ],
+    "why": "Quishing is phishing via QR codes; QRLJacking hijacks QR-based login sessions.",
+    "p": 723
+   },
+   {
+    "q": "Which Android tool does MITM, SSL stripping and MAC spoofing from the phone?",
+    "o": [
+     "zANTI",
+     "Elcomsoft Phone Breaker",
+     "Bitdefender Mobile Security",
+     "Flowmon"
+    ],
+    "why": "zANTI (Zimperium) is the book's featured Android hacking tool.",
+    "p": 727
+   },
+   {
+    "q": "Which is a basic MDM feature?",
+    "o": [
+     "Remote wipe of lost or stolen devices",
+     "Baseband patching",
+     "Flashing IoT sensor firmware",
+     "Jamming radio signals"
+    ],
+    "why": "MDM basics: passcode, remote lock, remote wipe, rooted/jailbroken detection, monitoring.",
+    "p": 738
+   },
+   {
+    "q": "Which BYOD measure verifies both user and device before every access?",
+    "o": [
+     "Zero Trust Network Access (ZTNA)",
+     "Security through obscurity",
+     "A captive portal",
+     "SSL stripping"
+    ],
+    "why": "ZTNA appears with MFA, MDM and a separate corporate Wi-Fi in the BYOD measures.",
+    "p": 739
+   },
+   {
+    "q": "IoT is also known as...",
+    "o": [
+     "Internet of Everything (IoE)",
+     "Internet of Operations",
+     "Industrial Intranet",
+     "Internet of Edges"
+    ],
+    "why": "The book gives Internet of Everything as the alternative name.",
+    "p": 743
+   },
+   {
+    "q": "What are the four layers of the book's IoT architecture?",
+    "o": [
+     "Perception, Network, Data Processing, Application",
+     "Physical, Transport, Session, Presentation",
+     "Edge, Fog, Core, Cloud",
+     "Sensor, Gateway, Server, Client"
+    ],
+    "why": "The Perception layer is also called the Sensor layer; Data Processing is the Middleware layer.",
+    "p": 746
+   },
+   {
+    "q": "Which threats does the book list for the IoT Perception layer?",
+    "o": [
+     "Eavesdropping, node capture, timing attack",
+     "XSS and malicious code",
+     "DoS and malicious insider",
+     "MITM, storage and exploit attacks"
+    ],
+    "why": "Perception = the physical sensors, so physical and side-channel style threats.",
+    "p": 747
+   },
+   {
+    "q": "Which OWASP IoT threat is #1 in the book's list?",
+    "o": [
+     "Weak, Guessable, or Hardcoded Passwords",
+     "Insecure Network Services",
+     "Lack of Physical Hardening",
+     "Insecure Default Settings"
+    ],
+    "why": "Default credentials are the classic IoT weakness.",
+    "p": 756
+   },
+   {
+    "q": "What is the order of an IoT DDoS attack in the book?",
+    "o": [
+     "Gain remote access, inject malware, launch attack via C&C, impact on target",
+     "Inject malware, jam the signal, replay the code, impact",
+     "Enumerate buckets, exfiltrate, cover tracks, impact",
+     "Phish, harvest, pivot, encrypt"
+    ],
+    "why": "Compromised devices obey the command-and-control server.",
+    "p": 762
+   },
+   {
+    "q": "A rolling code attack uses which combination?",
+    "o": [
+     "A jammer plus a sniffer",
+     "Phishing plus a keylogger",
+     "Bluetooth pairing plus MITM",
+     "SQLi plus XSS"
+    ],
+    "why": "Jamming stops the car from receiving the code while the sniffer records it.",
+    "p": 764
+   },
+   {
+    "q": "Which tools does the book name for rolling code attacks?",
+    "o": [
+     "HackRF One and RFCrack",
+     "CatSniffer and KillerBee",
+     "Nmap and Airmon-ng",
+     "Wireshark and tcpdump"
+    ],
+    "why": "Both are RF tools used to capture and replay key fob signals.",
+    "p": 764
+   },
+   {
+    "q": "Which port should be monitored because infected IoT devices spread malicious files through it?",
+    "o": [
+     "48101",
+     "23",
+     "502",
+     "1900"
+    ],
+    "why": "Port 48101 is called out in the IoT countermeasures.",
+    "p": 771
+   },
+   {
+    "q": "Which IoT countermeasure targets telnet?",
+    "o": [
+     "Disable telnet (port 23)",
+     "Enable port 23 behind a VPN",
+     "Open the UPnP port",
+     "Use port 80"
+    ],
+    "why": "Telnet is clear text; the book also says to disable UPnP on routers.",
+    "p": 771
+   },
+   {
+    "q": "Which are ICS components named in the book?",
+    "o": [
+     "SCADA, RTUs, PLCs, DCSs",
+     "SIEM, CASB, IDaaS, HMD",
+     "MDM, MAM, EMM, BYOD",
+     "WAF, IPS, NAC, DLP"
+    ],
+    "why": "Industrial control systems include SCADA, RTUs, PLCs and DCSs.",
+    "p": 775
+   },
+   {
+    "q": "Which are non-proprietary industrial protocols in the book?",
+    "o": [
+     "Modbus, OPC, DNP3, CIP",
+     "S7, CDA, SRTP",
+     "MQTT, ZigBee, 6LoWPAN",
+     "HTTP, FTP, Telnet"
+    ],
+    "why": "S7, CDA and SRTP are the proprietary ones.",
+    "p": 777
+   },
+   {
+    "q": "The Purdue model is derived from...",
+    "o": [
+     "PERA",
+     "The OSI model",
+     "NIST CSF",
+     "ISO 9001"
+    ],
+    "why": "It is also known as the Industrial Automation and Control System reference model.",
+    "p": 780
+   },
+   {
+    "q": "Which Purdue level holds data historians and MES?",
+    "o": [
+     "Level 3",
+     "Level 1",
+     "Level 4",
+     "Level 0"
+    ],
+    "why": "Level 3 covers production management, batch management, historians and MES.",
+    "p": 782
+   },
+   {
+    "q": "Level 2 of the Purdue model (Control Systems / Area Supervisory Controls) contains...",
+    "o": [
+     "DCS, SCADA software and HMIs",
+     "Only physical sensors",
+     "ERP servers",
+     "Domain controllers"
+    ],
+    "why": "Level 2 is the supervisory layer; Level 1 holds intelligent devices such as RTUs and PID controllers.",
+    "p": 782
+   },
+   {
+    "q": "Level 0 of the Purdue model is called...",
+    "o": [
+     "Physical Process",
+     "Intelligent Devices",
+     "The IDMZ",
+     "Site Operations"
+    ],
+    "why": "Level 0 is the actual process with sensors and actuators.",
+    "p": 782
+   },
+   {
+    "q": "Which remote management protocols does the book call out as OT security challenges?",
+    "o": [
+     "RDP, VNC and SSH",
+     "Modbus, CIP and DNP3",
+     "MQTT and CoAP",
+     "SMTP and IMAP"
+    ],
+    "why": "Remote management protocols widen the attack surface of OT networks.",
+    "p": 785
+   }
+  ],
+  "terms": [
+   {
+    "t": "OWASP Mobile Top 10 (2024)",
+    "m": "A ranked list of mobile risks from M1 Improper Credential Usage to M10 Insufficient Cryptography.",
+    "p": 689
+   },
+   {
+    "t": "Man-in-the-Mobile",
+    "m": "Malware on the phone that captures SMS/voice one-time passwords and forwards them to an attacker.",
+    "p": 699
+   },
+   {
+    "t": "SSLStrip",
+    "m": "A MITM technique that silently downgrades HTTPS connections to HTTP.",
+    "p": 705
+   },
+   {
+    "t": "MDM",
+    "m": "Mobile Device Management: distributes apps and settings and enforces passcode, remote lock/wipe and rooted-device detection.",
+    "p": 738
+   },
+   {
+    "t": "BYOD",
+    "m": "Bring Your Own Device: staff use personal devices for work, raising risks like data leakage and lost devices.",
+    "p": 732
+   },
+   {
+    "t": "ZTNA",
+    "m": "Zero Trust Network Access: verify user and device for every access request; one of the book's BYOD measures.",
+    "p": 739
+   },
+   {
+    "t": "IoT / IoE",
+    "m": "Internet of Things (or Everything): web-enabled devices that sense, collect and transmit data.",
+    "p": 743
+   },
+   {
+    "t": "OT / ICS",
+    "m": "Operational Technology controls physical processes; Industrial Control Systems include SCADA, RTUs, PLCs and DCSs.",
+    "p": 775
+   },
+   {
+    "t": "IIoT / Industry 4.0",
+    "m": "IoT applied to industrial operations, resulting from IT/OT convergence.",
+    "p": 778
+   },
+   {
+    "t": "IDMZ",
+    "m": "Industrial DMZ: the buffer between IT and OT that inspects, filters and isolates traffic.",
+    "p": 781
+   },
+   {
+    "t": "HMI",
+    "m": "Human-Machine Interface used by operators at Level 2; nicknamed 'Hacker-Machine Interface' in the book.",
+    "p": 788
+   },
+   {
+    "t": "mbtget",
+    "m": "A Perl-based command-line tool for Modbus transactions (TCP and RTU).",
+    "p": 790
+   }
+  ]
+ },
+ "11": {
+  "questions": [
+   {
+    "q": "Which cloud characteristic lets users provision resources without human interaction from the provider?",
+    "o": [
+     "On-demand self-service",
+     "Resource pooling",
+     "Measured service",
+     "Broad network access"
+    ],
+    "why": "Self-service provisioning is the first characteristic in the book's list.",
+    "p": 801
+   },
+   {
+    "q": "Which characteristic is the 'pay-per-use' metering?",
+    "o": [
+     "Measured service",
+     "Rapid elasticity",
+     "Resource pooling",
+     "Automated management"
+    ],
+    "why": "Measured service means you pay for what you use.",
+    "p": 802
+   },
+   {
+    "q": "A multi-tenant model where resources are dynamically assigned is called...",
+    "o": [
+     "Resource pooling",
+     "Rapid elasticity",
+     "On-demand self-service",
+     "Measured service"
+    ],
+    "why": "Tenants share a pool of physical and virtual resources.",
+    "p": 802
+   },
+   {
+    "q": "Amazon EC2 and Rackspace are the book's examples of...",
+    "o": [
+     "IaaS",
+     "PaaS",
+     "SaaS",
+     "FaaS"
+    ],
+    "why": "IaaS rents compute, storage and networking on demand.",
+    "p": 803
+   },
+   {
+    "q": "Google Docs and Salesforce CRM are examples of...",
+    "o": [
+     "SaaS",
+     "PaaS",
+     "IaaS",
+     "IDaaS"
+    ],
+    "why": "SaaS delivers applications through a browser.",
+    "p": 805
+   },
+   {
+    "q": "Which service model provides SSO, MFA and Identity Governance and Administration?",
+    "o": [
+     "IDaaS",
+     "SECaaS",
+     "CaaS",
+     "FaaS"
+    ],
+    "why": "Okta, OneLogin and Azure Active Directory are the book's IDaaS examples.",
+    "p": 805
+   },
+   {
+    "q": "Which model delivers SIEM, IDS, anti-malware and pen-testing as a cloud service?",
+    "o": [
+     "SECaaS",
+     "IDaaS",
+     "IaaS",
+     "CaaS"
+    ],
+    "why": "Security-as-a-Service; Microsoft Sentinel is the book's example.",
+    "p": 806
+   },
+   {
+    "q": "Which model 'inherits features of both IaaS and PaaS'?",
+    "o": [
+     "CaaS",
+     "SaaS",
+     "FaaS",
+     "SECaaS"
+    ],
+    "why": "Container-as-a-Service: containers and clusters as a service.",
+    "p": 807
+   },
+   {
+    "q": "Which model does not charge you when your code is not running?",
+    "o": [
+     "FaaS",
+     "IaaS",
+     "SaaS",
+     "CaaS"
+    ],
+    "why": "AWS Lambda, Google Cloud Functions and Azure Functions are FaaS examples.",
+    "p": 808
+   },
+   {
+    "q": "In the book's shared responsibility description, what does the provider take on?",
+    "o": [
+     "Physical hardware and the cloud platform",
+     "Customer passwords",
+     "User access permissions",
+     "Customer encryption choices"
+    ],
+    "why": "Even so, you must set strong passwords, manage permissions and enable encryption.",
+    "p": 809
+   },
+   {
+    "q": "Which deployment model is exclusively for one organization behind its own firewall?",
+    "o": [
+     "Private cloud",
+     "Community cloud",
+     "Public cloud",
+     "Hybrid cloud"
+    ],
+    "why": "Private cloud makes SOX, PCI DSS and HIPAA compliance easier.",
+    "p": 814
+   },
+   {
+    "q": "A disadvantage specific to community cloud is...",
+    "o": [
+     "Lack of a legal entity in case of liability",
+     "High cost and on-site maintenance",
+     "Total dependency on the internet",
+     "Vendor lock-in through proprietary APIs"
+    ],
+    "why": "A shared community cloud has no single legal entity to answer for liability.",
+    "p": 815
+   },
+   {
+    "q": "Which deployment model spreads workloads across several cloud vendors under one interface?",
+    "o": [
+     "Multi-cloud",
+     "Hybrid cloud",
+     "Community cloud",
+     "Public cloud"
+    ],
+    "why": "Multi-cloud lowers vendor lock-in and DDoS risk but increases the attack surface.",
+    "p": 817
+   },
+   {
+    "q": "Which layers make up the book's cloud storage architecture?",
+    "o": [
+     "Front-end, middleware, back-end",
+     "Presentation, application, data",
+     "Edge, fog, core",
+     "Perception, network, application"
+    ],
+    "why": "Middleware handles replication and de-duplication.",
+    "p": 819
+   },
+   {
+    "q": "Which storage type stores data as objects with metadata and unique IDs?",
+    "o": [
+     "Object storage",
+     "Block storage",
+     "File storage",
+     "Tape storage"
+    ],
+    "why": "Block storage suits databases and VMs; file storage uses directories.",
+    "p": 819
+   },
+   {
+    "q": "Which container property differs from VMs?",
+    "o": [
+     "Containers share a single host operating system",
+     "Each container has its own hypervisor",
+     "Containers boot in minutes",
+     "Containers use hardware-level isolation"
+    ],
+    "why": "VMs have independent OSes; containers are lightweight, kernel-level isolated.",
+    "p": 828
+   },
+   {
+    "q": "Which Docker command lists all containers, including stopped ones?",
+    "o": [
+     "docker ps -a",
+     "docker ps",
+     "docker images",
+     "docker search"
+    ],
+    "why": "docker ps shows only running containers.",
+    "p": 830
+   },
+   {
+    "q": "Which Docker tool defines multi-container apps in a single YAML file?",
+    "o": [
+     "Docker Compose",
+     "Docker Swarm",
+     "Docker Hub",
+     "Dockerfile"
+    ],
+    "why": "Swarm clusters engines; Compose describes multi-container apps.",
+    "p": 830
+   },
+   {
+    "q": "Kubernetes was created by...",
+    "o": [
+     "Google",
+     "Docker Inc.",
+     "Red Hat",
+     "Amazon"
+    ],
+    "why": "Open-source container orchestration from Google.",
+    "p": 834
+   },
+   {
+    "q": "Which Kubernetes feature replaces failed containers automatically?",
+    "o": [
+     "Self-healing",
+     "Automatic bin packing",
+     "Service discovery",
+     "Storage orchestration"
+    ],
+    "why": "Self-healing restarts and replaces broken containers.",
+    "p": 835
+   },
+   {
+    "q": "Which tools scan container images in the book's supply-chain defense?",
+    "o": [
+     "Trivy and Clair",
+     "Kustomize and Pacu",
+     "lazys3 and Nimbostratus",
+     "mbtget and Flowmon"
+    ],
+    "why": "Kustomize helps with misconfigured containers; Trivy and Clair scan images.",
+    "p": 840
+   },
+   {
+    "q": "OWASP Cloud risk R1 is...",
+    "o": [
+     "Accountability and Data Risks",
+     "User Identity Federation",
+     "Legal and Regulatory Compliance",
+     "Business Continuity and Resiliency"
+    ],
+    "why": "R1 is about loss of data accountability and control.",
+    "p": 844
+   },
+   {
+    "q": "OWASP Cloud risk R7 is...",
+    "o": [
+     "Multi-Tenancy and Physical Security",
+     "Service and Data Integration",
+     "Infrastructure Security",
+     "Non-Production Environment Exposure"
+    ],
+    "why": "Inadequate logical segregation lets tenants interfere with each other.",
+    "p": 844
+   },
+   {
+    "q": "OWASP Cloud risk R10 is...",
+    "o": [
+     "Non-Production Environment Exposure",
+     "Infrastructure Security",
+     "Service and Data Integration",
+     "Accountability and Data Risks"
+    ],
+    "why": "Dev and test environments raise the risk of unauthorized access.",
+    "p": 845
+   },
+   {
+    "q": "The 2019 Facebook breach of 540 million records was caused by...",
+    "o": [
+     "A misconfigured cloud database",
+     "A SOAP wrapping flaw",
+     "A SIM swap",
+     "A Graph API leak"
+    ],
+    "why": "Data breach / misconfiguration, per the book.",
+    "p": 847
+   },
+   {
+    "q": "Yahoo 2013 (3 billion accounts) illustrates...",
+    "o": [
+     "Account hijacking",
+     "Insecure APIs",
+     "Misconfiguration",
+     "Container vulnerabilities"
+    ],
+    "why": "Yahoo 2013 is the book's account hijacking example.",
+    "p": 850
+   },
+   {
+    "q": "What are the three insider threat types in the book?",
+    "o": [
+     "Malicious, unintentional, compromised",
+     "Internal, external, hybrid",
+     "Active, passive, dormant",
+     "Privileged, standard, guest"
+    ],
+    "why": "Capital One 2019 and Tesla 2018 are the insider examples.",
+    "p": 851
+   },
+   {
+    "q": "Operation Cloud Hopper (2017) targeted...",
+    "o": [
+     "Managed service providers",
+     "Container registries",
+     "Social networks",
+     "Bare-metal BMCs"
+    ],
+    "why": "APT10's campaign hit MSPs and, through them, their customers.",
+    "p": 858
+   },
+   {
+    "q": "Which attack needs a malicious VM on the same physical host as the victim?",
+    "o": [
+     "Side-channel attack",
+     "Wrapping attack",
+     "Man-in-the-Cloud",
+     "Cloudborne"
+    ],
+    "why": "Co-residence lets the attacker watch shared resources such as the CPU cache.",
+    "p": 861
+   },
+   {
+    "q": "A wrapping attack targets...",
+    "o": [
+     "SOAP/XML signature validation",
+     "The Docker daemon",
+     "OAuth tokens in the browser",
+     "BMC firmware"
+    ],
+    "why": "The attacker relocates the body so the original signature still validates.",
+    "p": 863
+   },
+   {
+    "q": "Which JavaScript miners does the book name for cloud cryptojacking?",
+    "o": [
+     "CoinHive and Cryptoloot",
+     "Mirai and Zeus",
+     "Pacu and lazys3",
+     "Trivy and Clair"
+    ],
+    "why": "Attackers hide them with encoding, redirects and obfuscation.",
+    "p": 869
+   },
+   {
+    "q": "Which tool brute-forces S3 bucket names using permutations?",
+    "o": [
+     "lazys3",
+     "Pacu",
+     "Nimbostratus",
+     "Qualys"
+    ],
+    "why": "lazys3 is a Ruby script that guesses bucket names from a company name.",
+    "p": 873
+   }
+  ],
+  "terms": [
+   {
+    "t": "Cloud computing",
+    "m": "On-demand IT delivered as metered services over networks.",
+    "p": 801
+   },
+   {
+    "t": "Resource pooling",
+    "m": "Multi-tenant model where physical and virtual resources are dynamically assigned to users.",
+    "p": 802
+   },
+   {
+    "t": "IaaS / PaaS / SaaS",
+    "m": "Rent infrastructure, a platform, or finished software as a service.",
+    "p": 809
+   },
+   {
+    "t": "Hybrid cloud",
+    "m": "Two or more cloud types (private, public, community) working together as separate entities.",
+    "p": 816
+   },
+   {
+    "t": "Docker Compose / Swarm",
+    "m": "Compose defines multi-container apps in one YAML file; Swarm clusters Docker engines into one virtual host.",
+    "p": 830
+   },
+   {
+    "t": "Noisy neighbor",
+    "m": "A container that hogs resources and starves the others; mitigated with limits and requests.",
+    "p": 839
+   },
+   {
+    "t": "Trivy / Clair",
+    "m": "Image scanners used against container supply-chain attacks.",
+    "p": 840
+   },
+   {
+    "t": "Insecure API",
+    "m": "An API lacking authentication, input validation or encryption; examples include Uber 2016 and T-Mobile 2023.",
+    "p": 848
+   },
+   {
+    "t": "Misconfiguration",
+    "m": "Default settings, public buckets and weak change management; a leading cause of cloud breaches.",
+    "p": 855
+   },
+   {
+    "t": "CASB",
+    "m": "Cloud Access Security Broker: enforces security between users and cloud services.",
+    "p": 879
+   }
+  ]
+ },
+ "12": {
+  "questions": [
+   {
+    "q": "Which assessment takes the attacker's role to see whether vulnerabilities are exploitable?",
+    "o": [
+     "Penetration test",
+     "Security audit",
+     "Vulnerability assessment",
+     "Compliance review"
+    ],
+    "why": "It shows exploitability and potential impact.",
+    "p": 891
+   },
+   {
+    "q": "Pen testing is especially beneficial for organizations with...",
+    "o": [
+     "A mature security posture",
+     "No security controls",
+     "Only cloud workloads",
+     "No IT staff"
+    ],
+    "why": "Mature organizations get the most from attack simulation.",
+    "p": 891
+   },
+   {
+    "q": "Black box testing is also called...",
+    "o": [
+     "Zero-knowledge testing",
+     "Partial-knowledge testing",
+     "Full-knowledge testing",
+     "Structural testing"
+    ],
+    "why": "The tester starts with no internal information.",
+    "p": 893
+   },
+   {
+    "q": "Gray box testing is also called...",
+    "o": [
+     "Partial-knowledge testing",
+     "Zero-knowledge testing",
+     "Full-knowledge testing",
+     "Blind testing"
+    ],
+    "why": "The tester gets some details, such as limited-privilege accounts.",
+    "p": 893
+   },
+   {
+    "q": "Which approach gives the tester source code and network topology documents?",
+    "o": [
+     "White box",
+     "Black box",
+     "Gray box",
+     "Social engineering"
+    ],
+    "why": "White box = full knowledge, ideal for comprehensive audits.",
+    "p": 894
+   },
+   {
+    "q": "Which approach best replicates an external attacker with no prior information?",
+    "o": [
+     "Black box",
+     "Gray box",
+     "White box",
+     "Internal testing"
+    ],
+    "why": "The tester finds public systems, open ports and services from scratch.",
+    "p": 893
+   },
+   {
+    "q": "Which type uses phishing, pretexting and baiting?",
+    "o": [
+     "Social engineering testing",
+     "Application testing",
+     "Wireless testing",
+     "External network testing"
+    ],
+    "why": "It targets the human element.",
+    "p": 896
+   },
+   {
+    "q": "Which type involves impersonating delivery staff to test locks and access control?",
+    "o": [
+     "Physical penetration testing",
+     "Wireless testing",
+     "External network testing",
+     "Application testing"
+    ],
+    "why": "Physical testing covers buildings, data centers and restricted areas.",
+    "p": 896
+   },
+   {
+    "q": "Which type uses a red team and a blue team to evaluate incident response?",
+    "o": [
+     "Red teaming",
+     "Gray box",
+     "Internal testing",
+     "Vulnerability assessment"
+    ],
+    "why": "Red = offensive, blue = defensive, watching in real time.",
+    "p": 897
+   },
+   {
+    "q": "In which phase are scope, objectives, timelines and rules of engagement set?",
+    "o": [
+     "Pre-attack",
+     "Attack",
+     "Post-attack",
+     "Remediation validation"
+    ],
+    "why": "Explicit authorization is also obtained here.",
+    "p": 898
+   },
+   {
+    "q": "Which tools does the book name for the attack phase?",
+    "o": [
+     "Metasploit and Burp Suite",
+     "Wireshark and Nmap",
+     "Qualys and Prisma",
+     "Trivy and Clair"
+    ],
+    "why": "They help imitate SQLi, XSS and privilege escalation attacks.",
+    "p": 899
+   },
+   {
+    "q": "DoS-type testing may be performed only...",
+    "o": [
+     "If explicitly authorized",
+     "Always",
+     "Never",
+     "During business hours"
+    ],
+    "why": "The attack phase says to avoid damage; DoS only if explicitly authorized.",
+    "p": 899
+   },
+   {
+    "q": "What is the last stage of the post-attack phase?",
+    "o": [
+     "Remediation validation",
+     "Oral report",
+     "Evidence collection",
+     "Scope definition"
+    ],
+    "why": "A re-test confirms that the fixes really work.",
+    "p": 900
+   },
+   {
+    "q": "Who developed OSSTMM?",
+    "o": [
+     "Pete Herzog",
+     "Kevin Mitnick",
+     "Bruce Schneier",
+     "Dan Kaminsky"
+    ],
+    "why": "OSSTMM emphasizes measurable security metrics.",
+    "p": 901
+   },
+   {
+    "q": "Which methodology is supported by OISSG and no longer actively maintained?",
+    "o": [
+     "ISSAF",
+     "OSSTMM",
+     "PTES",
+     "NIST SP 800-115"
+    ],
+    "why": "ISSAF links pen test steps to tools.",
+    "p": 901
+   },
+   {
+    "q": "Which methodology runs from pre-engagement through reporting and includes post-exploitation?",
+    "o": [
+     "PTES",
+     "OWASP",
+     "CREST",
+     "OSSTMM"
+    ],
+    "why": "PTES = Penetration Testing Execution Standard.",
+    "p": 902
+   },
+   {
+    "q": "CREST is...",
+    "o": [
+     "A not-for-profit accreditation body",
+     "A pen testing tool",
+     "A government agency",
+     "A web application framework"
+    ],
+    "why": "Council for Registered Ethical Security Testers.",
+    "p": 902
+   },
+   {
+    "q": "Which is NOT one of the book's 'when to test' categories?",
+    "o": [
+     "Random testing",
+     "Pre-deployment testing",
+     "Periodic testing",
+     "Event-driven testing"
+    ],
+    "why": "Pre-deployment, periodic and event-driven are the three.",
+    "p": 904
+   }
+  ],
+  "terms": [
+   {
+    "t": "Penetration testing",
+    "m": "Authorized, proactive simulation of real-world attacks to find vulnerabilities before attackers do.",
+    "p": 888
+   },
+   {
+    "t": "Security audit",
+    "m": "Assessment of compliance with regulations, policies and legal frameworks.",
+    "p": 890
+   },
+   {
+    "t": "Vulnerability assessment",
+    "m": "Identifying, classifying and prioritizing weaknesses, without testing exploitability.",
+    "p": 891
+   },
+   {
+    "t": "Black box test",
+    "m": "Zero-knowledge test that simulates an external hacker.",
+    "p": 893
+   },
+   {
+    "t": "Gray box test",
+    "m": "Partial-knowledge test, e.g. with limited-privilege accounts; simulates an insider.",
+    "p": 893
+   },
+   {
+    "t": "White box test",
+    "m": "Full-knowledge test with source code and topology; suited to comprehensive audits.",
+    "p": 894
+   },
+   {
+    "t": "Pre-attack phase",
+    "m": "Planning and reconnaissance: scope, authorization, rules of engagement, passive and active recon.",
+    "p": 898
+   },
+   {
+    "t": "Attack phase",
+    "m": "Exploitation and maintaining access, with documentation and no unnecessary damage.",
+    "p": 899
+   },
+   {
+    "t": "Post-attack phase",
+    "m": "Cleanup, reporting, remediation and a follow-up test.",
+    "p": 900
+   },
+   {
+    "t": "Written authorization",
+    "m": "Explicit signed consent with documented scope; the first ethical rule of pen testing.",
+    "p": 906
+   },
+   {
+    "t": "Remediation validation",
+    "m": "A follow-up test to confirm fixes work; the last stage of the post-attack phase.",
+    "p": 900
+   },
+   {
+    "t": "Indirect testing",
+    "m": "Collecting evidence that an exploit is likely rather than exploiting directly, to avoid DoS conditions.",
+    "p": 911
+   }
+  ]
+ }
+}

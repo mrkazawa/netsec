@@ -253,7 +253,7 @@ dict(no=3, weeks=(9, 12), name="AFL-3", slug="afl-3", weight=25, part="P2", leve
           ev="Timeline with log line numbers and OWASP categories",
           links={"a3anal": "You build a sequence from log lines, the core of the report.", "a3risk": "You say which data these requests could have exposed."}),
         A(wk=11, name="Wireless and device review", kind="Class activity", goal="Analyse weak points of Wi-Fi, phones and smart devices.",
-          steps=["Compare the protection of WEP, WPA2 and WPA3 in the Cyber Range simulation.", "Review a wireless controller log for an unknown access point.",
+          steps=["Compare the protection of WEP, WPA2 and WPA3 in the simulation of week 11.", "Review a wireless controller log for an unknown access point.",
                  "Check the device list for default settings and missing updates.", "Choose the device with the highest risk and defend the choice."],
           ev="Review table and one defended choice",
           links={"a3anal": "You add a third evidence source to the investigation.", "a3risk": "You rank devices by risk for the business."}),

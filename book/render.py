@@ -55,9 +55,12 @@ def more(sec):
     return f'<div class="more"><span class="more-t">More in the EHE book</span><ul>{a}</ul></div>'
 
 
-def words(wk):
-    li = "".join(f'<li><b>{html.escape(t["t"])}</b><span class="m">{html.escape(t["m"])}</span><a href="../book/#p={t["p"]}" target="ehe-book">p. {t["p"]}</a></li>' for m in EXAM for t in EXAM[m]["terms"] if taught(m, t["p"]) == wk)
+def word_list(ts):
+    li = "".join(f'<li><b>{html.escape(t["t"])}</b><span class="m">{html.escape(t["m"])}</span><a href="../book/#p={t["p"]}" target="ehe-book">p. {t["p"]}</a></li>' for t in ts)
     return f'<div class="words"><div class="bar"></div><ul>{li}</ul></div>'
+
+
+def words(wk): return word_list([t for m in EXAM for t in EXAM[m]["terms"] if taught(m, t["p"]) == wk])
 
 
 def bank(weeks): return [[q["q"], q["o"], q["why"], q["p"], m] for m in EXAM for q in EXAM[m]["questions"] if taught(m, q["p"]) in weeks]
@@ -151,8 +154,10 @@ def chapter(c, week, module, labels):
     out.append("Practice only: no grade, and nothing is stored." + (" The questions are written from the EHE book, in the style of the exam." if week["ehe"] else ""))
     out.append(practice(bank([c["wk"]]) + own(c), 10))
     lab = LAB[c["wk"]]
+    from exercises import chapter_line
     out.append("## Practise it")
-    out.append(f"**{lab['title']}** · {lab['min']} minutes, on your own practice computer, no grade. {lab['goal']} [Start the practice](../practice/{slug(c)}.md)")
+    out.append(chapter_line(c["wk"]))
+    out.append(f"**On your own practice computer** · {lab['title']}, {lab['min']} minutes. {lab['goal']} [Start the practice](../practice/{slug(c)}.md)")
     out.append(f"## Take it to {module['name']}")
     out.append(c["use"] + f" [Open the assignment](../tasks/{module['slug']}.md)")
     return "\n\n".join(out)

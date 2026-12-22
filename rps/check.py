@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Automated OBE checks on the lesson plan sources. Run: python rps/check.py (also run in CI before publishing)."""
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import *            # noqa: E402,F403
 from modules import MODULES   # noqa: E402
@@ -107,6 +107,27 @@ def run():
     t("Every exam word has a short meaning and a page inside its module", not bad, str(bad))
     long_ = sum(len(q["o"][0]) == max(map(len, q["o"])) and [len(o) for o in q["o"]].count(len(q["o"][0])) == 1 for _, q in Q)
     t("The longest option does not give the answer away (at most 45%)", long_ <= .45 * len(Q), f"{long_} of {len(Q)}")
+    # exercises in the browser
+    from exercises import RANGE, MORE, data
+    learn = [w["wk"] for w in WEEKS if not w.get("assess")]
+    t("Every learning week has exercises in the browser, assessment weeks have none", sorted(RANGE) == learn and all(r["items"] for r in RANGE.values()))
+    ids = [i["id"] for r in RANGE.values() for i in r["items"]]
+    t("Every exercise has its own name", len(set(ids)) == len(ids), str([x for x in ids if ids.count(x) > 1]))
+    miss = [i["id"] for wk, r in RANGE.items() for i in r["items"] if i["k"] != "try" and i["id"] not in data(wk)]
+    t("Every sorting, ordering, step and story exercise has its content", not miss, str(miss))
+    bad = [i["id"] for wk, r in RANGE.items() for i in r["items"] if i["w"] == "classify" for d in [data(wk)[i["id"]]]
+           if any(not set([x["b"]] if isinstance(x["b"], str) else x["b"]) <= {b["id"] for b in d["buckets"]} for x in d["items"])]
+    t("Every card in a sorting exercise has a right place", not bad, str(bad))
+    emo = [x for wk in RANGE for x in data(wk) if re.search("[\U0001F000-\U0001FAFF]", json.dumps(data(wk)[x], ensure_ascii=False))]
+    t("No exercise uses emoji", not emo, str(emo))
+    X = [(m, q) for m in MORE for q in MORE[m]["questions"]]
+    bad = [q["q"][:50] for m, q in X if len(set(q["o"])) != 4 or not q["why"] or not MOD_START[m] <= q["p"] < ends[m]]
+    t("Every extra question has four different options, a reason and a page inside its module", not bad, str(bad))
+    t("No extra question repeats another question", len({q["q"] for _, q in X + Q}) == len(X + Q))
+    bad = [(m, x["t"], x["p"]) for m in MORE for x in MORE[m]["terms"] if not MOD_START[m] <= x["p"] < ends[m]]
+    t("Every extra word has a page inside its module", not bad, str(bad))
+    long_ = sum(len(q["o"][0]) > max(map(len, q["o"][1:])) for _, q in X)
+    t("The longest option does not give the extra answers away (at most 45%)", long_ <= .45 * len(X), f"{long_} of {len(X)}")
     # practice tasks
     from labs import LABS
     t("Every learning week has one practice task, assessment weeks have none", [x["wk"] for x in LABS] == [w["wk"] for w in WEEKS if not w.get("assess")])

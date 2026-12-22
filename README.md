@@ -13,6 +13,10 @@ The Markdown pages in `docs/` are generated and not committed. Edit the sources 
 | `rps/check.py` | OBE checks. The site is not published if one fails |
 | `book/chapters_a.py`, `book/chapters_b.py` | Text, exercises and book pages of the twelve chapters. Weeks 4, 8, 12 and 16 are review pages made by `book/render.py` |
 | `book/exam.json` | Exam words and practice questions per EHE module: right option first, reason, book page. Used by the chapter quizzes, the review quizzes and the mock exam |
+| `range/range.json` | List of the browser exercises per week, and what each one shows |
+| `docs/assets/range/` | The exercises themselves: `core.js` and `widgets.js` run them, `week-NN.js` holds the sorting, step and story content, `sims-*.js` the simulations |
+| `book/exercises.py`, `book/icons.py` | The exercise pages and their small drawings |
+| `book/more.json` | Extra questions and words for the exercise pages and the mock exam, same form as `exam.json` |
 | `labs/labs.py` | Twelve practice tasks: steps, expected output, questions |
 | `labs/make_files.py`, `labs/network/` | The invented practice files, and the shop network of weeks 13 to 15. Packed into one zip at every build |
 | `labs/test.py` | Types every command on an Ubuntu 24.04 machine and compares the output. Run it after changing a task |
@@ -31,8 +35,10 @@ A push to `main` checks, builds and publishes the site.
 
 Colours in the drawings: red is the attacker, green is protection, yellow is data, blue is network equipment.
 
+The browser exercises came from the older Ethical Hacking course site (uco-ethical-hacking) and were adapted to this lesson plan.
+
 Page numbers are PDF pages of the EHE v2 e-book (978 pages). A new edition needs new numbers.
 
-Third-party code in `docs/assets/vendor/`: pdf.js (Apache 2.0) and the CVSS 4.0 calculator by FIRST (BSD 2-Clause). The licences are next to the code.
+Third-party code in `docs/assets/vendor/`: pdf.js (Apache 2.0), sql.js (MIT) and the CVSS 4.0 calculator by FIRST (BSD 2-Clause). The licences are next to the code.
 
 Do not commit answer keys, evidence packs, incident cards or EC-Council material. This repository is public.

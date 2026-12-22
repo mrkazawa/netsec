@@ -1,0 +1,1226 @@
+{
+ "1": {
+  "items": [
+   {
+    "id": "m01-did",
+    "w": "did",
+    "k": "try",
+    "t": "Layers of defence on a budget",
+    "why": [
+     "No single layer stops everything; each wave is stopped by the layer that matches it.",
+     "Spend across layers: policies and awareness, perimeter, host, application and data all matter.",
+     "Matching countermeasures: awareness training, firewalls, patching, input validation, encryption and backups."
+    ]
+   },
+   {
+    "id": "m01-flow-aaa",
+    "w": "flow",
+    "k": "watch",
+    "t": "AAA with a RADIUS server",
+    "why": []
+   },
+   {
+    "id": "m01-flow-zt",
+    "w": "flow",
+    "k": "watch",
+    "t": "Zero Trust: an access request",
+    "why": []
+   },
+   {
+    "id": "m01-cia",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which pillar does it protect?",
+    "why": []
+   },
+   {
+    "id": "m01-attacks",
+    "w": "classify",
+    "k": "sort",
+    "t": "Five classes of attack",
+    "why": []
+   },
+   {
+    "id": "m01-zt",
+    "w": "order",
+    "k": "order",
+    "t": "Zero Trust: the five steps",
+    "why": []
+   },
+   {
+    "id": "m01-aaa",
+    "w": "order",
+    "k": "order",
+    "t": "AAA in the right order",
+    "why": []
+   },
+   {
+    "id": "m01-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "Launch week at PT Nusantara Retail",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m01.js"
+  ]
+ },
+ "2": {
+  "items": [
+   {
+    "id": "m02-flow-cycle",
+    "w": "flow",
+    "k": "watch",
+    "t": "The five phases, as a story",
+    "why": []
+   },
+   {
+    "id": "m02-flow-killchain",
+    "w": "flow",
+    "k": "watch",
+    "t": "Kill chain: ransomware in a hospital",
+    "why": []
+   },
+   {
+    "id": "m01-laws",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which law or standard fits?",
+    "why": []
+   },
+   {
+    "id": "m02-hat",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which kind of hacker? The hats",
+    "why": []
+   },
+   {
+    "id": "m02-actors",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which kind of hacker? The groups",
+    "why": []
+   },
+   {
+    "id": "m02-roe",
+    "w": "classify",
+    "k": "sort",
+    "t": "Allowed or not allowed in a test?",
+    "why": []
+   },
+   {
+    "id": "m02-ioc",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which kind of indicator?",
+    "why": []
+   },
+   {
+    "id": "m02-tactics",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which ATT&CK tactic?",
+    "why": []
+   },
+   {
+    "id": "m02-cycle",
+    "w": "order",
+    "k": "order",
+    "t": "The hacking cycle in order",
+    "why": []
+   },
+   {
+    "id": "m02-killchain",
+    "w": "order",
+    "k": "order",
+    "t": "The kill chain in order",
+    "why": []
+   },
+   {
+    "id": "m02-audit",
+    "w": "order",
+    "k": "order",
+    "t": "Security audit in five steps",
+    "why": []
+   },
+   {
+    "id": "m02-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "First day of a test team",
+    "why": []
+   }
+  ],
+  "js": []
+ },
+ "3": {
+  "items": [
+   {
+    "id": "m04-recon",
+    "w": "recon",
+    "k": "try",
+    "t": "What does the internet know about a shop?",
+    "why": [
+     "All of that was <b>passive</b> footprinting: the target never saw a probe from you.",
+     "DNS records leak mail servers, name servers and even free-text clues. Countermeasures: split DNS, restricting zone transfers, sanitizing registrar details, Whois privacy.",
+     "Deleted pages live on at archive.org. Countermeasure: request removal and keep sensitive documents off public sites."
+    ]
+   },
+   {
+    "id": "m04-nmap",
+    "w": "nmap",
+    "k": "try",
+    "t": "Scan a practice network",
+    "why": [
+     "<code>-sS</code> is half-open: SYN-ACK means open, RST means closed.",
+     "<code>-sV</code> finds service versions; <code>-O</code> is OS fingerprinting (remember the book typo).",
+     "Countermeasures: firewalls and IDPS, minimizing open ports, blocking unneeded services, port knocking, NAT, egress filtering."
+    ]
+   },
+   {
+    "id": "m04-rdp-story",
+    "w": "flow",
+    "k": "watch",
+    "t": "One attack, five phases",
+    "why": []
+   },
+   {
+    "id": "m04-footprint",
+    "w": "flow",
+    "k": "watch",
+    "t": "What a domain name gives away",
+    "why": []
+   },
+   {
+    "id": "m04-handshake",
+    "w": "flow",
+    "k": "watch",
+    "t": "The TCP three-way handshake",
+    "why": []
+   },
+   {
+    "id": "m04-synscan",
+    "w": "flow",
+    "k": "watch",
+    "t": "SYN scan: open and closed port",
+    "why": []
+   },
+   {
+    "id": "m04-phase-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which phase is this?",
+    "why": []
+   },
+   {
+    "id": "m04-recon-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Passive or active?",
+    "why": []
+   },
+   {
+    "id": "m04-nmap-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "What does this Nmap option do?",
+    "why": []
+   },
+   {
+    "id": "m04-phases-order",
+    "w": "order",
+    "k": "order",
+    "t": "Rebuild the timeline of an attack",
+    "why": []
+   },
+   {
+    "id": "m04-exploit-order",
+    "w": "order",
+    "k": "order",
+    "t": "Seven steps of an exploitation",
+    "why": []
+   },
+   {
+    "id": "m04-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "Test at Warung Digital",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m04.js"
+  ]
+ },
+ "5": {
+  "items": [
+   {
+    "id": "m03-outbreak",
+    "w": "outbreak",
+    "k": "try",
+    "t": "Virus or worm: stop the outbreak",
+    "why": [
+     "Viruses need a user to share the infected file, while worms spread without human action.",
+     "Patching, segmentation and awareness slow spread; the sim shows why layered defenses beat any single one.",
+     "Matching countermeasures: patch OS and apps, update antivirus, avoid unknown attachments and double-extension files."
+    ]
+   },
+   {
+    "id": "m03-av",
+    "w": "avscan",
+    "k": "try",
+    "t": "Be the antivirus",
+    "why": [
+     "Signature matching is quick but crypters, packers and polymorphic malware change what the scanner sees.",
+     "Heuristic analysis and behavioral monitoring catch what signatures miss; fileless malware needs behavior and memory-aware tools.",
+     "Matching countermeasures: keep AV updated, use application whitelisting, disable PowerShell and WMI when unused."
+    ]
+   },
+   {
+    "id": "m03-flow-dropper",
+    "w": "flow",
+    "k": "watch",
+    "t": "How a Trojan dropper or downloader installs",
+    "why": []
+   },
+   {
+    "id": "m03-flow-ransom",
+    "w": "flow",
+    "k": "watch",
+    "t": "Life of a ransomware attack",
+    "why": []
+   },
+   {
+    "id": "m03-flow-botnet",
+    "w": "flow",
+    "k": "watch",
+    "t": "Botnet command and control",
+    "why": []
+   },
+   {
+    "id": "m03-taxonomy",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which kind of malware?",
+    "why": []
+   },
+   {
+    "id": "m03-components",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which part of the malware?",
+    "why": []
+   },
+   {
+    "id": "m03-ransom-types",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which kind of ransomware?",
+    "why": []
+   },
+   {
+    "id": "m03-counter",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which protection fits?",
+    "why": []
+   },
+   {
+    "id": "m04-cvss-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "How severe is this CVSS score?",
+    "why": []
+   },
+   {
+    "id": "m04-scantype-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which vulnerability scan?",
+    "why": []
+   },
+   {
+    "id": "m03-lifecycle",
+    "w": "order",
+    "k": "order",
+    "t": "Life of a virus",
+    "why": []
+   },
+   {
+    "id": "m03-ransom-steps",
+    "w": "order",
+    "k": "order",
+    "t": "Ransomware, step by step",
+    "why": []
+   },
+   {
+    "id": "m03-worm-steps",
+    "w": "order",
+    "k": "order",
+    "t": "How a worm works",
+    "why": []
+   },
+   {
+    "id": "m03-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "A bad Monday at PT Kopi Senja",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m03.js"
+  ]
+ },
+ "6": {
+  "items": [
+   {
+    "id": "m05-pw",
+    "w": "pwmeter",
+    "k": "try",
+    "t": "How strong is a password?",
+    "why": [
+     "Length and variety grow the search space; predictable swaps (e to 3) barely help against rule-based attacks.",
+     "Dictionary attacks cannot be run against passphrases.",
+     "The book's advice: 8-12 mixed characters at least, no personal info, use a manager."
+    ]
+   },
+   {
+    "id": "m05-crack",
+    "w": "cracker",
+    "k": "try",
+    "t": "A leaked password list",
+    "why": [
+     "Dictionary and rainbow lookups crack weak passwords quickly; brute force grows slower as passwords get longer.",
+     "<b>Salting</b> nullifies precomputed tables, so each hash must be attacked separately.",
+     "Store passwords with bcrypt, Argon2 or PBKDF2, and keep the password database encrypted with admin-only access."
+    ]
+   },
+   {
+    "id": "m05-ntlm",
+    "w": "flow",
+    "k": "watch",
+    "t": "NTLM: challenge and response",
+    "why": []
+   },
+   {
+    "id": "m05-kerberos",
+    "w": "flow",
+    "k": "watch",
+    "t": "Kerberos tickets",
+    "why": []
+   },
+   {
+    "id": "m05-spray",
+    "w": "flow",
+    "k": "watch",
+    "t": "Brute force and password spraying",
+    "why": []
+   },
+   {
+    "id": "m05-kerberoast",
+    "w": "flow",
+    "k": "watch",
+    "t": "Kerberoasting",
+    "why": []
+   },
+   {
+    "id": "m05-attack-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Four kinds of password attack",
+    "why": []
+   },
+   {
+    "id": "m05-which-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which password attack?",
+    "why": []
+   },
+   {
+    "id": "m05-habit-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Good habit or bad habit?",
+    "why": []
+   },
+   {
+    "id": "m05-guess-order",
+    "w": "order",
+    "k": "order",
+    "t": "Manual password guessing",
+    "why": []
+   },
+   {
+    "id": "m05-rainbow-order",
+    "w": "order",
+    "k": "order",
+    "t": "Rainbow table attack",
+    "why": []
+   },
+   {
+    "id": "m05-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "The reused password",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m05-06.js"
+  ]
+ },
+ "7": {
+  "items": [
+   {
+    "id": "m06-inbox",
+    "w": "phishbox",
+    "k": "try",
+    "t": "Ten emails: real or false?",
+    "why": [
+     "The tell-tale signs: odd sender domain, generic greeting, urgency, mismatched links, suspicious attachments, requests for personal info.",
+     "Do not forget the false positives: reporting a legit email too wastes the security team's time.",
+     "Countermeasures: hover before clicking, type addresses yourself, use anti-phishing toolbars, and run simulation campaigns like OhPhish."
+    ]
+   },
+   {
+    "id": "m06-phish-path",
+    "w": "flow",
+    "k": "watch",
+    "t": "The path of a phishing attack",
+    "why": []
+   },
+   {
+    "id": "m06-pharming",
+    "w": "flow",
+    "k": "watch",
+    "t": "Pharming: phishing without a lure",
+    "why": []
+   },
+   {
+    "id": "m06-waterhole",
+    "w": "flow",
+    "k": "watch",
+    "t": "Watering hole attack",
+    "why": []
+   },
+   {
+    "id": "m06-smishing",
+    "w": "flow",
+    "k": "watch",
+    "t": "Phishing by text message",
+    "why": []
+   },
+   {
+    "id": "m06-technique-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Human, computer or mobile?",
+    "why": []
+   },
+   {
+    "id": "m06-phish-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which kind of phishing?",
+    "why": []
+   },
+   {
+    "id": "m06-lure-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which trick is this?",
+    "why": []
+   },
+   {
+    "id": "m06-redflag-class",
+    "w": "classify",
+    "k": "sort",
+    "t": "Warning sign or good reaction?",
+    "why": []
+   },
+   {
+    "id": "m06-phish-order",
+    "w": "order",
+    "k": "order",
+    "t": "Phishing in order",
+    "why": []
+   },
+   {
+    "id": "m06-reverse-order",
+    "w": "order",
+    "k": "order",
+    "t": "Reverse social engineering",
+    "why": []
+   },
+   {
+    "id": "m06-defense-order",
+    "w": "order",
+    "k": "order",
+    "t": "The defence strategy",
+    "why": []
+   },
+   {
+    "id": "m06-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "A day at PT Nusantara Retail",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m05-06.js"
+  ]
+ },
+ "9": {
+  "items": [
+   {
+    "id": "m07-syn",
+    "w": "synflood",
+    "k": "try",
+    "t": "SYN flood and the waiting list",
+    "why": [
+     "A SYN flood never sends the final ACK, so half-open entries clog the <b>listen queue</b> (held at least 75 s per the book).",
+     "<b>TCP SYN cookie protection</b> is the book's named countermeasure; a bigger queue only postpones the problem.",
+     "Spoofed source addresses make blocking individual IPs useless."
+    ]
+   },
+   {
+    "id": "m07-sniff",
+    "w": "sniffer",
+    "k": "try",
+    "t": "Read the packets",
+    "why": [
+     "A switch hides other people's traffic; <b>ARP spoofing</b> or <b>MAC flooding</b> brings it back for the attacker.",
+     "Cleartext protocols (Telnet, HTTP, FTP) leak credentials; <b>SSH, HTTPS, SFTP</b> do not.",
+     "Countermeasures: encryption end to end, static ARP, and detection with XArp."
+    ]
+   },
+   {
+    "id": "m07-arp-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "ARP spoofing",
+    "why": []
+   },
+   {
+    "id": "m07-macflood-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "MAC flooding: a switch becomes a hub",
+    "why": []
+   },
+   {
+    "id": "m07-dhcp-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "DHCP starvation",
+    "why": []
+   },
+   {
+    "id": "m07-dnsamp-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "DNS amplification",
+    "why": []
+   },
+   {
+    "id": "m07-hijack-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Session hijacking",
+    "why": []
+   },
+   {
+    "id": "m07-fixation-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Session fixation",
+    "why": []
+   },
+   {
+    "id": "m07-protocols",
+    "w": "classify",
+    "k": "sort",
+    "t": "Readable or encrypted protocol?",
+    "why": []
+   },
+   {
+    "id": "m07-dos-match",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which flood is this?",
+    "why": []
+   },
+   {
+    "id": "m07-family",
+    "w": "classify",
+    "k": "sort",
+    "t": "Sniffing, DoS or hijacking?",
+    "why": []
+   },
+   {
+    "id": "m07-sniffer-steps",
+    "w": "order",
+    "k": "order",
+    "t": "How a sniffing attack goes",
+    "why": []
+   },
+   {
+    "id": "m07-arp-steps",
+    "w": "order",
+    "k": "order",
+    "t": "ARP spoofing in four steps",
+    "why": []
+   },
+   {
+    "id": "m07-hijack-phases",
+    "w": "order",
+    "k": "order",
+    "t": "Three phases of a session hijack",
+    "why": []
+   },
+   {
+    "id": "m07-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "The café Wi-Fi incident",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m07-08.js"
+  ]
+ },
+ "10": {
+  "items": [
+   {
+    "id": "m08-sqli",
+    "w": "sqli",
+    "k": "try",
+    "t": "SQL injection in a small shop",
+    "why": [
+     "The quote closes the string, <code>OR 1=1</code> is always true and <code>--</code> comments out the rest.",
+     "UNION attacks need the right column count and types before data can be extracted.",
+     "<b>Prepared statements with parameterized queries</b> are the primary fix; least privilege and generic errors limit the damage."
+    ]
+   },
+   {
+    "id": "m08-xss",
+    "w": "xss",
+    "k": "try",
+    "t": "Cross-site scripting",
+    "why": [
+     "XSS is listed under <b>A03 Injection</b> in the book.",
+     "Output encoding and a <b>Content Security Policy</b> stop scripts from running; Secure and HttpOnly cookie flags limit what a stolen script can reach."
+    ]
+   },
+   {
+    "id": "m08-trav",
+    "w": "traversal",
+    "k": "try",
+    "t": "Directory traversal",
+    "why": [
+     "The document root is meant to be the only public area; the server root and system files should stay private.",
+     "Server-side input validation, restricted file permissions and filtering incoming requests are the matching countermeasures."
+    ]
+   },
+   {
+    "id": "m08-request-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "A web request through the layers",
+    "why": []
+   },
+   {
+    "id": "m08-ssrf-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "SSRF: the server makes the request",
+    "why": []
+   },
+   {
+    "id": "m08-csrf-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "CSRF: the page that clicks for you",
+    "why": []
+   },
+   {
+    "id": "m08-sqli-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "How SQL injection passes a login",
+    "why": []
+   },
+   {
+    "id": "m08-owasp",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which OWASP category?",
+    "why": []
+   },
+   {
+    "id": "m08-sqli-types",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which type of SQL injection?",
+    "why": []
+   },
+   {
+    "id": "m08-pwd-attacks",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which password attack on a web server?",
+    "why": []
+   },
+   {
+    "id": "m08-webapp-steps",
+    "w": "order",
+    "k": "order",
+    "t": "Steps of a dynamic web request",
+    "why": []
+   },
+   {
+    "id": "m08-union-steps",
+    "w": "order",
+    "k": "order",
+    "t": "UNION SQL injection in order",
+    "why": []
+   },
+   {
+    "id": "m08-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "Rescue the shop Toko Kopi Online",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m07-08.js"
+  ]
+ },
+ "11": {
+  "items": [
+   {
+    "id": "m09-wifi",
+    "w": "wifi",
+    "k": "try",
+    "t": "WEP, WPA2 and WPA3",
+    "why": [
+     "WEP falls because of the short <b>24-bit IV</b> and key reuse; WPA2-PSK falls only if the passphrase is weak.",
+     "<b>WPA3-Personal's SAE</b> resists offline dictionary attacks.",
+     "Matching defences: WPA2/WPA3-Enterprise with 802.1X and long unique passphrases."
+    ]
+   },
+   {
+    "id": "m09-air",
+    "w": "airscan",
+    "k": "try",
+    "t": "Airport Wi-Fi: spot the trap",
+    "why": [
+     "Same SSID with a different BSSID, odd encryption and a suspiciously strong signal are classic evil twin hints.",
+     "Defences: server verification on the client, VPN, forgetting old hotspots, and WIPS rogue-AP detection."
+    ]
+   },
+   {
+    "id": "m10-perm",
+    "w": "appperm",
+    "k": "try",
+    "t": "Does this app need that permission?",
+    "why": [
+     "Over-privileged apps are a mobile risk. The book recommends installing only trusted apps whose permissions match their function.",
+     "Third-party stores host <b>repackaged</b> legitimate apps with malware, so stick to official stores.",
+     "Mobile countermeasure: review permissions and use MDM or anti-malware to catch bad apps."
+    ]
+   },
+   {
+    "id": "m10-iot",
+    "w": "botnet",
+    "k": "try",
+    "t": "Stop the botnet",
+    "why": [
+     "Mirai-style botnets grow from <b>default usernames and passwords</b>, which is OWASP IoT #1.",
+     "Fixes: change credentials, <b>disable telnet (port 23)</b>, isolate IoT devices, update firmware.",
+     "A botnet turns many tiny weak devices into one big <b>DDoS</b> weapon via the C&C server."
+    ]
+   },
+   {
+    "id": "m09-handshake-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "WPA/WPA2 four-way handshake",
+    "why": []
+   },
+   {
+    "id": "m09-eviltwin-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Evil twin: the stronger signal wins",
+    "why": []
+   },
+   {
+    "id": "m09-jam-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Jamming: noise blocks the channel",
+    "why": []
+   },
+   {
+    "id": "m09-deauth-flow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Why the WPA handshake can be captured",
+    "why": []
+   },
+   {
+    "id": "m10-mobileflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Two attacks on a phone",
+    "why": []
+   },
+   {
+    "id": "m10-rollingflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Rolling code replay",
+    "why": []
+   },
+   {
+    "id": "m10-purdueflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "From the office to the machines",
+    "why": []
+   },
+   {
+    "id": "m10-miraiflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "How a botnet like Mirai grows",
+    "why": []
+   },
+   {
+    "id": "m09-nettypes",
+    "w": "classify",
+    "k": "sort",
+    "t": "Wireless network sizes",
+    "why": []
+   },
+   {
+    "id": "m09-protocols",
+    "w": "classify",
+    "k": "sort",
+    "t": "WEP, WPA, WPA2 or WPA3?",
+    "why": []
+   },
+   {
+    "id": "m09-attacks",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which wireless attack is it?",
+    "why": []
+   },
+   {
+    "id": "m09-bluetooth",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which Bluetooth attack?",
+    "why": []
+   },
+   {
+    "id": "m10-where",
+    "w": "classify",
+    "k": "sort",
+    "t": "Where does the mobile attack hit?",
+    "why": []
+   },
+   {
+    "id": "m10-iotlayers",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which IoT layer?",
+    "why": []
+   },
+   {
+    "id": "m10-purdue",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which level of the Purdue model?",
+    "why": []
+   },
+   {
+    "id": "m09-handshake-order",
+    "w": "order",
+    "k": "order",
+    "t": "WPA four-way handshake",
+    "why": []
+   },
+   {
+    "id": "m10-smishorder",
+    "w": "order",
+    "k": "order",
+    "t": "A text message scam in order",
+    "why": []
+   },
+   {
+    "id": "m09-scenario",
+    "w": "scenario",
+    "k": "decide",
+    "t": "The airport hotspot",
+    "why": []
+   },
+   {
+    "id": "m10-byod",
+    "w": "scenario",
+    "k": "decide",
+    "t": "Own phones at PT Nusantara Logistik",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m09-11.js"
+  ]
+ },
+ "13": {
+  "items": [
+   {
+    "id": "m11-cloud",
+    "w": "cloudaudit",
+    "k": "try",
+    "t": "Check the cloud settings",
+    "why": [
+     "<b>Misconfiguration</b> (default settings, public storage) is a top cause of cloud data breaches, and it is the customer's job.",
+     "MFA, least-privilege access (RBAC), encryption and logging/monitoring are core defenses from the book.",
+     "R9 Infrastructure Security and R10 Non-Production Exposure tie directly to what you just fixed."
+    ]
+   },
+   {
+    "id": "m11-docker",
+    "w": "dockeraudit",
+    "k": "try",
+    "t": "Check a container file",
+    "why": [
+     "Root containers make <b>container breakout</b> to the host easier; the book says use secure runtimes and least privilege.",
+     "Secrets in the image or environment are the book's \"compromising secrets\" challenge.",
+     "Pull images from trusted or private registries and scan them (Trivy, Clair) to fight supply-chain attacks."
+    ]
+   },
+   {
+    "id": "m11-containerflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Container escape path",
+    "why": []
+   },
+   {
+    "id": "m11-cryptoflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Cloud cryptojacking",
+    "why": []
+   },
+   {
+    "id": "m11-mitcflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Man-in-the-Cloud token theft",
+    "why": []
+   },
+   {
+    "id": "m11-shared",
+    "w": "classify",
+    "k": "sort",
+    "t": "Who is responsible, provider or customer?",
+    "why": []
+   },
+   {
+    "id": "m11-models",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which service model?",
+    "why": []
+   },
+   {
+    "id": "m11-breaches",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which threat caused this breach?",
+    "why": []
+   },
+   {
+    "id": "m11-countermeasures",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which protection stops it?",
+    "why": []
+   },
+   {
+    "id": "m11-hopperorder",
+    "w": "order",
+    "k": "order",
+    "t": "Operation Cloud Hopper in order",
+    "why": []
+   },
+   {
+    "id": "m11-cryptoorder",
+    "w": "order",
+    "k": "order",
+    "t": "Cryptojacking in four steps",
+    "why": []
+   },
+   {
+    "id": "m11-migration",
+    "w": "scenario",
+    "k": "decide",
+    "t": "Kopi Awan moves to the cloud",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m09-11.js"
+  ]
+ },
+ "14": {
+  "items": [
+   {
+    "id": "m01-cipher",
+    "w": "cipher",
+    "k": "try",
+    "t": "Caesar cipher wheel",
+    "why": [
+     "Caesar is a <b>symmetric</b> cipher: the same key (the shift) locks and unlocks.",
+     "Only 25 possible keys, so brute force wins instantly. Strong ciphers like AES use 128, 192 or 256-bit keys.",
+     "Countermeasure mindset: pick well-vetted modern algorithms, never invent your own."
+    ]
+   },
+   {
+    "id": "m01-hash",
+    "w": "hashlab",
+    "k": "try",
+    "t": "Fingerprints for data",
+    "why": [
+     "A tiny change in input flips about half the output bits, so tampering is easy to spot (<b>integrity</b>).",
+     "Hashing is one-way; it is <b>not</b> encryption, and you cannot \"decrypt\" a hash.",
+     "Digital signatures hash first and then sign the digest with the private key."
+    ]
+   },
+   {
+    "id": "m01-flow-crypto",
+    "w": "flow",
+    "k": "watch",
+    "t": "Symmetric vs asymmetric encryption",
+    "why": []
+   },
+   {
+    "id": "m01-flow-sign",
+    "w": "flow",
+    "k": "watch",
+    "t": "Digital signature: sign and verify",
+    "why": []
+   },
+   {
+    "id": "m12-engflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "A security test from start to end",
+    "why": []
+   },
+   {
+    "id": "m01-crypto",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which kind of cryptography?",
+    "why": []
+   },
+   {
+    "id": "m12-approach",
+    "w": "classify",
+    "k": "sort",
+    "t": "Black, gray or white box?",
+    "why": []
+   },
+   {
+    "id": "m12-vapt",
+    "w": "classify",
+    "k": "sort",
+    "t": "Audit, assessment or penetration test?",
+    "why": []
+   },
+   {
+    "id": "m12-types",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which type of test?",
+    "why": []
+   },
+   {
+    "id": "m12-ethics",
+    "w": "classify",
+    "k": "sort",
+    "t": "May the tester do this?",
+    "why": []
+   },
+   {
+    "id": "m12-risks",
+    "w": "classify",
+    "k": "sort",
+    "t": "Which risk of a test is this?",
+    "why": []
+   },
+   {
+    "id": "m01-sign",
+    "w": "order",
+    "k": "order",
+    "t": "Sign, send and verify",
+    "why": []
+   },
+   {
+    "id": "m12-phases",
+    "w": "order",
+    "k": "order",
+    "t": "Phases of a test in order",
+    "why": []
+   },
+   {
+    "id": "m12-engagement",
+    "w": "scenario",
+    "k": "decide",
+    "t": "A test from contract to report",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m01.js"
+  ]
+ },
+ "15": {
+  "items": [
+   {
+    "id": "m04-logs",
+    "w": "logtamper",
+    "k": "try",
+    "t": "Who cleaned the log?",
+    "why": [
+     "Covering tracks includes deleting entries, editing timestamps and disabling logging.",
+     "Fixes: append-only logs, a separate log server in the DMZ, backups to unalterable media.",
+     "Detection: FIM, SIEM, IDS/IPS and UEBA."
+    ]
+   },
+   {
+    "id": "m12-redblueflow",
+    "w": "flow",
+    "k": "watch",
+    "t": "Red team and blue team",
+    "why": []
+   }
+  ],
+  "js": [
+   "sims-m04.js"
+  ]
+ }
+}

@@ -28,6 +28,21 @@ nav = [
     { "Mock exam" = "learn/exam.md" },
     { "The EHE book" = "book.md" },
   ] },
+  { "Exercises" = [
+    "exercises/index.md",
+    { "Week 1 · What are we protecting? CIA, AAA and defence in depth" = "exercises/week-01.md" },
+    { "Week 2 · How attackers think, and where the law draws the line" = "exercises/week-02.md" },
+    { "Week 3 · Five phases of an attack, seen by the defender" = "exercises/week-03.md" },
+    { "Week 5 · Malware and vulnerabilities: what is dangerous for us?" = "exercises/week-05.md" },
+    { "Week 6 · Passwords, accounts, and checking what AI tells you" = "exercises/week-06.md" },
+    { "Week 7 · Social engineering: attacks on people" = "exercises/week-07.md" },
+    { "Week 9 · Attacks on the network: sniffing, spoofing, denial of service" = "exercises/week-09.md" },
+    { "Week 10 · Attacks on web applications" = "exercises/week-10.md" },
+    { "Week 11 · Wi-Fi, phones and smart devices" = "exercises/week-11.md" },
+    { "Week 13 · Divide and harden: segmentation, access and the cloud" = "exercises/week-13.md" },
+    { "Week 14 · Allow, block and encrypt; how a security test is agreed" = "exercises/week-14.md" },
+    { "Week 15 · Detect and respond" = "exercises/week-15.md" },
+  ] },
   { "Practice" = [
     "practice/index.md",
     { "Week 1 · What is on my machine?" = "practice/week-01.md" },
@@ -66,7 +81,7 @@ nav = [
   ] },
 ]
 
-extra_css = ["assets/site.css", "assets/plate.css", "assets/learn.css"]
+extra_css = ["assets/site.css", "assets/plate.css", "assets/learn.css", "assets/range/range.css"]
 extra_javascript = ["assets/vendor/cvss40.js", "assets/learn.js", "assets/reader.js"]
 
 [project.theme]
