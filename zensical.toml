@@ -7,6 +7,22 @@ copyright = "Network Security ISB02503402 · Information Systems, Universitas Ci
 
 nav = [
   { "Home" = "index.md" },
+  { "Learn" = [
+    "learn/index.md",
+    { "Week 1 · What are we protecting? CIA, AAA and defence in depth" = "learn/week-01.md" },
+    { "Week 2 · How attackers think, and where the law draws the line" = "learn/week-02.md" },
+    { "Week 3 · Five phases of an attack, seen by the defender" = "learn/week-03.md" },
+    { "Week 5 · Malware and vulnerabilities: what is dangerous for us?" = "learn/week-05.md" },
+    { "Week 6 · Passwords, accounts, and checking what AI tells you" = "learn/week-06.md" },
+    { "Week 7 · Social engineering: attacks on people" = "learn/week-07.md" },
+    { "Week 9 · Attacks on the network: sniffing, spoofing, denial of service" = "learn/week-09.md" },
+    { "Week 10 · Attacks on web applications" = "learn/week-10.md" },
+    { "Week 11 · Wi-Fi, phones and smart devices" = "learn/week-11.md" },
+    { "Week 13 · Divide and harden: segmentation, access and the cloud" = "learn/week-13.md" },
+    { "Week 14 · Allow, block and encrypt; how a security test is agreed" = "learn/week-14.md" },
+    { "Week 15 · Detect and respond" = "learn/week-15.md" },
+    { "The EHE book" = "book.md" },
+  ] },
   { "Course" = [
     { "Lesson plan (RPS)" = "rps.md" },
     { "16-week plan" = "weeks.md" },
@@ -30,7 +46,8 @@ nav = [
   ] },
 ]
 
-extra_css = ["assets/site.css"]
+extra_css = ["assets/site.css", "assets/plate.css", "assets/learn.css"]
+extra_javascript = ["assets/vendor/cvss40.js", "assets/learn.js", "assets/reader.js"]
 
 [project.theme]
 language = "en"

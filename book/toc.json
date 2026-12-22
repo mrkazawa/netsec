@@ -1,0 +1,730 @@
+{
+"18": [
+"Key Elements of Information Security",
+1
+],
+"19": [
+"Confidentiality, Integrity, and Availability (CIA Triad)",
+1
+],
+"21": [
+"Security, Functionality, and Usability Triangle",
+1
+],
+"22": [
+"Authentication, Authorization, and Accounting (AAA)",
+1
+],
+"26": [
+"Network Security Solutions",
+1
+],
+"28": [
+"Network Security Solutions",
+1
+],
+"29": [
+"Defense in Depth",
+1
+],
+"31": [
+"Zero Trust Architecture",
+1
+],
+"32": [
+"Zero Trust Architecture",
+1
+],
+"36": [
+"What is a Threat?",
+1
+],
+"38": [
+"Threat Sources",
+1
+],
+"41": [
+"Classification of Attacks",
+1
+],
+"47": [
+"What is Vulnerability?",
+1
+],
+"49": [
+"Vulnerability Classification",
+1
+],
+"52": [
+"Cryptography Fundamentals",
+1
+],
+"55": [
+"Symmetric-key Algorithm",
+1
+],
+"57": [
+"Asymmetric-key Algorithm",
+1
+],
+"59": [
+"Hash Function",
+1
+],
+"62": [
+"Digital Signatures",
+1
+],
+"65": [
+"Information Security Laws, Regulations and Standards",
+1
+],
+"66": [
+"Payment Card Industry Data Security Standard (PCI DSS)",
+1
+],
+"67": [
+"ISO/IEC 27001:2022",
+1
+],
+"79": [
+"General Data Protection Regulation (GDPR)",
+1
+],
+"85": [
+"Cyber Laws Across Different Countries",
+1
+],
+"93": [
+"What is Hacking?",
+2
+],
+"95": [
+"Types of Hackers/Threat Actors",
+2
+],
+"99": [
+"What is Ethical Hacking?",
+2
+],
+"102": [
+"Scope and Limitations of Ethical Hacking",
+2
+],
+"106": [
+"AI-Driven Ethical Hacking",
+2
+],
+"109": [
+"Phases of Hacking Cycle",
+2
+],
+"117": [
+"Tactics, Techniques, and Procedures (TTPs)",
+2
+],
+"122": [
+"Indicators of Compromises (IoCs)",
+2
+],
+"123": [
+"Categories of IoCs",
+2
+],
+"125": [
+"Cyber Kill Chain Framework",
+2
+],
+"127": [
+"7 Stages of Cyber Kill Chain",
+2
+],
+"133": [
+"What is MITRE ATT&CK Framework?",
+2
+],
+"139": [
+"MITRE ATT&CK Framework vs. Cyber Kill Chain Framework",
+2
+],
+"145": [
+"What is Malware?",
+3
+],
+"146": [
+"Different Ways for Malware to Enter a System",
+3
+],
+"150": [
+"Common Techniques Attackers Use to Distribute Malware on the Web",
+3
+],
+"158": [
+"What is a Trojan?",
+3
+],
+"160": [
+"Indicators of Trojan Attack",
+3
+],
+"173": [
+"What is a Virus?",
+3
+],
+"176": [
+"Indicators of Virus Attack",
+3
+],
+"189": [
+"Ransomware",
+3
+],
+"194": [
+"Computer Worms",
+3
+],
+"205": [
+"Spyware",
+3
+],
+"210": [
+"Botnets",
+3
+],
+"217": [
+"Trojan Countermeasures",
+3
+],
+"226": [
+"Fileless Malware Countermeasures",
+3
+],
+"234": [
+"Reconnaissance",
+4
+],
+"236": [
+"Reconnaissance Types",
+4
+],
+"237": [
+"Reconnaissance Technique: Footprinting",
+4
+],
+"239": [
+"Reconnaissance Technique: Scanning",
+4
+],
+"242": [
+"Reconnaissance Technique: Enumeration",
+4
+],
+"263": [
+"Port Scanning",
+4
+],
+"271": [
+"Footprinting Countermeasures",
+4
+],
+"273": [
+"Scanning Countermeasures",
+4
+],
+"275": [
+"Enumeration Countermeasures",
+4
+],
+"276": [
+"Vulnerability Scanning",
+4
+],
+"278": [
+"Information Obtained from Vulnerability Scanning",
+4
+],
+"279": [
+"Vulnerability Scoring Systems and Databases",
+4
+],
+"298": [
+"Gaining Access",
+4
+],
+"308": [
+"Gaining Access Countermeasures",
+4
+],
+"309": [
+"Gaining Access Countermeasures",
+4
+],
+"316": [
+"Maintaining Access Techniques",
+4
+],
+"326": [
+"Maintaining Access Countermeasures",
+4
+],
+"328": [
+"What is Covering Tracks?",
+4
+],
+"333": [
+"Covering Tracks Countermeasures",
+4
+],
+"339": [
+"Password Cracking",
+5
+],
+"343": [
+"Types of Password Attacks",
+5
+],
+"344": [
+"Non-Electronic Attacks",
+5
+],
+"347": [
+"Active Online Attacks",
+5
+],
+"355": [
+"Passive Online Attacks",
+5
+],
+"357": [
+"Offline Attacks",
+5
+],
+"365": [
+"Password Cracking Countermeasures",
+5
+],
+"373": [
+"What is Social Engineering?",
+6
+],
+"375": [
+"Common Targets of Social Engineering",
+6
+],
+"379": [
+"Why is Social Engineering Effective?",
+6
+],
+"381": [
+"Types of Social Engineering",
+6
+],
+"384": [
+"Human-based Social Engineering",
+6
+],
+"396": [
+"Computer-based Social Engineering",
+6
+],
+"400": [
+"Computer-based Social Engineering: Phishing",
+6
+],
+"405": [
+"Mobile-based Social Engineering: Publishing Malicious Apps",
+6
+],
+"414": [
+"Insider Threats and Identity Theft",
+6
+],
+"416": [
+"Insider Threats/Insider Attacks",
+6
+],
+"418": [
+"Types of Insider Threats",
+6
+],
+"421": [
+"Identity Theft",
+6
+],
+"423": [
+"Types of Identity Theft",
+6
+],
+"425": [
+"Social Engineering Countermeasures",
+6
+],
+"429": [
+"Insider Threats Countermeasures",
+6
+],
+"432": [
+"How to Detect Phishing Emails?",
+6
+],
+"443": [
+"What is Packet Sniffing?",
+7
+],
+"446": [
+"Types of Sniffing",
+7
+],
+"450": [
+"Protocols Vulnerable to Sniffing",
+7
+],
+"455": [
+"ARP Spoofing Attack",
+7
+],
+"457": [
+"MAC Spoofing/Duplicating",
+7
+],
+"458": [
+"DNS Poisoning",
+7
+],
+"465": [
+"Sniffing Countermeasures",
+7
+],
+"467": [
+"Sniffing Countermeasures",
+7
+],
+"468": [
+"Sniffer Detection Techniques",
+7
+],
+"474": [
+"Denial of Service Attack (DoS)",
+7
+],
+"475": [
+"Distributed Denial of Service (DDoS) Attack",
+7
+],
+"477": [
+"Difference Between DoS and DDoS",
+7
+],
+"484": [
+"SYN Flood Attack",
+7
+],
+"490": [
+"DoS/DDoS Attack Countermeasures",
+7
+],
+"494": [
+"What is Session Hijacking?",
+7
+],
+"499": [
+"Types of Session Hijacking",
+7
+],
+"500": [
+"Spoofing vs. Hijacking",
+7
+],
+"514": [
+"Session Hijacking Detection Methods",
+7
+],
+"516": [
+"Session Hijacking Countermeasures",
+7
+],
+"525": [
+"How Web Servers Work?",
+8
+],
+"533": [
+"Why are Web Servers Vulnerable to Compromise?",
+8
+],
+"536": [
+"DNS Server Hijacking",
+8
+],
+"537": [
+"Website Defacement",
+8
+],
+"539": [
+"Web Server Misconfiguration",
+8
+],
+"540": [
+"SSH Brute Force Attack",
+8
+],
+"546": [
+"Web Server Attack Countermeasures",
+8
+],
+"553": [
+"How Web Application Works?",
+8
+],
+"554": [
+"Web Application Architecture",
+8
+],
+"563": [
+"OWASP Top 10 Application Security Risks – 2021",
+8
+],
+"564": [
+"A01:2021 – Broken Access Control",
+8
+],
+"566": [
+"A02:2021 – Cryptographic Failure",
+8
+],
+"569": [
+"A03:2021 – Injection",
+8
+],
+"572": [
+"A05:2021 – Security Misconfiguration",
+8
+],
+"576": [
+"A06:2021 – Vulnerable and Outdated Components",
+8
+],
+"578": [
+"A07:2021 – Identification and Authentication Failures",
+8
+],
+"581": [
+"A09:2021 – Security Login and Monitoring Failures",
+8
+],
+"588": [
+"Web Application Attack Countermeasures",
+8
+],
+"600": [
+"What is SQL Injection?",
+8
+],
+"604": [
+"In-Band SQL Injection",
+8
+],
+"617": [
+"SQL Injection Attack Countermeasures",
+8
+],
+"619": [
+"SQL Injection Detection Tools",
+8
+],
+"626": [
+"Wireless Terminology",
+9
+],
+"633": [
+"Importance of Wireless Security",
+9
+],
+"639": [
+"Types of Wireless Encryption Standards",
+9
+],
+"650": [
+"Comparison of WEP, WPA, WPA2, and WPA3",
+9
+],
+"652": [
+"Rogue AP Attack",
+9
+],
+"653": [
+"Honeypot AP Attack",
+9
+],
+"655": [
+"Client Mis-association",
+9
+],
+"656": [
+"Misconfigured AP Attack",
+9
+],
+"663": [
+"Jamming Signal Attack",
+9
+],
+"671": [
+"Bluetooth Fundamentals",
+9
+],
+"674": [
+"Common Bluetooth Threats",
+9
+],
+"678": [
+"Wireless Attack Countermeasures",
+9
+],
+"679": [
+"Bluetooth Attack Countermeasures",
+9
+],
+"681": [
+"Wireless Security Tools",
+9
+],
+"710": [
+"Common Mobile Attack Vectors",
+10
+],
+"716": [
+"SMS Phishing Attack (SMiShing)",
+10
+],
+"731": [
+"Mobile Device Management (MDM)",
+10
+],
+"734": [
+"Key BYOD Risks",
+10
+],
+"737": [
+"General Guidelines for Mobile Platform Security",
+10
+],
+"743": [
+"What is IoT?",
+10
+],
+"754": [
+"Security Challenges in IoT",
+10
+],
+"756": [
+"OWASP Top 10 IoT Threats",
+10
+],
+"760": [
+"Types of IoT Attacks: Botnets",
+10
+],
+"770": [
+"IoT Attack Countermeasures",
+10
+],
+"772": [
+"IoT Security Tools",
+10
+],
+"775": [
+"What is OT?",
+10
+],
+"780": [
+"The Purdue Model",
+10
+],
+"787": [
+"Common OT Threats",
+10
+],
+"792": [
+"OT Attack Countermeasures",
+10
+],
+"801": [
+"What is Cloud Computing?",
+11
+],
+"803": [
+"Types of Cloud Computing Services",
+11
+],
+"809": [
+"Shared Responsibilities in Cloud",
+11
+],
+"812": [
+"Cloud Deployment Models",
+11
+],
+"825": [
+"What is a Container?",
+11
+],
+"827": [
+"Containers Vs. Virtual Machines",
+11
+],
+"838": [
+"Container Security Challenges",
+11
+],
+"843": [
+"OWASP Top 10 Cloud Security Risks",
+11
+],
+"846": [
+"Cloud Computing Threats",
+11
+],
+"877": [
+"Cloud Attack Countermeasures",
+11
+],
+"887": [
+"What is Penetration Testing?",
+12
+],
+"890": [
+"Comparing Security Audit, Vulnerability Assessment, and Penetration Testing",
+12
+],
+"892": [
+"Approaches to Penetration Testing",
+12
+],
+"895": [
+"Types of Penetration Testing",
+12
+],
+"898": [
+"Phases of Penetration Testing",
+12
+],
+"903": [
+"Characteristics of a Good Penetration Test",
+12
+],
+"904": [
+"When Should Penetration Testing Be Performed?",
+12
+],
+"906": [
+"Ethical Standards of a Penetration Tester",
+12
+],
+"908": [
+"Risks Associated with Penetration Testing",
+12
+],
+"911": [
+"Addressing Risks and Avoiding Potential DoS Conditions",
+12
+]
+}

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Automated OBE checks on the lesson plan sources. Run: python rps/check.py (also run in CI before publishing)."""
-import os, sys
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import *            # noqa: E402,F403
 from modules import MODULES   # noqa: E402
@@ -29,6 +29,23 @@ def acts(wk):
 
 def hours():
     return sum(HOURS.values()) * len(WEEKS) / 60
+
+
+# Topics named in the module content of the lesson plan, by the week that teaches them
+TOPICS = {
+    1: ["confidentiality", "integrity", "availability", "authentication", "authorization", "accounting", "risk", "defence in depth", "zero trust", "firewall", "law", "standard"],
+    2: ["black hat", "white hat", "kill chain", "tactic", "technique", "indicator of compromise"],
+    3: ["reconnaissance", "scanning", "gaining access", "maintaining access", "clearing tracks"],
+    5: ["virus", "worm", "trojan", "ransomware", "spyware", "botnet", "signs", "CVSS"],
+    6: ["active online", "offline", "hash", "salt", "multi-factor", "AI"],
+    7: ["social engineering", "phishing", "insider", "identity theft"],
+    9: ["sniff", "spoofing", "denial of service", "session hijacking", "capture"],
+    10: ["web server", "OWASP Top 10", "injection", "log"],
+    11: ["evil twin", "WPA3", "bluetooth", "phone", "IoT", "operational technology", "alert"],
+    13: ["cloud", "provider", "least privilege", "segmentation", "hardening"],
+    14: ["black box", "scope", "report", "firewall rules", "encryption", "VPN"],
+    15: ["log", "detection", "incident", "contain", "recover", "prove"],
+}
 
 
 def run():
@@ -63,6 +80,19 @@ def run():
     t("Every assignment has an AI level, allowed and forbidden uses, required evidence, a way to verify and a consequence",
       all(m["ai"] in {n for n, *_ in AI_LEVELS} and m["ai_yes"] and m["ai_no"] and m["ai_evidence"] and m["ai_verify"] and m["ai_break"] for m in MODULES))
     t("Workload is at least 45 hours per credit (sks)", hours() >= 45 * COURSE["sks"], f"{hours():g} h for {COURSE['sks']} sks")
+    # chapters
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "book"))
+    from render import CHAPTERS, TOC, BOOK_PAGES
+    chap = {c["wk"]: c for c in CHAPTERS}
+    t("Every learning week has one chapter, and assessment weeks have none",
+      sorted(c["wk"] for c in CHAPTERS) == [w["wk"] for w in WEEKS if not w.get("assess")])
+    bad = [(c["wk"], s["title"]) for c in CHAPTERS for s in c["secs"] if not s["more"] or any(p not in TOC or not 13 <= p < 914 for p in s["more"])]
+    t(f"Every chapter section points to a checked page of the EHE book (PDF, {BOOK_PAGES} pages)", not bad, str(bad))
+    miss = [(w["wk"], e) for w in WEEKS for e in w["ehe"] if e not in {TOC.get(p, [0, 0])[1] for s in chap[w["wk"]]["secs"] for p in s["more"]}]
+    t("Every chapter uses the EHE modules that the lesson plan gives for its week", not miss, str(miss))
+    gone = [(wk, x) for wk, xs in TOPICS.items() for x in xs if x.lower() not in json.dumps(chap[wk], ensure_ascii=False).lower()]
+    t("Every topic in the lesson plan content appears in the chapter of its week", not gone, str(gone))
+    t("Every chapter has an interactive and a self-check", all(any(s.get("w") for s in c["secs"]) and len(c["quiz"]) >= 3 for c in CHAPTERS))
     return R
 
 

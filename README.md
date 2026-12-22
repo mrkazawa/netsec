@@ -11,6 +11,10 @@ The Markdown pages in `docs/` are generated and not committed. Edit the sources 
 | `rps/weeks.py` | 16-week plan |
 | `rps/accred.py` | Crosswalk to LAM INFOKOM, IABEE and ASIIN |
 | `rps/check.py` | OBE checks. The site is not published if one fails |
+| `book/chapters_a.py`, `book/chapters_b.py` | Text, exercises and book pages of the twelve chapters |
+| `book/scenes.py`, `book/iso.py` | The drawings, and the small kit that draws them |
+| `book/toc.json` | Heading of each EHE page that a chapter links to |
+| `docs/assets/learn.js`, `reader.js` | Exercises, and the reader that opens the student's own EHE PDF |
 | `tools/gen_site.py` | Builds the pages |
 
 ```
@@ -20,5 +24,11 @@ zensical serve
 ```
 
 A push to `main` checks, builds and publishes the site.
+
+Colours in the drawings: red is the attacker, green is protection, yellow is data, blue is network equipment.
+
+Page numbers are PDF pages of the EHE v2 e-book (978 pages). A new edition needs new numbers.
+
+Third-party code in `docs/assets/vendor/`: pdf.js (Apache 2.0) and the CVSS 4.0 calculator by FIRST (BSD 2-Clause). The licences are next to the code.
 
 Do not commit answer keys, evidence packs, incident cards or EC-Council material. This repository is public.

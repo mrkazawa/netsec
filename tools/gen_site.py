@@ -5,6 +5,7 @@ import html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "rps"))
+sys.path.insert(0, os.path.join(ROOT, "book"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import *                                            # noqa: E402,F403
 from modules import MODULES                                   # noqa: E402
@@ -12,6 +13,8 @@ from weeks import WEEKS, HOURS                                # noqa: E402
 from check import run, share, contributions, acts, hours, CRIT  # noqa: E402
 import accred                                                 # noqa: E402
 from viz import lbl, sankey, timeline                         # noqa: E402
+import render                                                 # noqa: E402
+from scenes import HERO                                       # noqa: E402
 
 assert all(r[1] for r in run()), "OBE checks failed: python rps/check.py"
 DOCS = os.path.join(ROOT, "docs")
@@ -136,6 +139,42 @@ def week_timeline():
                     caption="Every criterion is practised before it is assessed.")
 
 
+# ------------------------------------------------------------------ chapters
+CHAP = {c["wk"]: c for c in render.CHAPTERS}
+def ch_link(wk, base=""): return f"[Chapter for week {wk}]({base}learn/{render.slug(CHAP[wk])}.md)"
+
+shelf = []
+for w in WEEKS:
+    if w["wk"] not in CHAP:
+        continue
+    c, m = CHAP[w["wk"]], MODULES[w["mod"] - 1]
+    labels = " ".join([L_sub(m), L_task(m, "../tasks/")] + [L_ehe(e, False) for e in w["ehe"]] + ([lbl("ref", "Addition to EHE", w["supplement"])] if w.get("supplement") else []))
+    page(f"learn/{render.slug(c)}.md", render.chapter(c, w, m, labels + f"\n\n**After this you can:** {w['goal'][0].lower() + w['goal'][1:]}"))
+    shelf.append(f'<a href="{render.slug(c)}/"><div class="sheet">{HERO[w["wk"]]().svg()}</div><b>{html.escape(w["topic"])}</b><small>Week {w["wk"]} · {" and ".join("EHE " + str(e) for e in w["ehe"]) or "addition to EHE"}</small></a>')
+page("learn/index.md", f"""
+# Learn
+
+Twelve short chapters, one for each learning week. Read the chapter before class. It gives you the idea, a drawing and something to try. When you want the full story, every section ends with **More in the EHE book**, which opens your own copy at the right page.
+
+<div class="shelf">{"".join(shelf)}</div>
+
+## How to read the drawings
+
+Colours always mean the same. **Red** is the attacker or a danger. **Green** is protection. **Yellow** is data and other things of value. **Blue** is network equipment. The numbers belong to the list beside the drawing.
+
+Weeks 4, 8, 12 and 16 have no chapter, because they are assessment weeks. All businesses, people, messages and log lines are invented.
+""")
+page("book.md", f"""
+# The EHE book
+
+<div id="reader" data-pages="{render.BOOK_PAGES}"></div>
+
+??? note "Where do I get the book, and why must I choose it?"
+    *Ethical Hacking Essentials v2* is protected by copyright, so this site cannot publish it. Use the PDF that you received for the class. You choose it once per browser. It is stored on your own device and is not uploaded.
+
+    Page numbers on this site are **PDF page numbers** of the edition with {render.BOOK_PAGES} pages. In another PDF program, type the number in the page box.
+""")
+
 # ------------------------------------------------------------------ home
 page("index.md", f"""
 # Network Security
@@ -163,6 +202,7 @@ Each module has three learning weeks and one assessment week. There is no separa
 
 ## Where to go
 
+- [Learn](learn/index.md): one short, illustrated chapter per week
 - [Lesson plan (RPS)](rps.md): outcomes, modules, rules and references
 - [16-week plan](weeks.md): what happens before, in and after class
 - [Assignments](tasks/index.md): instructions, AI criteria and rubrics
@@ -241,7 +281,7 @@ for w in WEEKS:
 
 **Goal:** {w['goal']}
 
-{table(["Before class", "In class", "After class"], [[dots(w["pre"]), dots(sess), w["after"]]])}{al}
+{table(["Before class", "In class", "After class"], [[dots(([ch_link(w["wk"])] if w["wk"] in CHAP else []) + w["pre"]), dots(sess), w["after"]]])}{al}
 """)
 page("weeks.md", f"""
 # 16-week plan
@@ -271,7 +311,9 @@ page("ehe.md", f"""
 
 All 12 modules of Ethical Hacking Essentials v2 are used. They are ordered by the outcome they support, not by chapter number.
 
-{table(["EHE module", "Week", "Outcome", "Used in", "Exam share"], [[f"{L_ehe(e)} {EHE[e][0]}", f"[{wk_of[e]['wk']}](weeks.md#week-{wk_of[e]['wk']})", L_sub(MODULES[wk_of[e]['mod'] - 1]), L_task(MODULES[wk_of[e]['mod'] - 1], "tasks/"), f"{EHE[e][2]}%"] for e in EHE])}
+{table(["EHE module", "Chapter", "Week", "Outcome", "Used in", "Exam share"], [[f"{L_ehe(e)} {EHE[e][0]}", f"[Read](learn/{render.slug(CHAP[wk_of[e]['wk']])}.md)", f"[{wk_of[e]['wk']}](weeks.md#week-{wk_of[e]['wk']})", L_sub(MODULES[wk_of[e]['mod'] - 1]), L_task(MODULES[wk_of[e]['mod'] - 1], "tasks/"), f"{EHE[e][2]}%"] for e in EHE])}
+
+Each chapter is a short version and links to the pages of the [book](book.md). The label of a module opens its exercises in the Cyber Range.
 
 *Exam share* is the weight of the module in EC-Council exam 112-52 (75 questions). The certificate exam is optional and is not part of the course grade.
 
