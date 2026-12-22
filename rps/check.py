@@ -84,7 +84,7 @@ def run():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "book"))
     from render import CHAPTERS, TOC, BOOK_PAGES
     chap = {c["wk"]: c for c in CHAPTERS}
-    t("Every learning week has one chapter, and assessment weeks have none",
+    t("Every learning week has one chapter, and assessment weeks add none",
       sorted(c["wk"] for c in CHAPTERS) == [w["wk"] for w in WEEKS if not w.get("assess")])
     bad = [(c["wk"], s["title"]) for c in CHAPTERS for s in c["secs"] if not s["more"] or any(p not in TOC or not 13 <= p < 914 for p in s["more"])]
     t(f"Every chapter section points to a checked page of the EHE book (PDF, {BOOK_PAGES} pages)", not bad, str(bad))
@@ -92,7 +92,21 @@ def run():
     t("Every chapter uses the EHE modules that the lesson plan gives for its week", not miss, str(miss))
     gone = [(wk, x) for wk, xs in TOPICS.items() for x in xs if x.lower() not in json.dumps(chap[wk], ensure_ascii=False).lower()]
     t("Every topic in the lesson plan content appears in the chapter of its week", not gone, str(gone))
-    t("Every chapter has an interactive and a self-check", all(any(s.get("w") for s in c["secs"]) and len(c["quiz"]) >= 3 for c in CHAPTERS))
+    t("Every chapter has an interactive", all(any(s.get("w") for s in c["secs"]) for c in CHAPTERS))
+    # exam bank
+    from render import EXAM, MOD_START
+    ends = dict(zip(range(1, 13), [MOD_START[m] for m in range(2, 13)] + [914]))
+    Q = [(m, q) for m in EXAM for q in EXAM[m]["questions"]]
+    t("The mock exam follows the EC-Council blueprint: 75 questions in 12 modules", sum(v[1] for v in EHE.values()) == 75 and set(EXAM) == set(EHE))
+    few = {m: len(EXAM[m]["questions"]) for m in EHE if len(EXAM[m]["questions"]) < max(10, 2 * EHE[m][1])}
+    t("Every module has at least 10 questions, and twice as many as the exam asks", not few, str(few))
+    bad = [q["q"][:50] for m, q in Q if len(set(q["o"])) != 4 or not q["why"] or not MOD_START[m] <= q["p"] < ends[m]]
+    t("Every question has four different options, a reason and a page inside its module", not bad, str(bad))
+    t("No question appears twice", len({q["q"] for _, q in Q}) == len(Q))
+    bad = [x["t"] for m in EXAM for x in EXAM[m]["terms"] if not MOD_START[m] <= x["p"] < ends[m] or len(x["m"].split()) > 20]
+    t("Every exam word has a short meaning and a page inside its module", not bad, str(bad))
+    long_ = sum(len(q["o"][0]) == max(map(len, q["o"])) and [len(o) for o in q["o"]].count(len(q["o"][0])) == 1 for _, q in Q)
+    t("The longest option does not give the answer away (at most 45%)", long_ <= .45 * len(Q), f"{long_} of {len(Q)}")
     return R
 
 

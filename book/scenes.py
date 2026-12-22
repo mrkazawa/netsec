@@ -551,6 +551,41 @@ def w15_loop():
     return p
 
 
-HERO = {1: w1_shop, 2: w2_chain, 3: w3_warehouse, 5: w5_clinic, 6: w6_keys, 7: w7_workshop, 9: w9_lan, 10: w10_web, 11: w11_kos, 13: w13_split, 14: w14_depots, 15: w15_desk}
+def w_review(kind):
+    """The four assessment weeks share one classroom. The board and the table show what is assessed."""
+    T = {4: "A student explains a network map on the board", 8: "A student defends one square of a risk grid", 12: "A student points at one red line in a printed log", 16: "The lab table with router, switch and rack, and a clock on the wall"}
+    p = Plate(T[kind], pad=10)
+    p.room(100, 72, 42)
+    p.quad("L", 18, 0, 12, 50, 26, "paper e", key=-990)
+    if kind == 4:
+        p.line([(28, 0, 32), (43, 0, 25), (58, 0, 32)], "cb", key=-989); p.line([(43, 0, 25), (43, 0, 17)], "cb", key=-989)
+        for x, z, c in ((25, 29.5, "v1"), (40, 22.5, "b1"), (55, 29.5, "y1"), (40, 14.5, "n2")): p.quad("L", x, 0, z, 6, 5, c + " s", key=-988)
+    if kind == 8:
+        for r in range(4):
+            for q in range(4): p.quad("L", 27 + q * 8, 0, 14 + r * 5.6, 7.2, 4.9, ("v1" if q + r < 3 else "y1" if q + r < 5 else "r1") + " s", key=-988)
+    if kind == 12:
+        p.rows("L", 22, 0, 34.5, 40, 8, 2.7, "t", key=-989); p.line([(22, 0, 23.7), (56, 0, 23.7)], "cr", key=-988)
+    if kind == 16:
+        p.rows("L", 22, 0, 34, 26, 5, 3, "t", key=-989); p.shield(57, .4, 20, 1.3, "v", key=-988)
+    a, b = P(84, 0, 28)
+    p.add(-988, f'<g transform="translate({a:.1f} {b:.1f}) matrix(.866 .5 0 1 0 0)"><circle class="paper e" r="6"/><path class="ln" d="M0,0V-4.2M0,0L3,1.5"/></g>', [])
+    if kind == 16:
+        p.table(20, 26, 52, 18, 12)
+        p.router(26, 32, 12, key=100); p.switch(40, 32, 12, key=101); p.laptop(60, 31, 12, "s1", key=103)
+        p.cable([(34, 34, 12.2), (41, 34, 12.2)], "cb", key=102); p.cable([(54, 34, 12.2), (61, 34, 12.2)], "cb", key=102)
+        p.rack(84, 12, 0, 26, units=5); p.sheet(30, 38, 12.1, 6, 5, key=104, n=3)
+        p.person(56, 54, 0, "q", "hijab"); p.person(12, 46, 0, "v", "short")
+    else:
+        p.person(76, 14, 0, "q", "hijab" if kind != 8 else "short", key=60)
+        p.table(24, 40, 40, 14, 11)
+        for x in (28, 40): p.sheet(x, 43, 11.1, 6, 8, key=90, n=4)
+        p.laptop(54, 43, 11, "s1", key=101)
+        p.person(34, 62, 0, "v", "short" if kind != 8 else "long"); p.person(52, 62, 0, "p", "long" if kind == 4 else "cap" if kind == 12 else "hijab", skin="k2")
+    p.plant(6, 60 if kind != 16 else 8, 0, 1.6)
+    return p
+
+
+HERO = {1: w1_shop, 2: w2_chain, 3: w3_warehouse, 5: w5_clinic, 6: w6_keys, 7: w7_workshop, 9: w9_lan, 10: w10_web, 11: w11_kos, 13: w13_split, 14: w14_depots, 15: w15_desk,
+        **{k: (lambda k=k: w_review(k)) for k in (4, 8, 12, 16)}}
 FIG = {"gates": w1_gates, "layers": w1_layers, "people": w2_people, "spread": w5_spread, "factors": w6_factors,
        "specimens": w5_specimens, "crowd": w9_crowd, "purdue": w11_purdue, "crypt": w14_crypt, "models": w13_models, "loop": w15_loop}

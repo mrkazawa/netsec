@@ -141,20 +141,59 @@ def week_timeline():
 
 # ------------------------------------------------------------------ chapters
 CHAP = {c["wk"]: c for c in render.CHAPTERS}
-def ch_link(wk, base=""): return f"[Chapter for week {wk}]({base}learn/{render.slug(CHAP[wk])}.md)"
+def ch_link(wk, base=""): return f"[{"Review page" if wk % 4 == 0 else "Chapter"} for week {wk}]({base}learn/week-{wk:02d}.md)"
 
 shelf = []
 for w in WEEKS:
-    if w["wk"] not in CHAP:
-        continue
-    c, m = CHAP[w["wk"]], MODULES[w["mod"] - 1]
+    m = MODULES[w["mod"] - 1]
     labels = " ".join([L_sub(m), L_task(m, "../tasks/")] + [L_ehe(e, False) for e in w["ehe"]] + ([lbl("ref", "Addition to EHE", w["supplement"])] if w.get("supplement") else []))
-    page(f"learn/{render.slug(c)}.md", render.chapter(c, w, m, labels + f"\n\n**After this you can:** {w['goal'][0].lower() + w['goal'][1:]}"))
-    shelf.append(f'<a href="{render.slug(c)}/"><div class="sheet">{HERO[w["wk"]]().svg()}</div><b>{html.escape(w["topic"])}</b><small>Week {w["wk"]} · {" and ".join("EHE " + str(e) for e in w["ehe"]) or "addition to EHE"}</small></a>')
+    if w.get("assess"):
+        before = [x for x in WEEKS if x["mod"] == w["mod"] and not x.get("assess")]
+        page(f"learn/{render.slug(w)}.md", render.review(w, m, labels, before, HERO[w["wk"]]().svg()))
+        sub = f"{m['name']} and review quiz"
+    else:
+        page(f"learn/{render.slug(w)}.md", render.chapter(CHAP[w["wk"]], w, m, labels + f"\n\n**After this you can:** {w['goal'][0].lower() + w['goal'][1:]}"))
+        sub = " and ".join("EHE " + str(e) for e in w["ehe"]) or "addition to EHE"
+    shelf.append(f'<a href="{render.slug(w)}/"><div class="sheet">{HERO[w["wk"]]().svg()}</div><b>{html.escape(w["topic"])}</b><small>Week {w["wk"]} · {sub}</small></a>')
+wk_of = {e: w for w in WEEKS for e in w["ehe"]}
+page("learn/exam.md", f"""
+# Mock exam
+
+One goal of this course is that you pass the certificate exam **Ethical Hacking Essentials (EHE), 112-52** after week 16.
+
+| The real exam | |
+|---|---|
+| Questions | 75, multiple choice |
+| Time | 2 hours |
+| To pass | 70%, that is 53 right answers |
+| Where | [EC-Council exam portal](https://www.eccexam.com), with a voucher |
+| Valid | 3 years |
+
+Check the [current exam page](https://cert.eccouncil.org/ethical-hacking-essentials.html) before you book. The certificate does not count for your course grade.
+
+## Try it
+
+{render.widget(dict(t="mock", min=120, pass_=70, plan={e: EHE[e][1] for e in EHE}, names={e: EHE[e][0] for e in EHE}, chap={e: f"../week-{wk_of[e]['wk']:02d}/" for e in EHE}, base="../../book/", bank=render.bank(range(1, 17))))}
+
+These questions were written for this course from the EHE book. They are not real exam questions.
+
+## How to prepare
+
+1. Weeks 1 to 14: finish the questions under *Check yourself*, and learn the *Words for the exam*.
+2. Weeks 4, 8 and 12: take the review quiz.
+3. Week 16: take a mock exam. Read the pages behind every wrong answer.
+4. Book the real exam when you reach 80% twice.
+
+## What the exam asks
+
+{table(["EHE module", "Questions", "Share", "Chapter"], [[f"{L_ehe(e, False)} {EHE[e][0]}", str(EHE[e][1]), f"{EHE[e][2]}%", f"[Week {wk_of[e]['wk']}]({render.slug(wk_of[e])}.md)"] for e in EHE])}
+""")
 page("learn/index.md", f"""
 # Learn
 
-Twelve short chapters, one for each learning week. Read the chapter before class. It gives you the idea, a drawing and something to try. When you want the full story, every section ends with **More in the EHE book**, which opens your own copy at the right page.
+One page for each of the 16 weeks. Read the chapter before class: it gives you the idea, a drawing and something to try. Every section ends with **More in the EHE book**, which opens your own copy at the right page. Every page ends with a quiz.
+
+The chapters also prepare you for the EHE certificate. When you feel ready, take the [mock exam](exam.md).
 
 <div class="shelf">{"".join(shelf)}</div>
 
@@ -162,7 +201,7 @@ Twelve short chapters, one for each learning week. Read the chapter before class
 
 Colours always mean the same. **Red** is the attacker or a danger. **Green** is protection. **Yellow** is data and other things of value. **Blue** is network equipment. The numbers belong to the list beside the drawing.
 
-Weeks 4, 8, 12 and 16 have no chapter, because they are assessment weeks. All businesses, people, messages and log lines are invented.
+Weeks 4, 8, 12 and 16 are assessment weeks. They bring no new material, only a review. All businesses, people, messages and log lines are invented.
 """)
 page("book.md", f"""
 # The EHE book
@@ -202,7 +241,8 @@ Each module has three learning weeks and one assessment week. There is no separa
 
 ## Where to go
 
-- [Learn](learn/index.md): one short, illustrated chapter per week
+- [Learn](learn/index.md): one short, illustrated page per week, with a quiz
+- [Mock exam](learn/exam.md): 75 questions, to prepare for the EHE certificate
 - [Lesson plan (RPS)](rps.md): outcomes, modules, rules and references
 - [16-week plan](weeks.md): what happens before, in and after class
 - [Assignments](tasks/index.md): instructions, AI criteria and rubrics
@@ -281,7 +321,7 @@ for w in WEEKS:
 
 **Goal:** {w['goal']}
 
-{table(["Before class", "In class", "After class"], [[dots(([ch_link(w["wk"])] if w["wk"] in CHAP else []) + w["pre"]), dots(sess), w["after"]]])}{al}
+{table(["Before class", "In class", "After class"], [[dots([ch_link(w["wk"])] + w["pre"]), dots(sess), w["after"]]])}{al}
 """)
 page("weeks.md", f"""
 # 16-week plan
@@ -305,7 +345,6 @@ supp = [("Firewall rules, segmentation, hardening", "Weeks 13 and 14", "The CPMK
         ("Log reading and detection", "Weeks 9 to 11 and 15", "The course description asks for detection as well as reduction of risk."),
         ("Incident response steps", "Week 15", "Students need a method for the incident in ALP."),
         ("Indonesian law: UU ITE and UU PDP", "Weeks 2 and 11", "EHE covers international rules. Students work under Indonesian law.")]
-wk_of = {e: w for w in WEEKS for e in w["ehe"]}
 page("ehe.md", f"""
 # EHE v2 map
 
@@ -315,7 +354,7 @@ All 12 modules of Ethical Hacking Essentials v2 are used. They are ordered by th
 
 Each chapter is a short version and links to the pages of the [book](book.md). The label of a module opens its exercises in the Cyber Range.
 
-*Exam share* is the weight of the module in EC-Council exam 112-52 (75 questions). The certificate exam is optional and is not part of the course grade.
+*Exam share* is the weight of the module in EC-Council exam 112-52 (75 questions). Passing it after week 16 is a goal of this course. It does not count for the course grade. Practise with the [mock exam](learn/exam.md).
 
 ## Added to EHE
 

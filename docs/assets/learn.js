@@ -9,7 +9,7 @@
       else if (v === true) n.setAttribute(k, "");
       else if (v !== false && v != null) n.setAttribute(k, v);
     }
-    for (const c of kids.flat()) if (c != null) n.append(c);
+    for (const c of kids.flat()) if (c != null && c !== "") n.append(c);
     return n;
   };
   const btn = (t, f, c = "") => el("button", { type: "button", class: c, on: { click: f } }, t);
@@ -36,7 +36,7 @@
           if (done === d.items.length) set(s, `<b>${first} of ${done} right at the first try.</b>`);
         } else { bs[i].classList.add("bad"); bs[i].disabled = true; tried = true; note.textContent = "Not this one. Try again."; }
       }));
-      box.append(el("div", { class: "item" }, el("span", {}, t), el("div", { class: "bar" }, bs), note));
+      box.append(el("div", { class: d.bins.length > 4 ? "item many" : "item" }, el("span", {}, t), el("div", { class: "bar" }, bs), note));
     });
     box.append(s);
   };
@@ -133,12 +133,12 @@
     const w1 = btn("Worm: spreads alone", () => { kind = "worm"; pick(); }), w2 = btn("Virus: needs a click", () => { kind = "virus"; pick(); });
     const pick = () => { w1.classList.toggle("go", kind === "worm"); w2.classList.toggle("go", kind === "virus"); reset(); };
     const draw = () => { pcs.forEach((p, i) => p.classList.toggle("sick", sick.has(i))); wall.classList.toggle("off", !seg); };
-    const reset = () => { sick = new Set([0]); fixed = new Set(patch ? [1, 4, 6, 7, 9, 11] : []); t = 0; draw(); set(s, "Minute 0. One computer is infected."); };
+    const reset = () => { sick = new Set([0]); fixed = new Set(patch && kind === "worm" ? [1, 4, 6, 7, 9, 11] : []); t = 0; draw(); set(s, "Minute 0. One computer is infected."); };
     const step = () => {
       t++; const max = kind === "worm" ? sick.size : (t % 3 === 0 ? 1 : 0); let add = 0;
       for (let i = 0; i < 12 && add < max; i++) if (!sick.has(i) && !fixed.has(i) && (!seg || i < 6)) { sick.add(i); add++; }
-      draw(); const stuck = ![...Array(12).keys()].some(i => !sick.has(i) && !fixed.has(i) && (!seg || i < 6));
-      set(s, `Minute ${t}. <b>${sick.size} of 12 infected.</b> ${stuck ? (seg && patch ? "It stops. The wall and the updates saved the rest." : seg ? "It stops at the wall. The second room is safe." : patch ? "It stops. Updated computers are not infected." : "Nothing was left to stop it.") : kind === "virus" ? "It waits until someone opens the file." : ""}`);
+      draw(); const pv = patch && kind === "virus", stuck = ![...Array(12).keys()].some(i => !sick.has(i) && !fixed.has(i) && (!seg || i < 6));
+      set(s, `Minute ${t}. <b>${sick.size} of 12 infected.</b> ${stuck ? (pv ? (seg ? "The wall helped. The updates did not: people opened the file themselves." : "Updates do not stop a file that people open themselves.") : seg && patch ? "It stops. The wall and the updates saved the rest." : seg ? "It stops at the wall. The second room is safe." : patch ? "It stops. Updated computers are not infected." : "Nothing was left to stop it.") : kind === "virus" ? "It waits until someone opens the file." : ""}`);
     };
     box.append(el("div", { class: "bar" }, w1, w2), el("div", { class: "bar" }, opt("Wall between the rooms", () => seg, () => { seg = !seg; }), opt("Half of the computers updated", () => patch, () => { patch = !patch; })), el("div", { class: "bar" }, btn("Next minute", step, "go"), btn("Start again", () => reset())), s);
     pick();
@@ -156,7 +156,7 @@
       set(s, `<span class="big">${n.toFixed(1)}</span> <b>${name}</b><br><span class="dim">CVSS:4.0/${Object.entries(v).map(([k, x]) => k + ":" + x).join("/")}/SC:N/SI:N/SA:N</span>`);
     };
     box.append(q("Rate a weakness yourself"), el("div", { class: "bar" }, el("span", { class: "dim" }, "Examples:"), ex.map(([t, c]) => btn(t, () => { c.split(" ").forEach((x, i) => { v[M[i][0]] = x; }); show(); }))));
-    M.forEach(([k, t, o]) => { bs[k] = {}; box.append(el("div", { class: "item" }, el("span", {}, t), el("div", { class: "bar" }, o.map(([c, l]) => bs[k][c] = btn(l, () => { v[k] = c; show(); }))))); });
+    M.forEach(([k, t, o]) => { bs[k] = {}; box.append(el("div", { class: d.bins.length > 4 ? "item many" : "item" }, el("span", {}, t), el("div", { class: "bar" }, o.map(([c, l]) => bs[k][c] = btn(l, () => { v[k] = c; show(); }))))); });
     box.append(s, el("p", { class: "dim" }, "Base score only, without effect on other systems. Calculation: the official CVSS 4.0 code by FIRST."));
     show();
   };
@@ -290,8 +290,85 @@
     draw();
   };
 
+  /* ---------------------------------------------------------------- practice sets and mock exam */
+  const deck = b => shuffle(b).map(([x, i]) => ({ id: i, q: x[0], why: x[2], p: x[3], m: x[4], o: shuffle(x[1]).map(([t, j]) => [t, j === 0]) }));
+  const page = (d, x) => x.p ? el("a", { href: `${d.base}#p=${x.p}`, target: "ehe-book" }, `p. ${x.p}`) : null;
+  const pct = (a, b) => Math.round(a / b * 100);
+
+  W.practice = (box, d) => {
+    let rest = deck(d.bank), no = 0; const all = rest.length, sets = Math.ceil(all / d.n);
+    const run = (list, title) => {
+      let done = 0, ok = 0; const wrong = [], end = say();
+      box.replaceChildren(el("div", { class: "dim" }, title), ...list.map((x, n) => {
+        const note = el("div", { class: "why", "aria-live": "polite" });
+        const bs = x.o.map(([t, right]) => btn(t, e => {
+          bs.forEach((b, k) => { b.disabled = true; if (x.o[k][1]) b.classList.add("good"); });
+          if (right) ok++; else { e.currentTarget.classList.add("bad"); wrong.push(x); }
+          note.append(el("b", {}, right ? "Right. " : "Not right. "), x.why + " ", page(d, x) || "");
+          if (++done === list.length) finish();
+        }));
+        return el("div", { class: "qq" }, el("p", { class: "q" }, `${n + 1}. ${x.q}`), el("div", { class: "opts" }, bs), note);
+      }), end);
+      const finish = () => {
+        end.append(el("p", {}, el("span", { class: "big" }, `${ok} of ${list.length}`), el("span", { class: "dim" }, `  ${pct(ok, list.length)}%. The EHE exam asks for 70%.`)));
+        const go = (l, t) => { run(l, t); box.scrollIntoView({ block: "start" }); };
+        end.append(el("div", { class: "bar" },
+          wrong.length ? btn(wrong.length === 1 ? "Repeat the wrong one" : `Repeat the ${wrong.length} wrong ones`, () => go(wrong.map(x => ({ ...x, o: shuffle(x.o).map(y => y[0]) })), "Once more"), "go") : null,
+          btn(rest.length ? "Next set" : "Start again", next)));
+      };
+    };
+    const next = () => { const first = no === 0; if (!rest.length) { rest = deck(d.bank); no = 0; } const l = rest.splice(0, d.n); no++; run(l, sets > 1 ? `Set ${no} of ${sets}. ${all} questions in total.` : `${all} questions.`); if (!first) box.scrollIntoView({ block: "start" }); };
+    next();
+  };
+
+  W.mock = (box, d) => {
+    let list, pos, ans, mark, end, tick;
+    const total = Object.values(d.plan).reduce((a, b) => a + b, 0), clock = el("b", { class: "clock" });
+    const intro = () => { clearInterval(tick); box.replaceChildren(el("p", { class: "q" }, `${total} questions, ${d.min} minutes, ${d.pass_}% to pass`), el("p", {}, "Every attempt draws a new selection, with as many questions per module as the real exam. You see the answers at the end. If you close or reload the page, the attempt is gone."), el("div", { class: "bar" }, btn("Start the mock exam", start, "go"))); };
+    const start = () => {
+      const by = {}; deck(d.bank).forEach(x => (by[x.m] = by[x.m] || []).push(x));
+      list = shuffle(Object.entries(d.plan).flatMap(([m, n]) => by[m].slice(0, n))).map(x => x[0]);
+      ans = list.map(() => null); mark = new Set(); pos = 0; end = Date.now() + d.min * 6e4;
+      const time = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (!s) result(); };
+      clearInterval(tick); tick = setInterval(time, 1000); time(); show();
+    };
+    const show = ask => {
+      const x = list[pos], left = ans.filter(a => a === null).length;
+      box.replaceChildren(
+        el("div", { class: "bar top" }, el("span", {}, `Question ${pos + 1} of ${total}`), el("span", {}, "Time left ", clock)),
+        el("p", { class: "q" }, x.q),
+        el("div", { class: "opts" }, x.o.map(([t], k) => { const b = btn(t, () => { ans[pos] = k; show(); }, ans[pos] === k ? "go" : ""); b.setAttribute("aria-pressed", ans[pos] === k); return b; })),
+        el("div", { class: "bar" }, btn("Previous", () => { pos = (pos + total - 1) % total; show(); }), btn("Next", () => { pos = (pos + 1) % total; show(); }, "go"), btn(mark.has(pos) ? "Marked for later" : "Mark for later", () => { mark.has(pos) ? mark.delete(pos) : mark.add(pos); show(); }, mark.has(pos) ? "yl" : "")),
+        el("div", { class: "nums" }, list.map((_, i) => { const b = btn(i + 1, () => { pos = i; show(); }, (i === pos ? "now " : "") + (mark.has(i) ? "yl" : ans[i] !== null ? "done" : "")); b.setAttribute("aria-label", `Question ${i + 1}${ans[i] === null ? ", open" : ", answered"}${mark.has(i) ? ", marked" : ""}`); return b; })),
+        ask ? el("div", { class: "say" }, el("b", {}, left ? `${left} still open. ` : ""), "Hand in now? ", el("span", { class: "bar" }, btn("Hand in", result, "go"), btn("Keep working", () => show()))) : el("div", { class: "bar" }, btn("Hand in", () => show(true))));
+    };
+    const result = () => {
+      clearInterval(tick);
+      const hit = list.map((x, i) => ans[i] !== null && x.o[ans[i]][1]), ok = hit.filter(Boolean).length, p = pct(ok, total);
+      const rows = Object.keys(d.plan).map(Number).map(m => { const ix = list.map((x, i) => i).filter(i => list[i].m === m), r = ix.filter(i => hit[i]).length; return [m, r, ix.length]; }).sort((a, b) => a[1] / a[2] - b[1] / b[2]);
+      const bad = list.map((x, i) => i).filter(i => !hit[i]);
+      box.replaceChildren(...[el("p", {}, el("span", { class: "big" }, `${p}%`), ` ${ok} of ${total}. `, el("b", {}, ok / total * 100 >= d.pass_ ? "Above the pass mark." : `Below the pass mark of ${d.pass_}%.`)),
+        el("p", { class: "dim" }, "Weakest modules first. Read those chapters again before the next attempt."),
+        el("div", { class: "res" }, rows.map(([m, r, n]) => el("div", {}, el("a", { href: d.chap[m] }, `EHE ${m} ${d.names[m]}`), el("div", { class: "meter" }, el("i", { class: r / n * 100 < d.pass_ ? "r" : "", style: `width:${pct(r, n)}%` })), el("span", {}, `${r} of ${n}`)))),
+        bad.length ? el("p", { class: "q", style: "margin-top:1.2rem" }, bad.length === 1 ? "One question to look at again" : `${bad.length} questions to look at again`) : null,
+        ...bad.map(i => { const x = list[i]; return el("div", { class: "qq" }, el("p", {}, el("b", {}, x.q)), el("p", {}, `Your answer: ${ans[i] === null ? "none" : x.o[ans[i]][0]}`), el("p", {}, "Right answer: ", el("b", {}, x.o.find(o => o[1])[0])), el("p", { class: "why" }, x.why + " ", page(d, x) || "")); }),
+        el("div", { class: "bar" }, btn("New mock exam", () => { intro(); box.scrollIntoView({ block: "start" }); }, "go"))].filter(Boolean));
+      box.scrollIntoView({ block: "start" });
+    };
+    intro();
+  };
+
+  /* list of exam words: hide the meanings to test yourself */
+  const words = b => {
+    let off = false; const ms = [...b.querySelectorAll(".m")];
+    const t = btn("Hide the meanings", () => { off = !off; t.textContent = off ? "Show all" : "Hide the meanings"; ms.forEach(m => m.classList.toggle("hid", off)); });
+    ms.forEach(m => m.addEventListener("click", () => m.classList.remove("hid")));
+    b.querySelector(".bar").append(t);
+  };
+
   /* ---------------------------------------------------------------- start */
   const start = () => {
+    document.querySelectorAll(".words").forEach(words);
     document.querySelectorAll(".w[data-w]").forEach(b => { if (b.dataset.ready) return; b.dataset.ready = 1; const d = JSON.parse(b.dataset.w); W[d.t](b, d); });
     document.querySelectorAll(".scene.side, .scene.wide").forEach(f => {
       const on = n => f.querySelectorAll("[data-n]").forEach(x => x.classList.toggle("on", x.dataset.n === n));

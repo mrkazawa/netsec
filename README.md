@@ -11,7 +11,8 @@ The Markdown pages in `docs/` are generated and not committed. Edit the sources 
 | `rps/weeks.py` | 16-week plan |
 | `rps/accred.py` | Crosswalk to LAM INFOKOM, IABEE and ASIIN |
 | `rps/check.py` | OBE checks. The site is not published if one fails |
-| `book/chapters_a.py`, `book/chapters_b.py` | Text, exercises and book pages of the twelve chapters |
+| `book/chapters_a.py`, `book/chapters_b.py` | Text, exercises and book pages of the twelve chapters. Weeks 4, 8, 12 and 16 are review pages made by `book/render.py` |
+| `book/exam.json` | Exam words and practice questions per EHE module: right option first, reason, book page. Used by the chapter quizzes, the review quizzes and the mock exam |
 | `book/scenes.py`, `book/iso.py` | The drawings, and the small kit that draws them |
 | `book/toc.json` | Heading of each EHE page that a chapter links to |
 | `docs/assets/learn.js`, `reader.js` | Exercises, and the reader that opens the student's own EHE PDF |

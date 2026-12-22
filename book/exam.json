@@ -1,0 +1,2892 @@
+{
+ "1": {
+  "terms": [
+   {
+    "t": "Passive and active attack",
+    "m": "Passive only listens and changes nothing. Active changes data or disrupts a service.",
+    "p": 41
+   },
+   {
+    "t": "Close-in attack",
+    "m": "The attacker is physically near, for example looks over your shoulder.",
+    "p": 42
+   },
+   {
+    "t": "Distribution attack",
+    "m": "Hardware or software is tampered with before you install it.",
+    "p": 43
+   },
+   {
+    "t": "Packet filtering firewall",
+    "m": "Checks only addresses, ports and protocols in the header. Fast, but less thorough.",
+    "p": 26
+   },
+   {
+    "t": "Stateful inspection firewall",
+    "m": "Remembers open connections and checks if each packet belongs to one.",
+    "p": 26
+   },
+   {
+    "t": "Proxy firewall (application-level gateway)",
+    "m": "Stands between two networks and inspects the content of application traffic.",
+    "p": 26
+   },
+   {
+    "t": "Circuit-level gateway",
+    "m": "Works at the session layer. Checks that a connection is legitimate.",
+    "p": 27
+   },
+   {
+    "t": "Next-generation firewall (NGFW)",
+    "m": "Adds intrusion prevention, deep packet inspection and application awareness to a normal firewall.",
+    "p": 27
+   },
+   {
+    "t": "Host-based and network-based IDPS",
+    "m": "HIDPS protects one computer. NIDPS watches traffic of the whole network.",
+    "p": 28
+   },
+   {
+    "t": "Security, functionality, usability triangle",
+    "m": "Three goals in balance. More of one means less of the others.",
+    "p": 21
+   },
+   {
+    "t": "Zero-day vulnerability",
+    "m": "A flaw that attackers use before the vendor has a patch.",
+    "p": 50
+   },
+   {
+    "t": "Attack = motive × method × vulnerability",
+    "m": "An attack needs a reason, a way to do it, and a weakness.",
+    "p": 35
+   },
+   {
+    "t": "HIPAA and SOX",
+    "m": "US laws. HIPAA protects health data, SOX demands honest company financial reports.",
+    "p": 69
+   },
+   {
+    "t": "RADIUS, TACACS+ and Diameter",
+    "m": "AAA protocols. TACACS+ separates authentication from authorization. Diameter is the newer RADIUS.",
+    "p": 24
+   },
+   {
+    "t": "Digital signature",
+    "m": "A hash locked with the signer's private key. The public key checks it.",
+    "p": 64
+   },
+   {
+    "t": "Block cipher and stream cipher",
+    "m": "Block encrypts fixed-size groups (AES). Stream encrypts one bit or byte each (RC4).",
+    "p": 56
+   },
+   {
+    "t": "Diffie-Hellman",
+    "m": "Lets two parties agree on a shared key over an insecure channel.",
+    "p": 58
+   }
+  ],
+  "questions": [
+   {
+    "q": "A customer of Batik Laras orders 40 shirts and later says the order was never placed. Which quality would let the shop prove that it was?",
+    "o": [
+     "Non-repudiation",
+     "Confidentiality",
+     "Availability",
+     "Usability"
+    ],
+    "why": "Non-repudiation means that a person cannot deny an action, for example because of a digital signature or a log.",
+    "p": 20
+   },
+   {
+    "q": "Kos Pintar adds three extra login steps to its door app. Tenants now complain that the app is slow and difficult. What does the EHE triangle say about this?",
+    "o": [
+     "More security reduced usability and functionality",
+     "More usability reduced security and availability",
+     "More functionality increased security and usability",
+     "Less security reduced usability and functionality"
+    ],
+    "why": "Security, functionality and usability depend on each other. Moving towards one corner takes something from the other two.",
+    "p": 21
+   },
+   {
+    "q": "A cashier logs in with the right password but cannot open the salary report. Which part of AAA stopped the cashier?",
+    "o": [
+     "Authorization",
+     "Authentication",
+     "Accounting",
+     "Availability"
+    ],
+    "why": "Authorization decides what a known user may do. Authentication was already successful.",
+    "p": 23
+   },
+   {
+    "q": "Which firewall keeps track of active connections and checks whether each packet belongs to one of them?",
+    "o": [
+     "Stateful inspection firewall",
+     "Packet filtering firewall",
+     "Web application firewall",
+     "Proxy firewall"
+    ],
+    "why": "Stateful inspection looks at the connection. Packet filtering looks only at the header of each single packet.",
+    "p": 26
+   },
+   {
+    "q": "Klinik Sehat Bersama sets up a server that looks weak but holds no real patient data. The team wants to see what attackers try. What is this server?",
+    "o": [
+     "A honeypot",
+     "A proxy firewall",
+     "A VPN server",
+     "A backup server"
+    ],
+    "why": "A honeypot is a decoy. It attracts attackers and shows how they work.",
+    "p": 28
+   },
+   {
+    "q": "A teacher at Cerdas Les connects a laptop with old antivirus software. The network puts it in a separate zone until it is updated. Which control does this?",
+    "o": [
+     "Network access control",
+     "Web application firewall",
+     "Virtual private network",
+     "Honeypot"
+    ],
+    "why": "Network access control checks the health of a device and isolates devices that do not meet the policy.",
+    "p": 29
+   },
+   {
+    "q": "Trans Cepat divides its network into small zones and watches behaviour, because an attacker may already be inside. Which zero trust principle is this?",
+    "o": [
+     "Assumption of breach",
+     "Least privilege access",
+     "Trust by network location",
+     "Just-in-time access"
+    ],
+    "why": "Assumption of breach means planning as if threats are already inside, and limiting how far they can go.",
+    "p": 32
+   },
+   {
+    "q": "A new employee at Segar Katering deletes the booking file by mistake. Which source of threat is this?",
+    "o": [
+     "Unintentional threat",
+     "Natural threat",
+     "Structured external threat",
+     "Unstructured external threat"
+    ],
+    "why": "Mistakes by untrained or careless staff are unintentional threats, even when the damage is large.",
+    "p": 39
+   },
+   {
+    "q": "An attacker quietly records unencrypted network traffic and changes nothing. How does EHE classify this attack?",
+    "o": [
+     "Passive attack",
+     "Active attack",
+     "Insider attack",
+     "Distribution attack"
+    ],
+    "why": "A passive attack only listens and does not change data. That also makes it hard to detect.",
+    "p": 41
+   },
+   {
+    "q": "Bengkel Maju Jaya buys a new router. Someone had already hidden a backdoor in it at the factory. Which class of attack is this?",
+    "o": [
+     "Distribution attack",
+     "Close-in attack",
+     "Insider attack",
+     "Passive attack"
+    ],
+    "why": "In a distribution attack, hardware or software is tampered with before it is installed.",
+    "p": 43
+   },
+   {
+    "q": "Attackers stay hidden in a company network for months and slowly copy files. Computers and internet work normally. What fits best?",
+    "o": [
+     "Advanced persistent threat",
+     "Ransomware attack",
+     "Botnet for denial of service",
+     "Fast-spreading network worm"
+    ],
+    "why": "An advanced persistent threat is slow and quiet, to steal information for a long time. Ransomware makes itself known.",
+    "p": 45
+   },
+   {
+    "q": "Attackers use a flaw in a booking program. The vendor did not know about it and has no patch yet. What kind of vulnerability is this?",
+    "o": [
+     "Zero-day vulnerability",
+     "Default installation",
+     "Legacy platform vulnerability",
+     "Misconfiguration"
+    ],
+    "why": "A zero-day flaw is used before the vendor can patch it. Misconfiguration is a wrong setting made by the user.",
+    "p": 50
+   },
+   {
+    "q": "Segar Katering wants to send a secret file to a supplier with asymmetric encryption. Which key does Segar Katering use to encrypt it?",
+    "o": [
+     "The supplier's public key",
+     "The supplier's private key",
+     "Segar Katering's public key",
+     "Segar Katering's private key"
+    ],
+    "why": "The sender encrypts with the receiver's public key, so only the receiver's private key can open the file.",
+    "p": 57
+   },
+   {
+    "q": "Someone changes one number in a contract after it was digitally signed. What does the receiver find when checking the signature?",
+    "o": [
+     "The two hash values are different",
+     "The public key is no longer valid",
+     "The private key becomes visible",
+     "The contract is now encrypted"
+    ],
+    "why": "Even a small change gives a different hash, so it no longer matches the hash inside the signature.",
+    "p": 64
+   },
+   {
+    "q": "Which US law requires the CEO and CFO to certify personally that the financial reports are correct?",
+    "o": [
+     "SOX",
+     "HIPAA",
+     "DMCA",
+     "FISMA"
+    ],
+    "why": "SOX is about honest financial reporting. HIPAA protects health data, and DMCA is about copyright.",
+    "p": 73
+   },
+   {
+    "q": "Cerdas Les asks parents for their salary when a child joins a maths class. The data is not needed. Which GDPR principle does this break?",
+    "o": [
+     "Data minimization",
+     "Storage limitation",
+     "Accuracy",
+     "Integrity and confidentiality"
+    ],
+    "why": "Data minimization means collecting only what the purpose needs. Storage limitation is about how long data is kept.",
+    "p": 80
+   }
+  ]
+ },
+ "2": {
+  "terms": [
+   {
+    "t": "Hacking cycle",
+    "m": "Five phases: reconnaissance, vulnerability scanning, gaining access, maintaining access, clearing tracks.",
+    "p": 110
+   },
+   {
+    "t": "Maintaining access",
+    "m": "The attacker makes sure to get back in, often with a backdoor.",
+    "p": 114
+   },
+   {
+    "t": "Clearing tracks",
+    "m": "The attacker changes or deletes logs to hide what was done.",
+    "p": 115
+   },
+   {
+    "t": "Atomic indicator",
+    "m": "One single trace: an IP address, a domain name or an email address.",
+    "p": 122
+   },
+   {
+    "t": "Computed indicator",
+    "m": "A trace calculated from incident data, such as the hash of a file.",
+    "p": 122
+   },
+   {
+    "t": "Behavioral indicator",
+    "m": "A pattern of activity, built from several atomic and computed indicators.",
+    "p": 122
+   },
+   {
+    "t": "STIX and TAXII",
+    "m": "Standards that help organizations share threat information with each other.",
+    "p": 122
+   },
+   {
+    "t": "Enterprise, Mobile and ICS matrix",
+    "m": "The three ATT&CK tables: office systems and cloud, phones, industrial control systems.",
+    "p": 135
+   },
+   {
+    "t": "Data staging",
+    "m": "Collecting stolen data in one place before sending it out.",
+    "p": 121
+   },
+   {
+    "t": "DNS tunneling",
+    "m": "Hiding harmful traffic inside normal-looking DNS requests.",
+    "p": 120
+   },
+   {
+    "t": "Web shell",
+    "m": "A hidden script on a website that lets an attacker control the server.",
+    "p": 121
+   },
+   {
+    "t": "Suicide hacker",
+    "m": "Attacks critical infrastructure for a cause and does not fear prison.",
+    "p": 96
+   },
+   {
+    "t": "Cyber terrorist",
+    "m": "Causes fear with large disruptions, for political or religious reasons.",
+    "p": 96
+   },
+   {
+    "t": "Industrial spy",
+    "m": "Secretly steals trade secrets and plans from a competitor.",
+    "p": 97
+   }
+  ],
+  "questions": [
+   {
+    "q": "A competitor pays someone to copy the unpublished designs of Batik Laras secretly. What type of threat actor is this person?",
+    "o": [
+     "Industrial spy",
+     "Hacktivist",
+     "Script kiddie",
+     "Cyber terrorist"
+    ],
+    "why": "Industrial spies steal trade secrets for a competitor. A hacktivist wants attention for a social or political message.",
+    "p": 97
+   },
+   {
+    "q": "An ethical hacker will see confidential data of Klinik Sehat Bersama. Which document obliges the tester to keep it secret?",
+    "o": [
+     "Non-disclosure agreement",
+     "Service level agreement",
+     "Software license agreement",
+     "Equipment purchase order"
+    ],
+    "why": "A non-disclosure agreement (NDA) protects the client's information. EHE lists signing it as a duty of ethical hackers.",
+    "p": 103
+   },
+   {
+    "q": "An ethical hacker tested the door app of Kos Pintar and found no problems. What should the owner conclude?",
+    "o": [
+     "Only the agreed scope was checked, so other gaps may exist",
+     "The whole company has been proven safe for the coming year",
+     "Updates are no longer needed, because the test was successful",
+     "The test has also repaired the weaknesses in other systems"
+    ],
+    "why": "A test is limited to its scope and time. It can never guarantee complete security.",
+    "p": 103
+   },
+   {
+    "q": "In the EHE hacking cycle, which phase comes directly after reconnaissance?",
+    "o": [
+     "Vulnerability scanning",
+     "Gaining access",
+     "Maintaining access",
+     "Clearing tracks"
+    ],
+    "why": "The order is reconnaissance, vulnerability scanning, gaining access, maintaining access, clearing tracks.",
+    "p": 110
+   },
+   {
+    "q": "Someone reads news articles and public records about Trans Cepat, but never contacts the company or its systems. What is this?",
+    "o": [
+     "Passive reconnaissance",
+     "Active reconnaissance",
+     "Vulnerability scanning",
+     "Enumeration"
+    ],
+    "why": "Passive reconnaissance has no direct contact with the target. Active reconnaissance does, so it is easier to notice.",
+    "p": 111
+   },
+   {
+    "q": "An attacker is already in a server and installs a backdoor to be able to return next week. Which phase of the hacking cycle is this?",
+    "o": [
+     "Maintaining access",
+     "Gaining access",
+     "Clearing tracks",
+     "Reconnaissance"
+    ],
+    "why": "Backdoors and Trojans give long-term control. Gaining access was the earlier step, getting in for the first time.",
+    "p": 114
+   },
+   {
+    "q": "After a break-in at Segar Katering, the log lines of that one night have been deleted. Which phase of the hacking cycle does this show?",
+    "o": [
+     "Clearing tracks",
+     "Maintaining access",
+     "Gaining access",
+     "Vulnerability scanning"
+    ],
+    "why": "Attackers change or delete logs to hide evidence. EHE calls this clearing tracks.",
+    "p": 115
+   },
+   {
+    "q": "A report describes the exact series of actions that one attacker group follows, step by step. Which part of TTP is this?",
+    "o": [
+     "Procedure",
+     "Tactic",
+     "Technique",
+     "Indicator"
+    ],
+    "why": "A procedure is the specific series of actions. A technique is the general method, and a tactic is the goal.",
+    "p": 118
+   },
+   {
+    "q": "An intruder collects client lists and payroll files in one folder before sending them out. What does EHE call this behaviour?",
+    "o": [
+     "Data staging",
+     "DNS tunneling",
+     "Internal reconnaissance",
+     "Web shell use"
+    ],
+    "why": "Data staging means collecting and combining data before it is stolen or destroyed.",
+    "p": 121
+   },
+   {
+    "q": "The router log of Kopi Senja shows a connection to an IP address known to be harmful. What type of indicator is a single IP address?",
+    "o": [
+     "Atomic",
+     "Computed",
+     "Behavioral",
+     "Host-based"
+    ],
+    "why": "Atomic indicators cannot be divided, such as an IP address or a domain. A file hash is a computed indicator.",
+    "p": 122
+   },
+   {
+    "q": "An attacker has built a harmful file for one company, but has not sent it yet. Which kill chain stage is this?",
+    "o": [
+     "Weaponization",
+     "Delivery",
+     "Exploitation",
+     "Installation"
+    ],
+    "why": "In weaponization the harmful file is prepared. Delivery starts when it is sent to the victim.",
+    "p": 128
+   },
+   {
+    "q": "What does MITRE ATT&CK offer that the Cyber Kill Chain does not?",
+    "o": [
+     "Detailed tactics, techniques and sub-techniques",
+     "One fixed line of seven stages for beginners",
+     "A score for how severe each vulnerability is",
+     "Legal rules for companies that test security"
+    ],
+    "why": "ATT&CK is a detailed knowledge base. The kill chain shows a simple line of seven stages.",
+    "p": 139
+   }
+  ]
+ },
+ "3": {
+  "terms": [
+   {
+    "t": "Rootkit",
+    "m": "Hides deep in the system and gives the attacker administrator (root) access.",
+    "p": 199
+   },
+   {
+    "t": "Dropper vs downloader",
+    "m": "A dropper carries the malware inside itself; a downloader fetches it from the internet.",
+    "p": 154
+   },
+   {
+    "t": "Payload",
+    "m": "The part of malware that does the actual harm.",
+    "p": 155
+   },
+   {
+    "t": "Exploit",
+    "m": "Code that uses a weakness to break in or gain more rights.",
+    "p": 154
+   },
+   {
+    "t": "RAT (remote access Trojan)",
+    "m": "A Trojan that gives an outsider full control of the computer.",
+    "p": 166
+   },
+   {
+    "t": "Crypter vs packer",
+    "m": "A crypter encrypts malware to hide it; a packer compresses its program file.",
+    "p": 154
+   },
+   {
+    "t": "Polymorphic vs metamorphic virus",
+    "m": "Polymorphic changes its code with each copy; metamorphic rewrites its code completely.",
+    "p": 184
+   },
+   {
+    "t": "PUA (grayware)",
+    "m": "Unwanted program, not always harmful, that slows the computer or reduces privacy.",
+    "p": 202
+   },
+   {
+    "t": "Drive-by download",
+    "m": "Malware installs just because you visit a web page.",
+    "p": 152
+   },
+   {
+    "t": "Crypto vs locker ransomware",
+    "m": "Crypto encrypts the files; locker blocks the device without encrypting files.",
+    "p": 192
+   },
+   {
+    "t": "Double extortion",
+    "m": "Files are encrypted and also stolen, with a threat to publish them.",
+    "p": 192
+   },
+   {
+    "t": "Ransomware-as-a-Service (RaaS)",
+    "m": "Developers sell or rent ransomware to other criminals.",
+    "p": 192
+   },
+   {
+    "t": "Macro virus",
+    "m": "Hides in Office documents and runs through their macros.",
+    "p": 182
+   },
+   {
+    "t": "Logic bomb",
+    "m": "Sleeps until a trigger, such as a certain date or action.",
+    "p": 183
+   }
+  ],
+  "questions": [
+   {
+    "q": "A PC at Kopi Senja shows the message \"47 viruses found, buy the full cleaner now\". The program looks like an antivirus, but the alarms are false. What is it?",
+    "o": [
+     "Rogue security software",
+     "Kernel-mode rootkit",
+     "Boot sector virus",
+     "Remote access Trojan"
+    ],
+    "why": "Rogue security software, also called scareware, uses false alarms so that people pay for a useless or harmful program.",
+    "p": 147
+   },
+   {
+    "q": "An employee reads a well-known news site. An advert on that page secretly leads the browser to a site with malware. Which distribution technique is this?",
+    "o": [
+     "Malvertising",
+     "Spear phishing",
+     "Black-hat SEO",
+     "Clickjacking"
+    ],
+    "why": "Malvertising spreads malware through online adverts, even on honest websites. Black-hat SEO tricks search rankings instead.",
+    "p": 152
+   },
+   {
+    "q": "A technician at Cerdas Les finds a small program. It carries no other malware, but it fetches a keylogger from the internet and installs it. What is this component called?",
+    "o": [
+     "Downloader",
+     "Dropper",
+     "Injector",
+     "Crypter"
+    ],
+    "why": "A downloader fetches malware from the internet. A dropper already carries the malware inside itself.",
+    "p": 154
+   },
+   {
+    "q": "Which component of malware performs the harmful action, such as encrypting files or stealing data?",
+    "o": [
+     "Payload",
+     "Packer",
+     "Obfuscator",
+     "Crypter"
+    ],
+    "why": "The payload does the intended damage. The other three only help the malware hide.",
+    "p": 155
+   },
+   {
+    "q": "The owner of Bengkel Maju Jaya installs a free invoice tool. Later an outsider can see the desktop, open files and use the camera. Which type of Trojan fits best?",
+    "o": [
+     "Remote access Trojan",
+     "Defacement Trojan",
+     "Point-of-sale Trojan",
+     "DDoS attack Trojan"
+    ],
+    "why": "A remote access Trojan gives the attacker full control of the victim's system from a distance.",
+    "p": 166
+   },
+   {
+    "q": "Segar Katering receives a spreadsheet by email. A virus inside it starts when the document is opened and its small built-in program runs. Which virus type is this?",
+    "o": [
+     "Macro virus",
+     "Boot sector virus",
+     "Cluster virus",
+     "Companion virus"
+    ],
+    "why": "A macro virus hides in Office files. A boot sector virus starts before the operating system loads.",
+    "p": 182
+   },
+   {
+    "q": "Which type of virus rewrites its own code completely for each new infection?",
+    "o": [
+     "Metamorphic virus",
+     "Polymorphic virus",
+     "Cavity virus",
+     "Direct-action virus"
+    ],
+    "why": "Metamorphic viruses rewrite themselves entirely. Polymorphic viruses only modify their code structure, so the book calls them less advanced.",
+    "p": 184
+   },
+   {
+    "q": "Criminals encrypt the files of Klinik Sehat Bersama. They also copied patient data and threaten to publish it. There is no other attack. What is this called?",
+    "o": [
+     "Double extortion",
+     "Triple extortion",
+     "Locker ransomware",
+     "Scareware"
+    ],
+    "why": "Encryption plus stolen data is double extortion. Triple extortion also adds a DDoS attack.",
+    "p": 192
+   },
+   {
+    "q": "Which statement about computer worms is correct?",
+    "o": [
+     "A worm is a standalone program and needs no host file",
+     "A worm spreads only when a user sends an infected file",
+     "A worm must first attach its code to another program",
+     "A worm is harder to remove from a system than a virus"
+    ],
+    "why": "A worm is a separate program that copies itself through the network. A virus needs a host file.",
+    "p": 194
+   },
+   {
+    "q": "The normal tools on a Kos Pintar server show nothing strange. In fact, malware has changed the core of the operating system, hides other malware and gives administrator access. What is it?",
+    "o": [
+     "Rootkit",
+     "Adware",
+     "Dialer",
+     "Macro virus"
+    ],
+    "why": "A rootkit is made to stay hidden, keep high privileges and cover other malware.",
+    "p": 199
+   },
+   {
+    "q": "Each time staff at Batik Laras install a free program, unwanted toolbars and adverts come with it. What helps most during installation?",
+    "o": [
+     "Choose custom setup and uncheck the extras",
+     "Choose the recommended setup and continue",
+     "Choose express setup and restart the computer",
+     "Choose any setup and use a longer password"
+    ],
+    "why": "Custom setup shows the extra programs, so you can refuse them. Express and recommended setups often install them automatically.",
+    "p": 223
+   },
+   {
+    "q": "The owner of Trans Cepat worries about hidden programs that record websites, messages and screens. Which tool does EHE call the first line of defense against them?",
+    "o": [
+     "Anti-spyware software",
+     "Disk clean-up software",
+     "A virtual private network",
+     "A password manager"
+    ],
+    "why": "These programs are spyware. Anti-spyware software prevents their installation and scans for them regularly.",
+    "p": 221
+   },
+   {
+    "q": "A web page uses an encrypted connection. Why can a keylogger on the user's computer still steal the password?",
+    "o": [
+     "It records the keys before encryption",
+     "It breaks the encryption on the network",
+     "It replaces the certificate of the website",
+     "It copies the password file on the server"
+    ],
+    "why": "The keylogger records each key on the computer, before the data is encrypted and sent.",
+    "p": 208
+   },
+   {
+    "q": "Smart cameras at Kos Pintar are infected and have become part of a botnet. From where do they receive their instructions?",
+    "o": [
+     "A command and control center",
+     "A demilitarized zone",
+     "A certificate authority",
+     "A backup server"
+    ],
+    "why": "The attacker sends commands to all bots through the command and control (C&C) center.",
+    "p": 211
+   },
+   {
+    "q": "A company pays after a ransom note appears. No working key exists, because the malware was made to destroy the files for good. What kind of malware was used?",
+    "o": [
+     "Wiper malware",
+     "Crypto ransomware",
+     "Locker ransomware",
+     "Fileless malware"
+    ],
+    "why": "Some attackers present a wiper as ransomware. The data is lost even when the victim pays.",
+    "p": 213
+   },
+   {
+    "q": "An antivirus file scan at Klinik Sehat Bersama finds nothing. Harmful code is running in memory through trusted tools that came with Windows. Which malware type is this?",
+    "o": [
+     "Fileless malware",
+     "A file infector virus",
+     "A bootkit",
+     "Adware"
+    ],
+    "why": "Fileless malware stays in memory and misuses built-in system tools, so traditional file scans can miss it.",
+    "p": 214
+   }
+  ]
+ },
+ "4": {
+  "terms": [
+   {
+    "t": "CVSS severity levels",
+    "m": "Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10.0.",
+    "p": 281
+   },
+   {
+    "t": "Horizontal vs vertical privilege escalation",
+    "m": "Horizontal reaches a user with equal rights; vertical reaches higher rights, like administrator.",
+    "p": 300
+   },
+   {
+    "t": "CVSS metric groups",
+    "m": "Base, Threat, Environmental and Supplemental; Base stays the same everywhere.",
+    "p": 280
+   },
+   {
+    "t": "CVE vs CWE",
+    "m": "CVE names one specific vulnerability; CWE is a list of weakness types.",
+    "p": 284
+   },
+   {
+    "t": "NVD",
+    "m": "US government database that adds scores and details to CVE entries.",
+    "p": 283
+   },
+   {
+    "t": "False positive vs false negative",
+    "m": "False positive reports a problem that is not there; false negative misses one.",
+    "p": 278
+   },
+   {
+    "t": "Credentialed vs non-credentialed scan",
+    "m": "Credentialed logs in and sees deeper; non-credentialed sees only what is exposed.",
+    "p": 288
+   },
+   {
+    "t": "External vs internal scan",
+    "m": "External looks from the internet; internal looks from inside the network.",
+    "p": 286
+   },
+   {
+    "t": "Half-open (SYN) scan",
+    "m": "Never completes the connection; SYN-ACK means open port, RST means closed.",
+    "p": 241
+   },
+   {
+    "t": "Banner grabbing (OS fingerprinting)",
+    "m": "Reads service replies to learn the operating system and version.",
+    "p": 266
+   },
+   {
+    "t": "Whois lookup",
+    "m": "Shows who registered a domain, its contact details and expiry date.",
+    "p": 255
+   },
+   {
+    "t": "Steganography",
+    "m": "Hides that a message exists, for example inside a picture.",
+    "p": 321
+   },
+   {
+    "t": "DNS zone transfer",
+    "m": "Copies all DNS records to another server; restrict it to authorised servers.",
+    "p": 243
+   },
+   {
+    "t": "Google hacking",
+    "m": "Uses search operators to find sensitive data that is public by mistake.",
+    "p": 248
+   }
+  ],
+  "questions": [
+   {
+    "q": "Someone studies Batik Laras by reading archived web pages and staff profiles on social media. Nothing is sent to the shop's own systems. What is this?",
+    "o": [
+     "Passive reconnaissance",
+     "Active reconnaissance",
+     "Vulnerability scanning",
+     "Service enumeration"
+    ],
+    "why": "Passive reconnaissance gathers information without direct interaction with the target.",
+    "p": 236
+   },
+   {
+    "q": "A stranger phones the front desk of Klinik Sehat Bersama and pretends to be a supplier, to learn which systems the clinic uses. How does EHE classify this information gathering?",
+    "o": [
+     "Active reconnaissance",
+     "Passive reconnaissance",
+     "Maintaining access",
+     "Covering tracks"
+    ],
+    "why": "Social engineering is direct contact with the target, so EHE lists it under active reconnaissance.",
+    "p": 236
+   },
+   {
+    "q": "An attacker connects to a server and asks it for user names, machine names and shared folders. Which reconnaissance technique is this?",
+    "o": [
+     "Enumeration",
+     "Footprinting",
+     "Host discovery",
+     "Port scanning"
+    ],
+    "why": "Enumeration uses an active connection to retrieve names, shares and services. Port scanning only finds open ports.",
+    "p": 242
+   },
+   {
+    "q": "During a permitted SYN scan, a tester sends a SYN packet to a port and receives an RST packet. What does this tell the tester?",
+    "o": [
+     "The port is closed",
+     "The port is open",
+     "The service is encrypted",
+     "The connection is complete"
+    ],
+    "why": "A closed port answers with RST. An open port answers with SYN-ACK.",
+    "p": 241
+   },
+   {
+    "q": "The owner of Kopi Senja discovers that anyone can find their home address by looking up the shop's domain. Which measure solves this?",
+    "o": [
+     "Use a privacy service for the Whois record",
+     "Add a web application firewall to the website",
+     "Close port 445 on the router of the shop",
+     "Renew the domain for a longer period"
+    ],
+    "why": "Whois shows the contact details of the domain owner. A privacy service hides them.",
+    "p": 272
+   },
+   {
+    "q": "Someone reads the reply header of a web server to find out its operating system and version. What is this technique called?",
+    "o": [
+     "Banner grabbing",
+     "DNS zone transfer",
+     "Google hacking",
+     "Port knocking"
+    ],
+    "why": "Banner grabbing, or OS fingerprinting, analyses service replies to identify the operating system and version.",
+    "p": 266
+   },
+   {
+    "q": "A scanner reports a serious weakness on a PC at Trans Cepat. A technician checks the PC carefully and the weakness is not there. What is this result called?",
+    "o": [
+     "A false positive",
+     "A false negative",
+     "A zero-day",
+     "An exploit"
+    ],
+    "why": "The tool reported a problem that does not exist. A false negative is a real problem that the tool missed.",
+    "p": 278
+   },
+   {
+    "q": "Segar Katering gives a tester a valid account, so that the scanner can check patches and settings inside each computer. Which type of scan is this?",
+    "o": [
+     "Credentialed scanning",
+     "Non-credentialed scanning",
+     "External scanning",
+     "Cloud-based scanning"
+    ],
+    "why": "Credentialed scanning logs in with valid credentials and sees weaknesses that are not visible from outside.",
+    "p": 288
+   },
+   {
+    "q": "A vulnerability has a CVSS base score of 7.5. Which severity level is this?",
+    "o": [
+     "High",
+     "Low",
+     "Medium",
+     "Critical"
+    ],
+    "why": "High is 7.0 to 8.9. Medium ends at 6.9 and Critical starts at 9.0.",
+    "p": 281
+   },
+   {
+    "q": "Which CVSS metric group describes characteristics that are unique to one organization's own situation?",
+    "o": [
+     "Environmental",
+     "Supplemental",
+     "Threat",
+     "Base"
+    ],
+    "why": "Environmental metrics fit the score to one organization. Base metrics are the same for everybody.",
+    "p": 280
+   },
+   {
+    "q": "Two suppliers use different names for the same software vulnerability, and their customer is confused. Which system gives each vulnerability one standard identifier?",
+    "o": [
+     "CVE",
+     "CVSS",
+     "CWE",
+     "NVD"
+    ],
+    "why": "CVE gives one identifier to one vulnerability. CVSS gives a score, and CWE lists types of weakness.",
+    "p": 282
+   },
+   {
+    "q": "What is the main purpose of a vulnerability assessment tool such as Nessus?",
+    "o": [
+     "To find security flaws and wrong settings",
+     "To remove malware and repair infected files",
+     "To hide the internal addresses of a network",
+     "To record every key that an employee types"
+    ],
+    "why": "Nessus identifies security flaws and configuration errors before attackers can use them.",
+    "p": 291
+   },
+   {
+    "q": "Which phase comes directly after vulnerability scanning in the EHE hacking phases?",
+    "o": [
+     "Gaining access",
+     "Reconnaissance",
+     "Covering tracks",
+     "Maintaining access"
+    ],
+    "why": "The order is reconnaissance, vulnerability scanning, gaining access, maintaining access, covering tracks.",
+    "p": 233
+   },
+   {
+    "q": "A tutor at Cerdas Les finds a way to open the private files of another tutor who has the same access rights. Which attack is this?",
+    "o": [
+     "Horizontal privilege escalation",
+     "Vertical privilege escalation",
+     "Denial of service",
+     "Password cracking"
+    ],
+    "why": "Horizontal means reaching a user with similar rights. Vertical means getting higher rights, such as administrator.",
+    "p": 300
+   },
+   {
+    "q": "At Bengkel Maju Jaya every employee can only open the programs needed for their own job. Which security principle is used?",
+    "o": [
+     "Least privilege",
+     "Browser isolation",
+     "Passwordless authentication",
+     "Threat intelligence"
+    ],
+    "why": "Least privilege limits access to what the job needs, so a stolen account does less damage.",
+    "p": 309
+   },
+   {
+    "q": "An intruder hides a list of stolen accounts inside a normal product photo. The photo still looks the same. What is this called?",
+    "o": [
+     "Steganography",
+     "Encryption",
+     "Tunneling",
+     "Log masking"
+    ],
+    "why": "Steganography hides that a message exists. Encryption makes it unreadable, but everyone can see that it is there.",
+    "p": 321
+   },
+   {
+    "q": "After an attack, an investigator sees that the \"last modified\" dates of several files are false. Why did the attacker most likely change them?",
+    "o": [
+     "To hide when the files were changed",
+     "To gain the rights of an administrator",
+     "To find more open ports in the network",
+     "To make the files impossible to open"
+    ],
+    "why": "Timestamp modification is a covering-tracks technique. It makes it hard to see when files were changed.",
+    "p": 331
+   },
+   {
+    "q": "Kos Pintar wants new lines to be added to its log files, but nobody should be able to delete old lines. Which setting fits best?",
+    "o": [
+     "Append only",
+     "Hidden file",
+     "Overwrite when full",
+     "Full control for staff"
+    ],
+    "why": "Append-only mode allows new entries and prevents unauthorized deletion of old ones.",
+    "p": 334
+   }
+  ]
+ },
+ "5": {
+  "terms": [
+   {
+    "t": "Password spraying",
+    "m": "One password tried on many accounts, so that no account gets locked.",
+    "p": 351
+   },
+   {
+    "t": "Dictionary attack",
+    "m": "Tries every word from a prepared list of likely passwords.",
+    "p": 348
+   },
+   {
+    "t": "Brute-force attack",
+    "m": "Tries every possible combination. Slow, but finds every password in the end.",
+    "p": 349
+   },
+   {
+    "t": "Credential stuffing",
+    "m": "Bots try leaked name and password pairs on other websites.",
+    "p": 350
+   },
+   {
+    "t": "Hybrid attack",
+    "m": "A dictionary attack that adds numbers and symbols to each word.",
+    "p": 350
+   },
+   {
+    "t": "Rule-based attack",
+    "m": "Uses known facts about the password, such as its length, to save time.",
+    "p": 349
+   },
+   {
+    "t": "Syllable attack",
+    "m": "Combines parts of words, for passwords that are not real words.",
+    "p": 350
+   },
+   {
+    "t": "SAM",
+    "m": "The Windows database that stores user accounts and their password hashes.",
+    "p": 341
+   },
+   {
+    "t": "Kerberos",
+    "m": "Microsoft's default login protocol. A trusted center (KDC) gives tickets; both sides are verified.",
+    "p": 342
+   },
+   {
+    "t": "NTLM",
+    "m": "Older Windows login by challenge and response. Weaker than Kerberos.",
+    "p": 342
+   },
+   {
+    "t": "Kerberoasting",
+    "m": "A normal domain user requests service tickets and cracks them offline.",
+    "p": 351
+   },
+   {
+    "t": "Replay attack",
+    "m": "Captured login data is sent again to get access. Passive online in EHE.",
+    "p": 356
+   },
+   {
+    "t": "Trojan, spyware, keylogger",
+    "m": "Programs that steal passwords. EHE counts them as active online attacks.",
+    "p": 353
+   },
+   {
+    "t": "John the Ripper",
+    "m": "Free tool that cracks password hashes to test their strength. Hashcat is similar.",
+    "p": 362
+   }
+  ],
+  "questions": [
+   {
+    "q": "At Kopi Senja, a man stands close behind the cashier and watches the PIN being typed. What is this attack called?",
+    "o": [
+     "Shoulder surfing",
+     "Dumpster diving",
+     "Wire sniffing",
+     "Password guessing"
+    ],
+    "why": "Shoulder surfing means watching someone type a secret. It is a non-electronic attack, because no technical skill is needed.",
+    "p": 344
+   },
+   {
+    "q": "Segar Katering finds one common password tried once on each of 200 accounts. No account was locked. Which attack is this?",
+    "o": [
+     "Password spraying",
+     "Brute-force attack",
+     "Credential stuffing",
+     "Rainbow table attack"
+    ],
+    "why": "Spraying uses one password on many accounts to avoid the lockout. Brute force tries many combinations until one works.",
+    "p": 351
+   },
+   {
+    "q": "Bots log in to the Batik Laras shop with email and password pairs leaked from another website. Which customer habit makes this work?",
+    "o": [
+     "Using one password on several sites",
+     "Choosing passwords without any symbols",
+     "Writing passwords on a paper note",
+     "Sharing an account with the family"
+    ],
+    "why": "This is credential stuffing. Leaked pairs only open other sites when people reuse the same password.",
+    "p": 350
+   },
+   {
+    "q": "A cracking tool takes words from a dictionary and adds numbers, for example \"mangga1\" and \"mangga2\". Which attack is this?",
+    "o": [
+     "Hybrid attack",
+     "Syllable attack",
+     "Replay attack",
+     "Kerberoasting"
+    ],
+    "why": "A hybrid attack starts from dictionary words and adds numbers and symbols, because many people change passwords that way.",
+    "p": 350
+   },
+   {
+    "q": "Where does a Windows computer keep the hashed passwords of its user accounts?",
+    "o": [
+     "In the SAM database",
+     "In the Kerberos ticket",
+     "In the NTLM challenge",
+     "In the ARP cache"
+    ],
+    "why": "The Security Accounts Manager (SAM) database holds user accounts and passwords in hashed form. Tickets and challenges are used during login.",
+    "p": 341
+   },
+   {
+    "q": "Kerberos relies on a trusted third party, the Key Distribution Center (KDC). Which two parts does it have?",
+    "o": [
+     "Authentication server and ticket-granting server",
+     "Domain name server and dynamic address server",
+     "Password database and password-cracking server",
+     "Challenge server and LAN Manager hash server"
+    ],
+    "why": "The authentication server and the ticket-granting server together form the KDC. Challenges belong to NTLM.",
+    "p": 342
+   },
+   {
+    "q": "An attacker records a login token on the network and later sends the same token again to get access. Which attack is this?",
+    "o": [
+     "Replay attack",
+     "Dictionary attack",
+     "Brute-force attack",
+     "Rule-based attack"
+    ],
+    "why": "In a replay attack, captured packets or tokens are placed back on the network. Nothing has to be guessed.",
+    "p": 356
+   },
+   {
+    "q": "Klinik Sehat Bersama fears that stolen password hashes will be compared with ready-made tables. Which measure makes such tables impractical?",
+    "o": [
+     "A different random salt for each user",
+     "A limit on the number of failed logins",
+     "A monthly reminder to change passwords",
+     "A mask that hides passwords on the screen"
+    ],
+    "why": "A salt gives each user a different hash, so prepared tables no longer match. Lockout does not help against offline attacks.",
+    "p": 366
+   },
+   {
+    "q": "The administrator of Trans Cepat, with permission, runs a password-cracking tool on the company's own password hashes. What is the usual purpose?",
+    "o": [
+     "To find passwords that are easy to break",
+     "To encrypt the password database again",
+     "To speed up the login of all employees",
+     "To replace hashes with readable passwords"
+    ],
+    "why": "Administrators use password cracking as a preventive check for weak passwords, before an attacker finds them.",
+    "p": 339
+   },
+   {
+    "q": "The web log of Cerdas Les shows hundreds of wrong passwords for one teacher's account in ten minutes. Which countermeasure fits best?",
+    "o": [
+     "Lock the account after too many wrong guesses",
+     "Hide the characters while a password is typed",
+     "Shred old documents before throwing them away",
+     "Protect the BIOS of the server with a password"
+    ],
+    "why": "Account lockout protects against brute-force and guessing attacks. The other measures help against people who are physically near.",
+    "p": 367
+   }
+  ]
+ },
+ "6": {
+  "terms": [
+   {
+    "t": "Business email compromise (BEC)",
+    "m": "Email fraud to get money or data: false invoice, CEO fraud, hacked account.",
+    "p": 394
+   },
+   {
+    "t": "Pretexting",
+    "m": "A detailed invented story that makes the victim trust and obey.",
+    "p": 392
+   },
+   {
+    "t": "Baiting",
+    "m": "Something attractive is left or offered, such as a labelled USB stick.",
+    "p": 393
+   },
+   {
+    "t": "Quid pro quo",
+    "m": "\"Something for something\": false IT support offers help and asks for a login.",
+    "p": 393
+   },
+   {
+    "t": "Piggybacking",
+    "m": "Entering with the consent of an employee. Tailgating is entering without consent.",
+    "p": 392
+   },
+   {
+    "t": "Reverse social engineering",
+    "m": "The attacker causes a problem, then waits until victims ask for help.",
+    "p": 391
+   },
+   {
+    "t": "Pharming",
+    "m": "Correct address typed, fake site opens. DNS or the hosts file was changed.",
+    "p": 404
+   },
+   {
+    "t": "Watering hole attack",
+    "m": "Infects a website that the target often visits, then waits.",
+    "p": 399
+   },
+   {
+    "t": "Scareware",
+    "m": "False virus warnings that push you to download or buy something harmful.",
+    "p": 398
+   },
+   {
+    "t": "Elicitation",
+    "m": "Getting secret information through friendly, harmless-looking conversation.",
+    "p": 395
+   },
+   {
+    "t": "Synthetic identity theft",
+    "m": "A new identity made from the data of several victims.",
+    "p": 425
+   },
+   {
+    "t": "Separation of duties",
+    "m": "Splits an important task between people, so nobody can commit fraud alone.",
+    "p": 429
+   },
+   {
+    "t": "Spimming",
+    "m": "Spam sent through instant messaging, usually by bots.",
+    "p": 404
+   },
+   {
+    "t": "Social-Engineer Toolkit (SET)",
+    "m": "Open-source tool for testing how people react to social engineering.",
+    "p": 410
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why can no single security product fully protect a company against social engineering?",
+    "o": [
+     "It targets human behaviour, not a technical flaw",
+     "It always uses malware that nobody has seen yet",
+     "It only works when the attacker is an employee",
+     "It needs expensive tools that change every month"
+    ],
+    "why": "Social engineering manipulates people, so no hardware or software stops it completely. It is also cheap and easy to carry out.",
+    "p": 379
+   },
+   {
+    "q": "An employee of Bengkel Maju Jaya opens the storeroom with a key. A stranger with a fake badge slips in behind, without being allowed. What is this called?",
+    "o": [
+     "Tailgating",
+     "Piggybacking",
+     "Eavesdropping",
+     "Impersonation by phone"
+    ],
+    "why": "Tailgating is entering without consent by following someone. With the employee's consent, EHE calls it piggybacking.",
+    "p": 392
+   },
+   {
+    "q": "Segar Katering receives a changed supplier invoice that sends the payment to a different bank account. Which type of business email compromise is this?",
+    "o": [
+     "Invoice manipulation",
+     "Lawyer impersonation",
+     "CEO fraud",
+     "Data theft"
+    ],
+    "why": "False or changed invoices that redirect a payment are invoice manipulation. In CEO fraud, the message seems to come from a top manager.",
+    "p": 394
+   },
+   {
+    "q": "A USB stick labelled \"Staff salaries\" with the clinic's logo lies in the elevator. A curious nurse opens it and malware is installed. Which technique was used?",
+    "o": [
+     "Baiting",
+     "Elicitation",
+     "Vishing",
+     "Dumpster diving"
+    ],
+    "why": "Baiting leaves something attractive where people will find it. It works through curiosity and greed.",
+    "p": 393
+   },
+   {
+    "q": "A cashier types the correct address of the bank, without clicking any link, but a fake website opens. Which attack fits best?",
+    "o": [
+     "Pharming",
+     "Whaling",
+     "Spear phishing",
+     "Smishing"
+    ],
+    "why": "Pharming changes DNS data or the hosts file, so the correct address leads to a false site. The other three need a message.",
+    "p": 404
+   },
+   {
+    "q": "Attackers infect a parts supplier's website that drivers of Trans Cepat visit every week. Then they wait. What is this attack called?",
+    "o": [
+     "Watering hole attack",
+     "Business email compromise",
+     "Chain letter",
+     "Scareware"
+    ],
+    "why": "The attacker prepares a site the victims already use and waits there, like a lion at a watering hole.",
+    "p": 399
+   },
+   {
+    "q": "Someone downloads a popular game, adds malware to it and uploads it to a third-party app store. Which mobile technique is this?",
+    "o": [
+     "Repackaging a legitimate app",
+     "Using a fake security application",
+     "Sending phishing messages by SMS",
+     "Cloning the voice of the developer"
+    ],
+    "why": "The original app is real and was changed afterwards. A fake security app is presented as protection, often for online banking.",
+    "p": 406
+   },
+   {
+    "q": "A clerk at Klinik Sehat Bersama mistypes an email address and sends a patient file to a stranger. Which type of insider threat is this?",
+    "o": [
+     "Accidental insider",
+     "Professional insider",
+     "Compromised insider",
+     "Malicious insider"
+    ],
+    "why": "A mistyped address is an unintended mistake. A compromised insider is an account or device controlled by an outsider.",
+    "p": 419
+   },
+   {
+    "q": "A criminal mixes data from several victims with a false name to create a new person, then asks for a loan. Which type of identity theft is this?",
+    "o": [
+     "Synthetic identity theft",
+     "Criminal identity theft",
+     "Medical identity theft",
+     "Child identity theft"
+    ],
+    "why": "Synthetic identity theft builds a new identity from pieces of different people. Criminal identity theft uses someone's name to escape charges.",
+    "p": 425
+   },
+   {
+    "q": "EHE describes a defence strategy against social engineering in three steps. Which order is correct?",
+    "o": [
+     "Test campaign, gap analysis, remediation",
+     "Gap analysis, remediation, test campaign",
+     "Remediation, test campaign, gap analysis",
+     "Gap analysis, test campaign, remediation"
+    ],
+    "why": "First test how employees react, then compare the result with good practice, then repair the weak points.",
+    "p": 428
+   },
+   {
+    "q": "At Batik Laras, one employee enters supplier accounts and another must approve each payment. Which insider threat countermeasure is this?",
+    "o": [
+     "Separation of duties",
+     "Background verification",
+     "Periodic risk assessment",
+     "Archiving critical data"
+    ],
+    "why": "Dividing a task limits the power of one person and makes fraud harder. Background checks happen before hiring.",
+    "p": 429
+   },
+   {
+    "q": "The owner of Cerdas Les wants to check whether a suspicious web address is already known as a phishing site. Which service fits?",
+    "o": [
+     "PhishTank",
+     "ShellPhish",
+     "Hashcat",
+     "Yersinia"
+    ],
+    "why": "PhishTank collects and shares data about phishing sites. ShellPhish is a tool that creates phishing pages.",
+    "p": 435
+   }
+  ]
+ },
+ "7": {
+  "terms": [
+   {
+    "t": "Promiscuous mode",
+    "m": "Setting of a network card that accepts all traffic, not only its own.",
+    "p": 443
+   },
+   {
+    "t": "Fail-open mode",
+    "m": "A switch with a full MAC table sends traffic to all ports.",
+    "p": 453
+   },
+   {
+    "t": "DNS amplification",
+    "m": "Small DNS questions with a false sender cause large answers to the victim.",
+    "p": 487
+   },
+   {
+    "t": "HTTP flood",
+    "m": "Huge numbers of normal-looking web requests. Works at the application layer (layer 7).",
+    "p": 480
+   },
+   {
+    "t": "UDP flood",
+    "m": "Packets to random ports. The server wastes effort answering \"unreachable\".",
+    "p": 481
+   },
+   {
+    "t": "ICMP flood",
+    "m": "Too many pings. The target is busy answering them.",
+    "p": 483
+   },
+   {
+    "t": "Fragmentation attack",
+    "m": "Many packet pieces that cost the target much effort to put together.",
+    "p": 486
+   },
+   {
+    "t": "Primary and secondary victims",
+    "m": "Primary: the attacked service. Secondary: the infected computers (zombies) used to attack.",
+    "p": 475
+   },
+   {
+    "t": "Passive and active session hijacking",
+    "m": "Passive only watches the session. Active takes control of it.",
+    "p": 499
+   },
+   {
+    "t": "Three phases of session hijacking",
+    "m": "Track the connection, desynchronize it, inject packets.",
+    "p": 498
+   },
+   {
+    "t": "Session fixation",
+    "m": "The victim logs in with a session ID that the attacker chose before.",
+    "p": 509
+   },
+   {
+    "t": "Session replay",
+    "m": "A stolen login token is sent to the server again.",
+    "p": 508
+   },
+   {
+    "t": "Ping method",
+    "m": "Ping with a wrong MAC address. Only a machine running a sniffer answers.",
+    "p": 468
+   },
+   {
+    "t": "macof",
+    "m": "Tool for MAC flooding. The tool arpspoof does ARP spoofing.",
+    "p": 460
+   }
+  ],
+  "questions": [
+   {
+    "q": "In which mode must a network card run so that a sniffer can read traffic meant for other devices?",
+    "o": [
+     "Promiscuous mode",
+     "Fail-open mode",
+     "Default filter mode",
+     "Half-open mode"
+    ],
+    "why": "In promiscuous mode the card accepts all traffic. Fail-open mode describes a switch whose address table is full.",
+    "p": 443
+   },
+   {
+    "q": "Bengkel Maju Jaya still uses an old hub. A visitor's laptop reads all traffic on it without sending a single packet. What is this?",
+    "o": [
+     "Passive sniffing",
+     "Active sniffing",
+     "MAC flooding",
+     "ARP spoofing"
+    ],
+    "why": "A hub sends everything to everyone, so listening is enough. Active sniffing is needed on a switch and sends extra traffic.",
+    "p": 447
+   },
+   {
+    "q": "During an approved test, the tool macof fills the address table of a switch with false MAC addresses. What will the switch probably do?",
+    "o": [
+     "Send traffic to every port, like a hub",
+     "Block all ports until it is restarted",
+     "Give each device a new IP address",
+     "Encrypt the traffic between its ports"
+    ],
+    "why": "With a full table, some switches enter fail-open mode and behave like a hub. Then sniffing becomes easy.",
+    "p": 461
+   },
+   {
+    "q": "New guests at Kopi Senja get no IP address. The log shows thousands of address requests from random MAC addresses. Which attack is most likely?",
+    "o": [
+     "DHCP starvation",
+     "DNS poisoning",
+     "ARP spoofing",
+     "UDP flood"
+    ],
+    "why": "DHCP starvation uses up all addresses the server can give, so real users cannot join the network.",
+    "p": 454
+   },
+   {
+    "q": "Which weakness of ARP makes ARP spoofing possible?",
+    "o": [
+     "It does not check who sends a reply",
+     "It stores all passwords in clear text",
+     "It accepts only a small number of devices",
+     "It works only when a hub is connected"
+    ],
+    "why": "ARP accepts replies without checking the sender, even when nobody asked. So a stranger can claim to be the gateway.",
+    "p": 445
+   },
+   {
+    "q": "Several employees type the correct shop address but land on a copy of the site. The DNS server holds a false IP address. What happened?",
+    "o": [
+     "DNS poisoning",
+     "DNS amplification",
+     "Session fixation",
+     "MAC spoofing"
+    ],
+    "why": "DNS poisoning puts a false address in the DNS server. DNS amplification is a denial-of-service attack.",
+    "p": 458
+   },
+   {
+    "q": "The owner of Kos Pintar manages a router over Telnet and worries about sniffing. Which change protects the login?",
+    "o": [
+     "Use SSH instead of Telnet",
+     "Use FTP instead of Telnet",
+     "Use rlogin instead of Telnet",
+     "Use SNMPv1 instead of Telnet"
+    ],
+    "why": "SSH encrypts the session. FTP, rlogin and SNMPv1 also send readable data.",
+    "p": 466
+   },
+   {
+    "q": "An administrator pings a computer with its correct IP address but a wrong MAC address. The computer answers anyway. What does this suggest?",
+    "o": [
+     "It is running a sniffer",
+     "It is the default gateway",
+     "It has lost its IP address",
+     "It is flooded with SYN requests"
+    ],
+    "why": "A normal network card rejects a wrong MAC address. A card in promiscuous mode accepts the packet and answers.",
+    "p": 469
+   },
+   {
+    "q": "In a DDoS attack, who are the \"secondary victims\"?",
+    "o": [
+     "The infected computers that send the attack",
+     "The customers who cannot open the website",
+     "The company whose online service is attacked",
+     "The internet provider that carries the traffic"
+    ],
+    "why": "EHE calls the compromised computers used for the attack secondary victims. The attacked service belongs to the primary victim.",
+    "p": 475
+   },
+   {
+    "q": "Batik Laras receives a huge number of page requests that look like normal customers. The web application becomes very slow. Which attack is this?",
+    "o": [
+     "HTTP flood",
+     "ICMP flood",
+     "SYN flood",
+     "MAC flooding"
+    ],
+    "why": "An HTTP flood works at the application layer and imitates normal visitors, which makes it hard to detect.",
+    "p": 480
+   },
+   {
+    "q": "A game server gets masses of packets on random ports. It keeps answering \"Destination Unreachable\" until players cannot connect. Which attack is this?",
+    "o": [
+     "UDP flood",
+     "HTTP flood",
+     "Session replay",
+     "DHCP starvation"
+    ],
+    "why": "In a UDP flood, the server checks random ports and answers that nothing is there. This uses up its resources.",
+    "p": 481
+   },
+   {
+    "q": "Attackers send small questions to open DNS servers, using the victim's address as the sender. Why does this hurt the victim?",
+    "o": [
+     "Much larger answers are sent to the victim",
+     "The victim's domain name is deleted from DNS",
+     "The victim's switch starts to work like a hub",
+     "The DNS servers copy the victim's passwords"
+    ],
+    "why": "This is DNS amplification: small requests cause large responses, and all of them go to the false sender address.",
+    "p": 487
+   },
+   {
+    "q": "The booking server of Trans Cepat is full of half-open connections that wait for a last answer. Which protection fits best?",
+    "o": [
+     "TCP SYN cookies",
+     "Longer session IDs",
+     "Static ARP entries",
+     "HttpOnly cookies"
+    ],
+    "why": "Half-open connections point to a SYN flood, and SYN cookies protect against it. HttpOnly cookies protect web sessions.",
+    "p": 490
+   },
+   {
+    "q": "Session hijacking has three phases. Which order is correct?",
+    "o": [
+     "Track the connection, desynchronize it, inject packets",
+     "Desynchronize the connection, inject packets, track it",
+     "Inject packets, track the connection, desynchronize it",
+     "Track the connection, inject packets, desynchronize it"
+    ],
+    "why": "The attacker first watches the connection, then breaks its synchronization, and only then inserts packets.",
+    "p": 498
+   },
+   {
+    "q": "An attacker follows a customer's active session and records it, but changes nothing. How does EHE classify this?",
+    "o": [
+     "Passive session hijacking",
+     "Active session hijacking",
+     "Session fixation attack",
+     "Denial-of-service attack"
+    ],
+    "why": "Passive hijacking only observes the session. It becomes active when the attacker takes control.",
+    "p": 499
+   },
+   {
+    "q": "A customer of Batik Laras logs in through a link that already contains a session ID. The sender of the link then uses the same ID to enter the account. What is this?",
+    "o": [
+     "Session fixation",
+     "Session sniffing",
+     "IP spoofing",
+     "DNS poisoning"
+    ],
+    "why": "In session fixation the attacker sets the ID before the login. In session sniffing the ID is captured from traffic.",
+    "p": 509
+   },
+   {
+    "q": "An attacker guesses the session token of a web shop user and gets into the account. At which level does this hijacking take place?",
+    "o": [
+     "Application level",
+     "Network level",
+     "Physical level",
+     "Data link level"
+    ],
+    "why": "Stealing or guessing a web session token is application-level hijacking. Network-level hijacking intercepts TCP or UDP packets.",
+    "p": 504
+   },
+   {
+    "q": "Customers of Cerdas Les often log in from public Wi-Fi. Which practice best protects their session cookies?",
+    "o": [
+     "Send them only over HTTPS",
+     "Put the session ID in the web address",
+     "Keep the sessions open without a time limit",
+     "Use short session IDs that are easy to check"
+    ],
+    "why": "HTTPS encrypts the cookies on the way. IDs in the address, endless sessions and short IDs all help the attacker.",
+    "p": 516
+   }
+  ]
+ },
+ "8": {
+  "terms": [
+   {
+    "t": "Cross-site scripting (XSS)",
+    "m": "Untrusted input becomes a script that runs in another visitor's browser.",
+    "p": 570
+   },
+   {
+    "t": "Error-based and UNION SQL injection",
+    "m": "In-band types: read data from error messages, or join a second query's results.",
+    "p": 605
+   },
+   {
+    "t": "Boolean-based and time-based blind SQL injection",
+    "m": "Attacker learns from true/false page differences, or from how long answers take.",
+    "p": 609
+   },
+   {
+    "t": "Parameter tampering",
+    "m": "Changing values in URLs, hidden fields or cookies, for example a price.",
+    "p": 573
+   },
+   {
+    "t": "Command injection",
+    "m": "Input is executed as a command on the server's operating system.",
+    "p": 569
+   },
+   {
+    "t": "Document root and server root",
+    "m": "Document root: public website files. Server root: configuration, logs and programs.",
+    "p": 526
+   },
+   {
+    "t": "Three web application layers",
+    "m": "Client (presentation), business logic (web server and application), and database.",
+    "p": 555
+   },
+   {
+    "t": "SOAP and REST",
+    "m": "SOAP: strict protocol with XML. REST: simple, stateless style, usually with JSON.",
+    "p": 561
+   },
+   {
+    "t": "WSDL and UDDI",
+    "m": "WSDL describes what a web service offers. UDDI is the directory listing services.",
+    "p": 559
+   },
+   {
+    "t": "SSH brute-force attack",
+    "m": "Trying many logins on SSH (port 22) to get remote access.",
+    "p": 541
+   },
+   {
+    "t": "sqlmap",
+    "m": "Open-source tool that automatically finds and exploits SQL injection flaws.",
+    "p": 613
+   },
+   {
+    "t": "Burp Suite",
+    "m": "Web testing platform: proxy, scanner, Intruder, Repeater and Sequencer.",
+    "p": 584
+   },
+   {
+    "t": "OWASP ZAP",
+    "m": "Open-source proxy and scanner that finds web flaws such as SQL injection.",
+    "p": 619
+   },
+   {
+    "t": "THC Hydra",
+    "m": "Fast tool that guesses logins for many protocols, such as SSH and FTP.",
+    "p": 544
+   }
+  ],
+  "questions": [
+   {
+    "q": "Which part of a web server holds the HTML pages and images that visitors may open in their browser?",
+    "o": [
+     "Document root",
+     "Server root",
+     "Logs directory",
+     "Configuration directory"
+    ],
+    "why": "The document root stores the public files. The server root holds configuration, logs and programs for internal use.",
+    "p": 526
+   },
+   {
+    "q": "Customers type the correct address of Batik Laras but arrive at a fake shop. The records on a DNS server were changed. Which attack is this?",
+    "o": [
+     "DNS server hijacking",
+     "Website defacement",
+     "Cross-site scripting",
+     "Server-side request forgery"
+    ],
+    "why": "The attacker changed the name-to-address mapping, so visitors go to another server. In defacement the real site itself is changed.",
+    "p": 536
+   },
+   {
+    "q": "The website of Kopi Senja shows detailed error messages, and sample scripts from the installation are still online. What is this problem called?",
+    "o": [
+     "Web server misconfiguration",
+     "Server-side request forgery",
+     "A cryptographic failure",
+     "Website defacement"
+    ],
+    "why": "Verbose error messages and leftover sample files are typical signs of a web server that was not configured securely.",
+    "p": 539
+   },
+   {
+    "q": "An attacker guesses web server passwords from a word list, but also mixes in numbers and symbols. Which password attack is this?",
+    "o": [
+     "Hybrid attack",
+     "Dictionary attack",
+     "Brute-force attack",
+     "Simple guessing"
+    ],
+    "why": "A hybrid attack combines a dictionary attack and a brute-force attack. A pure dictionary attack uses only the prepared list.",
+    "p": 543
+   },
+   {
+    "q": "Bengkel Maju Jaya is setting up its first web server. Where should this server run, according to good practice?",
+    "o": [
+     "On its own dedicated machine",
+     "On the company's domain controller",
+     "On the administrator's daily laptop",
+     "On the same machine as the database"
+    ],
+    "why": "The book advises a dedicated web server, with the database on another server and never on a domain controller.",
+    "p": 547
+   },
+   {
+    "q": "A customer opens a dynamic product page in a web shop. Which part runs the scripts that create the page content?",
+    "o": [
+     "The web application server",
+     "The customer's web browser",
+     "The DNS server",
+     "The web proxy"
+    ],
+    "why": "The web server passes dynamic requests to the application server, which runs the scripts and asks the database for data.",
+    "p": 553
+   },
+   {
+    "q": "Which web service protocol structures its messages in XML, follows strict standards, and is common in banking?",
+    "o": [
+     "SOAP",
+     "REST",
+     "UDDI",
+     "JSON"
+    ],
+    "why": "SOAP relies on XML and strict rules. REST is a lighter style that mostly uses JSON.",
+    "p": 561
+   },
+   {
+    "q": "A teacher at Cerdas Les logs in with a normal account, types the address of the administrator page, and it opens. Which OWASP 2021 risk is this?",
+    "o": [
+     "Broken access control",
+     "Identification and authentication failures",
+     "Software and data integrity failures",
+     "Vulnerable and outdated components"
+    ],
+    "why": "The login worked correctly, but the application did not check what this user is allowed to open.",
+    "p": 565
+   },
+   {
+    "q": "Klinik Sehat Bersama sends patient data from its web form over plain HTTP. Which OWASP 2021 risk fits best?",
+    "o": [
+     "Cryptographic failures",
+     "Insecure design",
+     "Injection",
+     "Broken access control"
+    ],
+    "why": "Sensitive data travels in clear text, without encryption in transit. That is a cryptographic failure.",
+    "p": 566
+   },
+   {
+    "q": "A visitor hides a script in a product review. The script runs in the browser of everyone who reads the review. What is this attack?",
+    "o": [
+     "Cross-site scripting",
+     "SQL injection",
+     "Command injection",
+     "LDAP injection"
+    ],
+    "why": "In XSS the script runs in the victim's browser. SQL injection targets the database, command injection the server's operating system.",
+    "p": 570
+   },
+   {
+    "q": "The web shop installs plugin updates automatically and never checks where they come from or if they were changed. Which OWASP 2021 risk is this?",
+    "o": [
+     "Software and data integrity failures",
+     "Security logging and monitoring failures",
+     "Identification and authentication failures",
+     "Vulnerable and outdated components"
+    ],
+    "why": "Updates are trusted without an integrity check. The components are not outdated here, they are unverified.",
+    "p": 580
+   },
+   {
+    "q": "A website fetches a picture from any address that a user enters. An attacker enters an internal address, and the server opens it. Which attack is this?",
+    "o": [
+     "Server-side request forgery",
+     "DNS server hijacking",
+     "Cross-site scripting",
+     "SQL injection"
+    ],
+    "why": "The attacker makes the server itself send a request, often to internal systems behind the firewall.",
+    "p": 582
+   },
+   {
+    "q": "Which Burp Suite tool tests how random the session tokens of a website are?",
+    "o": [
+     "Sequencer",
+     "Repeater",
+     "Intruder",
+     "Spider"
+    ],
+    "why": "Sequencer checks the randomness of tokens. Repeater changes and resends single requests, and Intruder runs customized attacks.",
+    "p": 585
+   },
+   {
+    "q": "A user enters a correct username with a wrong password. What should the login page of Batik Laras answer?",
+    "o": [
+     "Invalid username and/or password",
+     "The password for this username is wrong",
+     "This username exists, please try again",
+     "Your password is one character too short"
+    ],
+    "why": "The answer should not show which part is wrong. Otherwise an attacker learns which usernames exist.",
+    "p": 593
+   },
+   {
+    "q": "What makes a web application vulnerable to SQL injection?",
+    "o": [
+     "User input is not checked before it reaches a query",
+     "The database server runs on a separate machine",
+     "The web server answers too many requests at once",
+     "The website uses an expired security certificate"
+    ],
+    "why": "The flaw is in the application, which passes unchecked input into an SQL statement. It is not a flaw of the database.",
+    "p": 600
+   },
+   {
+    "q": "After an injection, the normal product list also shows rows from a different table of the database. Which type of SQL injection is this?",
+    "o": [
+     "UNION-based",
+     "Boolean-based blind",
+     "Time-based blind",
+     "Out-of-band"
+    ],
+    "why": "UNION joins the result of a second query to the original result. In blind types, no data appears on the page.",
+    "p": 606
+   },
+   {
+    "q": "A web page shows no errors and no data. The attacker only measures how long each answer takes. Which type of SQL injection is this?",
+    "o": [
+     "Time-based blind",
+     "Boolean-based blind",
+     "Error-based",
+     "UNION-based"
+    ],
+    "why": "The delay tells the attacker yes or no. Boolean-based blind injection looks at differences in the page content instead.",
+    "p": 611
+   },
+   {
+    "q": "What is sqlmap mainly used for?",
+    "o": [
+     "Automating the search for SQL injection flaws",
+     "Guessing the passwords of SSH and FTP servers",
+     "Making daily backups of a database server",
+     "Blocking harmful requests before they reach a website"
+    ],
+    "why": "sqlmap automates detecting and exploiting SQL injection. Password guessing on many protocols is the job of THC Hydra.",
+    "p": 613
+   },
+   {
+    "q": "The web shop connects to its database with a full administrator account. Which change limits the damage of an SQL injection?",
+    "o": [
+     "Use an account with only the rights it needs",
+     "Give the administrator account a longer name",
+     "Show full database errors to all visitors",
+     "Move the search box to another page"
+    ],
+    "why": "Least privilege: with few rights, an injected query can do much less.",
+    "p": 618
+   },
+   {
+    "q": "A tester needs an open-source tool that works as a proxy between browser and website and scans for SQL injection and XSS. Which tool fits?",
+    "o": [
+     "OWASP ZAP",
+     "THC Hydra",
+     "Aircrack-ng",
+     "RainbowCrack"
+    ],
+    "why": "ZAP is an intercepting proxy with automated and manual scanning. The other tools crack passwords or Wi-Fi keys.",
+    "p": 619
+   }
+  ]
+ },
+ "9": {
+  "terms": [
+   {
+    "t": "Bluejacking",
+    "m": "Sending unwanted messages by Bluetooth. Annoying, but no data is taken.",
+    "p": 675
+   },
+   {
+    "t": "Bluesnarfing",
+    "m": "Stealing data by Bluetooth, such as contacts or calendar.",
+    "p": 675
+   },
+   {
+    "t": "Bluebugging",
+    "m": "Secret remote access by Bluetooth, for example to calls and messages.",
+    "p": 675
+   },
+   {
+    "t": "Personal and Enterprise mode",
+    "m": "Personal: one shared password. Enterprise: own login, checked by a central server.",
+    "p": 646
+   },
+   {
+    "t": "SAE (Dragonfly)",
+    "m": "WPA3 login method that stops offline guessing of the Wi-Fi password.",
+    "p": 647
+   },
+   {
+    "t": "TKIP and CCMP",
+    "m": "TKIP: WPA, new RC4 key per packet. CCMP: WPA2, stronger, with AES.",
+    "p": 640
+   },
+   {
+    "t": "Initialization vector (IV) in WEP",
+    "m": "Random number of only 24 bits. It repeats, so WEP can be cracked.",
+    "p": 642
+   },
+   {
+    "t": "SSID and BSSID",
+    "m": "SSID: the network name. BSSID: the hardware address of one access point.",
+    "p": 627
+   },
+   {
+    "t": "Misconfigured access point",
+    "m": "An approved access point with default or weak settings that attackers can use.",
+    "p": 656
+   },
+   {
+    "t": "AP MAC spoofing",
+    "m": "A false access point copies the hardware address and name of a real one.",
+    "p": 661
+   },
+   {
+    "t": "Ad-hoc connection",
+    "m": "Devices connect directly, without access point and without strong protection.",
+    "p": 659
+   },
+   {
+    "t": "WPAN, WLAN, WMAN, WWAN",
+    "m": "Wireless networks by reach: around a person, a building, a city, a country.",
+    "p": 629
+   },
+   {
+    "t": "Aircrack-ng",
+    "m": "Tool suite that captures Wi-Fi packets and cracks WEP and WPA/WPA2-PSK keys.",
+    "p": 667
+   },
+   {
+    "t": "BluePrinting",
+    "m": "Finding out the make and model of a Bluetooth device before an attack.",
+    "p": 675
+   }
+  ],
+  "questions": [
+   {
+    "q": "Two access points at Kos Pintar send the same network name. Which value tells you which physical access point you are using?",
+    "o": [
+     "BSSID",
+     "SSID",
+     "PSK",
+     "TKIP"
+    ],
+    "why": "The BSSID is the MAC address of one access point. The SSID is only the name, and many access points can share it.",
+    "p": 627
+   },
+   {
+    "q": "Drivers of Trans Cepat stay online with 4G tablets in every province. Which type of wireless network do they use?",
+    "o": [
+     "WWAN",
+     "WLAN",
+     "WMAN",
+     "WPAN"
+    ],
+    "why": "A WWAN uses cellular technology such as 4G and 5G and covers whole countries. A WMAN covers a city.",
+    "p": 631
+   },
+   {
+    "q": "Which IEEE 802.11 amendment is about security and introduced TKIP and AES?",
+    "o": [
+     "802.11i",
+     "802.11e",
+     "802.11n",
+     "802.11d"
+    ],
+    "why": "802.11i is the security amendment. 802.11e is about quality of service, and 802.11n about higher speed.",
+    "p": 637
+   },
+   {
+    "q": "Why can an attacker recover a WEP key after collecting enough traffic?",
+    "o": [
+     "Its 24-bit initialization vector is short and repeats",
+     "It changes the encryption key for every single packet",
+     "It sends each user's login to a central server",
+     "It uses AES encryption with a key that is too long"
+    ],
+    "why": "The short vectors repeat, so patterns appear in the traffic. A new key per packet is an improvement that came with TKIP.",
+    "p": 642
+   },
+   {
+    "q": "Klinik Sehat Bersama wants each employee to join the Wi-Fi with a personal login that a central server checks. Which mode fits?",
+    "o": [
+     "WPA2-Enterprise",
+     "WPA2-Personal",
+     "WPA3-Personal",
+     "WEP with a 104-bit key"
+    ],
+    "why": "Enterprise mode uses EAP or RADIUS for central login. Personal mode is based on one password for everyone.",
+    "p": 646
+   },
+   {
+    "q": "Kopi Senja worries that someone will guess its Wi-Fi password offline from recorded traffic. Which WPA3-Personal feature protects against this?",
+    "o": [
+     "SAE, the Dragonfly handshake",
+     "A pre-shared key (PSK)",
+     "TKIP with the RC4 cipher",
+     "A broadcast network name"
+    ],
+    "why": "SAE replaces the pre-shared key method of WPA2 and resists offline dictionary attacks.",
+    "p": 647
+   },
+   {
+    "q": "An approved access point in the office still has its default name and an easy password. An attacker gets in through it. Which attack is this?",
+    "o": [
+     "Misconfigured AP attack",
+     "Honeypot AP attack",
+     "Ad-hoc connection attack",
+     "Jamming signal attack"
+    ],
+    "why": "The device is legitimate, but its settings are weak. A honeypot AP is a false device that belongs to the attacker.",
+    "p": 657
+   },
+   {
+    "q": "During the lunch rush, all Wi-Fi devices at Kopi Senja lose their connection. A strong noise signal fills the frequency. What is happening?",
+    "o": [
+     "Jamming signal attack",
+     "Client mis-association",
+     "AP MAC spoofing",
+     "Honeypot AP attack"
+    ],
+    "why": "Jamming fills the air with noise, so devices wait and cannot send. The result is a denial of service.",
+    "p": 663
+   },
+   {
+    "q": "What is the Aircrack-ng suite used for?",
+    "o": [
+     "Testing Wi-Fi security by capturing packets and cracking keys",
+     "Listing nearby Bluetooth devices with their names and types",
+     "Managing the updates of all access points in a company",
+     "Planning the best position for a new access point"
+    ],
+    "why": "Aircrack-ng captures packets and cracks WEP and WPA/WPA2-PSK keys. A tool like BluetoothView lists Bluetooth devices.",
+    "p": 667
+   },
+   {
+    "q": "In a busy station, someone uses Bluetooth to copy the phonebook from a passenger's phone. Which attack is this?",
+    "o": [
+     "Bluesnarfing",
+     "Bluejacking",
+     "BluePrinting",
+     "Bluebugging"
+    ],
+    "why": "Bluesnarfing steals stored data such as contacts. Bluejacking only sends messages, and bluebugging takes remote control.",
+    "p": 675
+   },
+   {
+    "q": "A courier wants to hide a phone from Bluetooth searches, but the headset paired last month must still work. Which mode fits?",
+    "o": [
+     "Non-discoverable mode",
+     "Limited discoverable mode",
+     "Discoverable mode",
+     "Pairable mode"
+    ],
+    "why": "A non-discoverable device does not appear in searches, but devices that were paired before can still reach it.",
+    "p": 674
+   },
+   {
+    "q": "Kos Pintar wants an automatic warning when an unknown access point appears near its buildings. What should it use?",
+    "o": [
+     "A wireless intrusion prevention system",
+     "A longer Wi-Fi passphrase for all tenants",
+     "Filtering of hardware addresses",
+     "A hidden network name"
+    ],
+    "why": "These systems watch the air and detect rogue access points. The other measures do not look for unknown devices.",
+    "p": 679
+   }
+  ]
+ },
+ "10": {
+  "terms": [
+   {
+    "t": "SMiShing",
+    "m": "Phishing by text message, with a false link or phone number.",
+    "p": 716
+   },
+   {
+    "t": "Jailbreaking",
+    "m": "Removing Apple's limits on iOS, which also removes the sandbox protection.",
+    "p": 725
+   },
+   {
+    "t": "Rooting",
+    "m": "Getting full administrator (root) rights on an Android device.",
+    "p": 726
+   },
+   {
+    "t": "Purdue model levels",
+    "m": "Levels 5 and 4 are IT, then the industrial DMZ, 3 to 0 OT.",
+    "p": 781
+   },
+   {
+    "t": "ICS and SCADA",
+    "m": "Industrial control systems. SCADA is the software that supervises and controls the process.",
+    "p": 775
+   },
+   {
+    "t": "PLC",
+    "m": "Small industrial computer that controls machines, such as motors and valves.",
+    "p": 782
+   },
+   {
+    "t": "App sandboxing",
+    "m": "Keeps each app apart from other apps, user data and the system.",
+    "p": 720
+   },
+   {
+    "t": "OWASP Mobile M1: Improper Credential Usage",
+    "m": "First mobile risk of 2024, for example passwords or API keys inside code.",
+    "p": 689
+   },
+   {
+    "t": "Rolling code attack",
+    "m": "Jams and records a car key signal, then uses the code later.",
+    "p": 764
+   },
+   {
+    "t": "BlueBorne",
+    "m": "Attack through active Bluetooth. Needs no pairing and no action by the user.",
+    "p": 765
+   },
+   {
+    "t": "Mirai",
+    "m": "Botnet of 2016 that entered cameras and routers with default passwords.",
+    "p": 762
+   },
+   {
+    "t": "SIM swap (SIM-jacking)",
+    "m": "Attacker gets your phone number moved to a new SIM and receives codes.",
+    "p": 718
+   },
+   {
+    "t": "Simjacker",
+    "m": "Hidden SMS commands abuse the S@T browser on the SIM card.",
+    "p": 721
+   },
+   {
+    "t": "Quishing",
+    "m": "Phishing with a QR code that opens a false website.",
+    "p": 724
+   },
+   {
+    "t": "QRLJacking",
+    "m": "Steals a session by making the victim scan the attacker's login QR code.",
+    "p": 723
+   },
+   {
+    "t": "Four IoT layers",
+    "m": "Perception (sensors), network, data processing (middleware), application.",
+    "p": 746
+   },
+   {
+    "t": "Zones and conduits",
+    "m": "Dividing an OT network into separate parts to contain a break-in.",
+    "p": 777
+   },
+   {
+    "t": "IT/OT convergence",
+    "m": "Joining office IT with OT systems. More efficient, but opens new weaknesses.",
+    "p": 778
+   }
+  ],
+  "questions": [
+   {
+    "q": "The booking app of Bengkel Maju Jaya has a secret API key written in its source code. Which OWASP mobile risk of 2024 is this?",
+    "o": [
+     "M1 Improper credential usage",
+     "M5 Insecure communication",
+     "M7 Insufficient binary protections",
+     "M10 Insufficient cryptography"
+    ],
+    "why": "M1 covers careless handling of passwords, tokens and API keys, for example when they are written into the code.",
+    "p": 689
+   },
+   {
+    "q": "A fake security app on a phone secretly sends every one-time password that arrives by SMS to an attacker. Which attack is this?",
+    "o": [
+     "Man-in-the-Mobile",
+     "Clickjacking",
+     "Buffer overflow",
+     "Session hijacking"
+    ],
+    "why": "Man-in-the-Mobile puts malicious code on the phone to catch one-time passwords. Clickjacking only tricks the user into a wrong click.",
+    "p": 699
+   },
+   {
+    "q": "A cashier at Kopi Senja gets a text message: the bank account will be blocked today unless they open a link and log in. What is this?",
+    "o": [
+     "SMiShing",
+     "Simjacker",
+     "SIM swapping",
+     "QRLJacking"
+    ],
+    "why": "SMiShing is phishing by SMS. It uses a trusted name and urgency to make people open a false link.",
+    "p": 716
+   },
+   {
+    "q": "A criminal persuades a telecom employee to move the phone number of a clinic manager to a new SIM card. What can the criminal do now?",
+    "o": [
+     "Receive the manager's SMS login codes",
+     "Read all files stored on the manager's old phone",
+     "Unlock the manager's phone with a fingerprint",
+     "Turn off the manager's Wi-Fi network at home"
+    ],
+    "why": "In a SIM swap the number moves to the attacker, so codes sent by SMS arrive on the attacker's phone.",
+    "p": 718
+   },
+   {
+    "q": "What is the purpose of app sandboxing on a smartphone?",
+    "o": [
+     "To isolate apps from each other and from the system",
+     "To check apps before they are placed in the app store",
+     "To encrypt the messages that apps send over Wi-Fi",
+     "To remove apps that have not been used for a long time"
+    ],
+    "why": "A sandbox limits what an app can reach. Checking apps before publication is the work of the store.",
+    "p": 720
+   },
+   {
+    "q": "Someone puts a QR sticker on the tables of Segar Katering. It opens a copy of the payment page and asks for card details. What is this called?",
+    "o": [
+     "Quishing",
+     "SSL stripping",
+     "Clickjacking",
+     "Simjacker"
+    ],
+    "why": "Quishing is phishing with QR codes, often on posters or in emails, that lead to a false website.",
+    "p": 724
+   },
+   {
+    "q": "Which protection does an iPhone lose when its owner jailbreaks it?",
+    "o": [
+     "Apple's sandbox limits for apps",
+     "The option to install third-party apps",
+     "The connection to the mobile network",
+     "The number that identifies the device"
+    ],
+    "why": "Jailbreaking removes the sandbox, so a malicious app can reach much more. Installing third-party apps is what the owner gains.",
+    "p": 725
+   },
+   {
+    "q": "Why are third-party app stores usually more dangerous than official app stores?",
+    "o": [
+     "They often check apps less strictly",
+     "They only offer apps for very old phones",
+     "They can only be opened on a rooted phone",
+     "They remove the password from every app"
+    ],
+    "why": "Weak checks make it easier to spread copies of real apps with malware inside. Official stores check more, but are not perfect.",
+    "p": 713
+   },
+   {
+    "q": "A driver of Trans Cepat loses a work phone with customer addresses on it. What should happen first?",
+    "o": [
+     "Report it, so that IT can lock and wipe it",
+     "Wait a week, because someone may return it",
+     "Buy a new phone and restore the old backup",
+     "Ask all customers to change their addresses"
+    ],
+    "why": "A quick report lets IT block access and erase the data remotely before somebody misuses it.",
+    "p": 738
+   },
+   {
+    "q": "Teachers at Cerdas Les use their own phones for work. Why should work data be kept apart from private data?",
+    "o": [
+     "Work data can be erased without touching private data",
+     "The phone then no longer needs a passcode or updates",
+     "Teachers can then safely share one account for all work",
+     "The school then becomes the legal owner of the phone"
+    ],
+    "why": "When a teacher leaves or loses the phone, the school can wipe only its own data.",
+    "p": 735
+   },
+   {
+    "q": "In an IoT system, which component connects the devices in the internal network with the cloud or the user?",
+    "o": [
+     "Gateway",
+     "Sensor",
+     "Analytics",
+     "User interface"
+    ],
+    "why": "The gateway is the bridge between the device network and the outside. Sensors only collect the data.",
+    "p": 744
+   },
+   {
+    "q": "Which layer of the four-layer IoT architecture collects data from the environment with sensors?",
+    "o": [
+     "Perception layer",
+     "Network layer",
+     "Data processing layer",
+     "Application layer"
+    ],
+    "why": "The perception layer is also called the sensor layer. The network layer transports the data afterwards.",
+    "p": 746
+   },
+   {
+    "q": "A smart lock at Kos Pintar installs any firmware file it receives and never checks where it came from. Which OWASP IoT weakness is this?",
+    "o": [
+     "Lack of secure update mechanisms",
+     "Lack of physical hardening",
+     "Insufficient privacy protection",
+     "Weak, guessable or hardcoded passwords"
+    ],
+    "why": "Without firmware validation, an attacker can send a false update that contains malicious code.",
+    "p": 757
+   },
+   {
+    "q": "How did the Mirai botnet take over so many cameras and routers?",
+    "o": [
+     "It tried default usernames and passwords",
+     "It sent phishing emails to the owners",
+     "It changed the hardware in the factory",
+     "It blocked the radio signal of the devices"
+    ],
+    "why": "Many owners never changed the factory login, so the malware could simply log in and use the devices for DDoS.",
+    "p": 762
+   },
+   {
+    "q": "A driver presses the car key, but nothing happens. The second press works. That night the car is opened with a recorded signal. Which attack fits?",
+    "o": [
+     "Rolling code attack",
+     "BlueBorne attack",
+     "Evil twin attack",
+     "Side-channel attack"
+    ],
+    "why": "The attacker jams and records the first codes, passes one on and keeps an unused code for later.",
+    "p": 764
+   },
+   {
+    "q": "Kos Pintar installs smart cameras. Which choice protects its office computers best?",
+    "o": [
+     "A separate, protected network for the cameras",
+     "A port open to the internet for each camera",
+     "One simple password that all cameras share",
+     "Telnet left on, so that the installer can help"
+    ],
+    "why": "Isolation stops an infected camera from reaching the office. Telnet and open ports give attackers more ways in.",
+    "p": 771
+   },
+   {
+    "q": "What is the main task of operational technology (OT)?",
+    "o": [
+     "To monitor and control physical equipment",
+     "To store and share the documents of an office",
+     "To manage the user accounts of a cloud service",
+     "To sell products through a website or an app"
+    ],
+    "why": "OT works directly with pumps, valves, lifts and machines. Documents and accounts belong to IT.",
+    "p": 775
+   },
+   {
+    "q": "In the Purdue model, what stands between the enterprise zone (IT) and the manufacturing zone (OT)?",
+    "o": [
+     "The industrial DMZ",
+     "The enterprise network",
+     "The physical process",
+     "The business logistics systems"
+    ],
+    "why": "The industrial DMZ filters traffic, so IT and OT do not communicate directly. The other three are levels inside a zone.",
+    "p": 781
+   },
+   {
+    "q": "Why are many OT protocols, such as Modbus, easy to abuse?",
+    "o": [
+     "They have no built-in authentication",
+     "They only work over public Wi-Fi",
+     "They delete all logs after every message",
+     "They need a new password for each device"
+    ],
+    "why": "Without authentication, a machine cannot check who sent a command, so it may obey an attacker.",
+    "p": 785
+   },
+   {
+    "q": "A food factory lets a supplier maintain its machines from outside. Which solution is best?",
+    "o": [
+     "A VPN with two-factor authentication",
+     "One shared account for all supplier staff",
+     "Remote access that is open to everyone at night",
+     "The factory-set password, so nobody forgets it"
+    ],
+    "why": "Remote access to OT needs several layers, such as VPN, encryption and two-factor authentication.",
+    "p": 793
+   }
+  ]
+ },
+ "11": {
+  "terms": [
+   {
+    "t": "Shared responsibility model",
+    "m": "Says which security tasks are the provider's and which are the customer's.",
+    "p": 809
+   },
+   {
+    "t": "Multi-cloud",
+    "m": "One organisation uses services from several cloud providers.",
+    "p": 817
+   },
+   {
+    "t": "Man-in-the-Cloud (MITC)",
+    "m": "Steals the sync token of a cloud drive to reach the files.",
+    "p": 864
+   },
+   {
+    "t": "Cloud Hopper",
+    "m": "Breaks into an IT service provider (MSP) to reach all its customers.",
+    "p": 866
+   },
+   {
+    "t": "Cloudborne",
+    "m": "Backdoor in server firmware that stays when the next customer gets the server.",
+    "p": 870
+   },
+   {
+    "t": "Cryptojacking",
+    "m": "Secretly using someone else's computing power to mine cryptocurrency.",
+    "p": 869
+   },
+   {
+    "t": "Side-channel attack",
+    "m": "A virtual machine on the same host spies through shared hardware, like cache.",
+    "p": 861
+   },
+   {
+    "t": "Wrapping attack",
+    "m": "Changes a signed SOAP (XML) message, but the signature still looks valid.",
+    "p": 862
+   },
+   {
+    "t": "Docker",
+    "m": "Tool to build and run applications in containers.",
+    "p": 829
+   },
+   {
+    "t": "Kubernetes (K8s)",
+    "m": "Manages many containers: starts, scales and replaces them automatically.",
+    "p": 834
+   },
+   {
+    "t": "FaaS (serverless)",
+    "m": "Run single functions without managing servers. You pay only for use.",
+    "p": 808
+   },
+   {
+    "t": "CaaS",
+    "m": "Rented platform to run and manage containers, between IaaS and PaaS.",
+    "p": 807
+   },
+   {
+    "t": "IDaaS and SECaaS",
+    "m": "Rented identity services (SSO, MFA) and rented security services (such as SIEM).",
+    "p": 805
+   },
+   {
+    "t": "Container breakout",
+    "m": "An attacker escapes from a container and reaches the host system.",
+    "p": 839
+   }
+  ],
+  "questions": [
+   {
+    "q": "During a big sale, the web shop of Batik Laras gets extra servers automatically. After the sale they disappear again. Which cloud characteristic is this?",
+    "o": [
+     "Rapid elasticity",
+     "Measured service",
+     "Resource pooling",
+     "Broad network access"
+    ],
+    "why": "Elasticity means that resources grow and shrink with demand. Measured service is about paying for what you use.",
+    "p": 801
+   },
+   {
+    "q": "Cerdas Les wants to write its own learning app, but does not want to manage servers or operating systems. Which service model fits best?",
+    "o": [
+     "PaaS",
+     "IaaS",
+     "SaaS",
+     "SECaaS"
+    ],
+    "why": "PaaS gives developers a ready platform. With IaaS they must still manage the operating system themselves.",
+    "p": 804
+   },
+   {
+    "q": "Klinik Sehat Bersama rents a virtual server as IaaS. Who must install the updates of the operating system on it?",
+    "o": [
+     "The clinic",
+     "The cloud provider",
+     "The internet provider",
+     "The maker of the hardware"
+    ],
+    "why": "In IaaS the provider takes care of hardware and virtualization. The operating system and everything above it belong to the customer.",
+    "p": 810
+   },
+   {
+    "q": "Kopi Senja uses an online bookkeeping program (SaaS). Which task always remains with the cafe?",
+    "o": [
+     "Deciding who has access",
+     "Updating the operating system",
+     "Repairing the storage hardware",
+     "Securing the building of the data centre"
+    ],
+    "why": "Data, accounts, devices and access stay with the customer in every service model.",
+    "p": 809
+   },
+   {
+    "q": "A clinic keeps patient files in its own private cloud and runs its public website in a public cloud. The two work together. What is this?",
+    "o": [
+     "Hybrid cloud",
+     "Community cloud",
+     "Private cloud",
+     "Public cloud"
+    ],
+    "why": "A hybrid cloud combines two or more cloud types. A community cloud is shared by several similar organisations.",
+    "p": 816
+   },
+   {
+    "q": "Why does a container usually start faster than a virtual machine?",
+    "o": [
+     "It shares the operating system of its host",
+     "It brings its own complete operating system",
+     "It always runs on its own physical server",
+     "It stores its files in the memory of the user"
+    ],
+    "why": "A container does not have to start a full operating system. The price is weaker isolation than a virtual machine.",
+    "p": 828
+   },
+   {
+    "q": "A company runs hundreds of containers. It wants failed containers to be replaced and traffic to be spread automatically. What does it need?",
+    "o": [
+     "Kubernetes",
+     "Docker Hub",
+     "A virtual machine",
+     "A Docker image"
+    ],
+    "why": "Kubernetes manages many containers together. Docker Hub is only a place to store and download images.",
+    "p": 834
+   },
+   {
+    "q": "A developer downloads a container image from a public registry. What should happen before it is used?",
+    "o": [
+     "Scan the image and check its signature",
+     "Give the image administrator rights for the test",
+     "Open all network ports to see which one it needs",
+     "Remove its limits for memory and processor use"
+    ],
+    "why": "Attackers can hide malicious code in public images. Scanning and signature checks lower this supply chain risk.",
+    "p": 840
+   },
+   {
+    "q": "The customer list of Segar Katering is found on the internet. The storage folder in the cloud was set to public by mistake. What is the cause?",
+    "o": [
+     "Misconfiguration",
+     "Wrapping attack",
+     "Account hijacking",
+     "Side-channel attack"
+    ],
+    "why": "Nobody had to break in. A wrong permission on a storage bucket made the data public.",
+    "p": 854
+   },
+   {
+    "q": "A teacher left Cerdas Les a year ago and can still open the student files in the cloud. Which weakness is this?",
+    "o": [
+     "Poor management of the identity lifecycle",
+     "Weak isolation between two containers",
+     "Missing input validation in an API",
+     "Shared hardware with another customer"
+    ],
+    "why": "Access must follow the person from start to exit. An account that stays active after someone leaves is an open door.",
+    "p": 859
+   },
+   {
+    "q": "Attackers break into a company that manages IT for many businesses. From there they enter the cloud systems of its customers. Which attack is this?",
+    "o": [
+     "Cloud Hopper",
+     "Cloudborne",
+     "Man-in-the-Cloud",
+     "Cryptojacking"
+    ],
+    "why": "Cloud Hopper uses a managed service provider as the way to its customers. Cloudborne hides in server firmware.",
+    "p": 866
+   },
+   {
+    "q": "An attacker steals the synchronization token of an employee's cloud drive and reads the files without a password. Which attack is this?",
+    "o": [
+     "Man-in-the-Cloud",
+     "Wrapping attack",
+     "Cloudborne",
+     "Side-channel attack"
+    ],
+    "why": "The token proves to the cloud service who you are, so the thief needs no password and files still sync normally.",
+    "p": 864
+   },
+   {
+    "q": "What is the tool lazys3 used for?",
+    "o": [
+     "Finding public S3 storage buckets",
+     "Replacing containers that have failed",
+     "Encrypting files before they are uploaded",
+     "Blocking scripts that mine cryptocurrency"
+    ],
+    "why": "It guesses bucket names and shows which ones are public. Owners should therefore check their bucket permissions first.",
+    "p": 873
+   },
+   {
+    "q": "How can a cloud provider best prevent a Cloudborne attack?",
+    "o": [
+     "Clean the firmware before a server gets a new customer",
+     "Check every SOAP message against a fixed XML schema",
+     "Let synchronization tokens expire after a short time",
+     "Block the addresses of known crypto-mining websites"
+    ],
+    "why": "The Cloudborne backdoor lives in the firmware and survives a normal reset. The other options help against other cloud attacks.",
+    "p": 880
+   }
+  ]
+ },
+ "12": {
+  "terms": [
+   {
+    "t": "Red team and blue team",
+    "m": "The red team simulates real attackers. The blue team detects and stops them.",
+    "p": 897
+   },
+   {
+    "t": "External and internal network test",
+    "m": "External attacks from outside. Internal starts inside, like an employee.",
+    "p": 896
+   },
+   {
+    "t": "OSSTMM",
+    "m": "Open testing manual by Pete Herzog. Focus on measurable security results.",
+    "p": 901
+   },
+   {
+    "t": "NIST SP 800-115",
+    "m": "US technical guide for planning, doing and reporting security tests.",
+    "p": 901
+   },
+   {
+    "t": "OWASP",
+    "m": "Open project with methods and tools for securing web applications.",
+    "p": 901
+   },
+   {
+    "t": "PTES",
+    "m": "Standard that covers a penetration test from first agreement to report.",
+    "p": 902
+   },
+   {
+    "t": "ISSAF",
+    "m": "Framework that links test steps to tools. No longer actively maintained.",
+    "p": 901
+   },
+   {
+    "t": "CREST",
+    "m": "Non-profit body that certifies security testers and their companies.",
+    "p": 902
+   },
+   {
+    "t": "Rules of engagement",
+    "m": "Clear agreed rules for a test, so that nobody misunderstands it.",
+    "p": 898
+   },
+   {
+    "t": "Event-driven testing",
+    "m": "A test because something changed: new systems, new threats or new policies.",
+    "p": 905
+   },
+   {
+    "t": "Alarm fatigue",
+    "m": "Too many alerts tire the team, so real threats get a late response.",
+    "p": 910
+   }
+  ],
+  "questions": [
+   {
+    "q": "Klinik Sehat Bersama wants to know whether it follows the privacy regulations and its own security policies. Which assessment fits best?",
+    "o": [
+     "Security audit",
+     "Penetration test",
+     "Vulnerability assessment",
+     "Red team exercise"
+    ],
+    "why": "An audit checks compliance with rules and policies. A penetration test simulates an attack.",
+    "p": 890
+   },
+   {
+    "q": "Segar Katering wants a list of its weaknesses in order of priority. Nobody should try to break in. What should it order?",
+    "o": [
+     "Vulnerability assessment",
+     "Black box penetration test",
+     "Red team exercise",
+     "Social engineering test"
+    ],
+    "why": "A vulnerability assessment identifies, classifies and prioritizes weaknesses, but does not exploit them.",
+    "p": 891
+   },
+   {
+    "q": "A tester receives a normal tenant account and a short description of the Kos Pintar app, but no source code. Which approach is this?",
+    "o": [
+     "Gray box testing",
+     "Black box testing",
+     "White box testing",
+     "Zero-knowledge testing"
+    ],
+    "why": "Gray box means partial knowledge. Black box, also called zero-knowledge, starts with nothing. White box includes source code.",
+    "p": 894
+   },
+   {
+    "q": "A tester checks whether the locks, cameras and entry doors of the Trans Cepat depot can be bypassed. Which type of penetration test is this?",
+    "o": [
+     "Physical",
+     "Wireless",
+     "Application",
+     "Internal network"
+    ],
+    "why": "Physical penetration testing examines buildings, locks, cameras and access to restricted areas.",
+    "p": 896
+   },
+   {
+    "q": "In a red teaming exercise, what is the job of the blue team?",
+    "o": [
+     "Detect and stop the simulated attacks",
+     "Attack the systems quietly for weeks",
+     "Write the contract and set the price",
+     "Certify the testers after the exercise"
+    ],
+    "why": "The blue team defends, and the red team attacks. This also tests how well the organization responds.",
+    "p": 897
+   },
+   {
+    "q": "The test is finished. The tester removes the test accounts and returns all settings to their original state. Which phase is this?",
+    "o": [
+     "Post-attack phase",
+     "Pre-attack phase",
+     "Attack phase",
+     "Reconnaissance phase"
+    ],
+    "why": "Clean-up, reporting and advice belong to the post-attack phase.",
+    "p": 899
+   },
+   {
+    "q": "A company wants to hire testers who are certified by an international accreditation body. Which name should it look for?",
+    "o": [
+     "CREST",
+     "ISSAF",
+     "PTES",
+     "OSSTMM"
+    ],
+    "why": "CREST certifies testers and companies. The other three are methods for doing a test.",
+    "p": 902
+   },
+   {
+    "q": "Cerdas Les has a new learning app. It is stable, but not yet online. When is the best time for its first penetration test?",
+    "o": [
+     "Before the app goes live",
+     "After the first attack on the app",
+     "One year after the app goes live",
+     "When customers begin to complain"
+    ],
+    "why": "Pre-deployment testing finds weak passwords and wrong settings before real users and attackers arrive.",
+    "p": 904
+   },
+   {
+    "q": "On day two of a ten-day test at Batik Laras, the tester finds a critical vulnerability. What should the tester do?",
+    "o": [
+     "Inform the client immediately",
+     "Wait and put it in the final report",
+     "Warn the public on social media",
+     "Repair it without telling anyone"
+    ],
+    "why": "A tester has a duty to report critical findings at once, so the client can act without delay.",
+    "p": 907
+   },
+   {
+    "q": "A test at Trans Cepat causes hundreds of alerts. The response team is overwhelmed and reacts late to a real threat. What is this called?",
+    "o": [
+     "Alarm fatigue",
+     "Account lockout",
+     "System failure",
+     "Data exposure"
+    ],
+    "why": "Alarm fatigue is an organizational risk of testing: too many alerts slow the reaction to real threats.",
+    "p": 910
+   }
+  ]
+ }
+}
