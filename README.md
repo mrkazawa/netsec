@@ -13,6 +13,9 @@ The Markdown pages in `docs/` are generated and not committed. Edit the sources 
 | `rps/check.py` | OBE checks. The site is not published if one fails |
 | `book/chapters_a.py`, `book/chapters_b.py` | Text, exercises and book pages of the twelve chapters. Weeks 4, 8, 12 and 16 are review pages made by `book/render.py` |
 | `book/exam.json` | Exam words and practice questions per EHE module: right option first, reason, book page. Used by the chapter quizzes, the review quizzes and the mock exam |
+| `labs/labs.py` | Twelve practice tasks: steps, expected output, questions |
+| `labs/make_files.py`, `labs/network/` | The invented practice files, and the shop network of weeks 13 to 15. Packed into one zip at every build |
+| `labs/test.py` | Types every command on an Ubuntu 24.04 machine and compares the output. Run it after changing a task |
 | `book/scenes.py`, `book/iso.py` | The drawings, and the small kit that draws them |
 | `book/toc.json` | Heading of each EHE page that a chapter links to |
 | `docs/assets/learn.js`, `reader.js` | Exercises, and the reader that opens the student's own EHE PDF |

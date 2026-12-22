@@ -1,0 +1,11 @@
+# Rules of the shop router. The router checks them from top to bottom.
+table inet shop {
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+
+    # answers to connections that are already allowed
+    ct state established,related accept
+
+    # write your rules below this line
+  }
+}

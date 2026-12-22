@@ -107,6 +107,16 @@ def run():
     t("Every exam word has a short meaning and a page inside its module", not bad, str(bad))
     long_ = sum(len(q["o"][0]) == max(map(len, q["o"])) and [len(o) for o in q["o"]].count(len(q["o"][0])) == 1 for _, q in Q)
     t("The longest option does not give the answer away (at most 45%)", long_ <= .45 * len(Q), f"{long_} of {len(Q)}")
+    # practice tasks
+    from labs import LABS
+    t("Every learning week has one practice task, assessment weeks have none", [x["wk"] for x in LABS] == [w["wk"] for w in WEEKS if not w.get("assess")])
+    t("Every practice task prepares for criteria of its own assignment",
+      all(x["crit"] and all(CRIT[k][0]["no"] == WEEKS[x["wk"] - 1]["mod"] for k in x["crit"]) for x in LABS))
+    bad = [(x["wk"], p) for x in LABS for p in x["pages"] if p not in TOC]
+    t("Every practice task points to a checked page of the EHE book", not bad, str(bad))
+    t("Every practice task fits in the time after class", all(x["min"] <= HOURS["after"] / 2 for x in LABS))
+    t("Every command in a practice task says what the student should see, or opens an editor", all(s.get("see") or s.get("show") or s.get("gui") for x in LABS for s in x["steps"] if s.get("cmd") or s.get("flt")))
+    t("Every practice question has four different options and a reason", all(len(set(o)) == 4 and why for x in LABS for _, o, why in x["quiz"]))
     return R
 
 

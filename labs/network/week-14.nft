@@ -1,0 +1,17 @@
+# Somebody wrote these rules in a hurry. Two things are wrong.
+table inet shop {
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+
+    ct state established,related accept
+
+    # nobody in the staff network opens the management page
+    ip saddr 10.10.20.0/24 ip daddr 10.10.30.10 tcp dport 8080 drop
+
+    # the owner opens the management page
+    ip saddr 10.10.20.5 ip daddr 10.10.30.10 tcp dport 8080 accept
+
+    # staff use the order system
+    ip saddr 10.10.20.0/24 ip daddr 10.10.30.10 tcp dport 80 accept
+  }
+}

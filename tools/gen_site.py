@@ -6,6 +6,7 @@ import html, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "rps"))
 sys.path.insert(0, os.path.join(ROOT, "book"))
+sys.path.insert(0, os.path.join(ROOT, "labs"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import *                                            # noqa: E402,F403
 from modules import MODULES                                   # noqa: E402
@@ -14,7 +15,9 @@ from check import run, share, contributions, acts, hours, CRIT  # noqa: E402
 import accred                                                 # noqa: E402
 from viz import lbl, sankey, timeline                         # noqa: E402
 import render                                                 # noqa: E402
-from scenes import HERO                                       # noqa: E402
+from scenes import HERO, FIG  # noqa: E402
+import make_files                                             # noqa: E402
+from labs import LABS                                       # noqa: E402
 
 assert all(r[1] for r in run()), "OBE checks failed: python rps/check.py"
 DOCS = os.path.join(ROOT, "docs")
@@ -203,6 +206,70 @@ Colours always mean the same. **Red** is the attacker or a danger. **Green** is 
 
 Weeks 4, 8, 12 and 16 are assessment weeks. They bring no new material, only a review. All businesses, people, messages and log lines are invented.
 """)
+# ------------------------------------------------------------------ practice
+os.makedirs(os.path.join(DOCS, "practice"), exist_ok=True)
+make_files.pack(os.path.join(DOCS, "practice", "netsec-practice.zip"))
+for x in LABS:
+    w = WEEKS[x["wk"] - 1]
+    m = MODULES[w["mod"] - 1]
+    page(f"practice/{render.slug(x)}.md", render.practice_page(x, w, m, " ".join([L_sub(m), L_task(m, "../tasks/")] + [L_ehe(e, False) for e in w["ehe"]]) + "\n\n**Prepares for:** " + " ".join(L_crit(k) for k in x["crit"])))
+page("practice/index.md", f"""
+# Practice
+
+Twelve tasks to do on your own, one for each learning week. You check, protect and repair a small practice computer that belongs only to you. They are not graded. What you find goes into your assignment.
+
+{render.scene(FIG["vm"]().svg(), [("Your laptop", "Nothing on it changes, except one new program."), ("The practice computer", "A virtual machine (VM): a complete computer inside a window. Here you may try things and break things."), ("The saved copy", "A snapshot. If something goes wrong, you go back to it in a minute.")])}
+
+## The tasks
+
+{table(["Week", "Task", "Time", "Prepares for", "Attack side (optional)"], [[str(x["wk"]), f"[{x['title']}]({render.slug(x)}.md)", f"{x['min']} min", "<br>".join(L_crit(k) for k in x["crit"]), render.attack(x["wk"]) or "–"] for x in LABS])}
+
+The *attack side* opens handouts of the Ethical Hacking course. They show the same topic from the other side, against practice targets on your own laptop. You do not need them for this course.
+
+## Before you start
+
+- Work only on your own practice computer. Never point a tool at the campus network, a classmate or a website.
+- Use invented names and passwords.
+- The full [lab and ethics rules](../ethics.md) also apply at home.
+
+## Set up once
+
+This takes about an hour, most of it waiting.
+
+**1. Choose one way.**
+
+{table(["Your laptop", "Use", "Space"], [["8 GB memory or more", "[VirtualBox](https://www.virtualbox.org/wiki/Downloads) with [Ubuntu 24.04 LTS Desktop](https://releases.ubuntu.com/24.04/). Give the VM 4 GB memory, 2 processors and 25 GB disk.", "25 GB"],
+  ["Windows with less memory", "[WSL](https://learn.microsoft.com/windows/wsl/install), which is part of Windows. In PowerShell: `wsl --install -d Ubuntu-24.04`", "5 GB"],
+  ["Mac with an Apple chip", "[VirtualBox](https://www.virtualbox.org/wiki/Downloads) for Apple silicon with [Ubuntu Server for ARM](https://ubuntu.com/download/server/arm)", "25 GB"]])}
+
+In VirtualBox, leave the network of the VM on **NAT**. The VM can then download updates, and other computers cannot reach it.
+
+**2. Install the tools.** Open the terminal in the practice computer. Type the lines one at a time, here and in every task: `sudo` asks for your password first.
+
+```text
+sudo apt update
+sudo apt install -y unzip curl nano python3 nftables ufw libpwquality-tools bsdextrautils
+```
+
+**3. Get the practice files.** All names, messages, addresses and log lines are invented, and there is no malware in them.
+
+```text
+curl -O https://mrkazawa.github.io/netsec/practice/netsec-practice.zip
+unzip netsec-practice.zip
+cd netsec-practice
+```
+
+**4. Save a copy.** In VirtualBox: *Take snapshot*, name it `clean`. For WSL, in PowerShell: `wsl --export Ubuntu-24.04 clean.tar`
+
+Week 9 also needs [Wireshark](https://www.wireshark.org/download.html). Install it in the VM or on your laptop.
+
+## If something does not work
+
+- A command is not found: repeat step 2.
+- A file is not found: type `cd ~/netsec-practice` first.
+- Something is broken: go back to the snapshot `clean`. That is what it is for.
+- Still stuck after 15 minutes: bring the command and the message to class.
+""")
 page("book.md", f"""
 # The EHE book
 
@@ -229,7 +296,7 @@ You are the information systems analyst of one small business. Over 16 weeks you
 
 {table(["Weeks", "Module", "Assignment", "Outcome", "AI", "Weight"], [[f"{m['weeks'][0]}–{m['weeks'][1]}", m["title"], f"{L_task(m, 'tasks/')}<br>{m['task']}", f"{L_sub(m)}<br>{L_bloom(m['level'])}", L_ai(m["ai"]), f"{m['weight']}%"] for m in MODULES])}
 
-Each module has three learning weeks and one assessment week. There is no separate weekly homework: class activities and weekly deepening feed straight into the assignment.
+Each module has three learning weeks and one assessment week. There is no graded weekly homework: class activities, ungraded practice and weekly deepening feed straight into the assignment.
 
 ## How it all connects
 
@@ -242,6 +309,7 @@ Each module has three learning weeks and one assessment week. There is no separa
 ## Where to go
 
 - [Learn](learn/index.md): one short, illustrated page per week, with a quiz
+- [Practice](practice/index.md): one hands-on task per week, on your own practice computer, no grade
 - [Mock exam](learn/exam.md): 75 questions, to prepare for the EHE certificate
 - [Lesson plan (RPS)](rps.md): outcomes, modules, rules and references
 - [16-week plan](weeks.md): what happens before, in and after class
@@ -321,12 +389,12 @@ for w in WEEKS:
 
 **Goal:** {w['goal']}
 
-{table(["Before class", "In class", "After class"], [[dots([ch_link(w["wk"])] + w["pre"]), dots(sess), w["after"]]])}{al}
+{table(["Before class", "In class", "After class"], [[dots([ch_link(w["wk"])] + w["pre"]), dots(sess), dots([w["after"]] + [f"Practice, no grade: [{x['title']}](practice/{render.slug(x)}.md), {x['min']} minutes" for x in LABS if x["wk"] == w["wk"]])]])}{al}
 """)
 page("weeks.md", f"""
 # 16-week plan
 
-Every week follows the same rhythm: prepare 180 minutes, work in class 150 minutes, deepen 180 minutes. The deepening time goes into the module's assignment.
+Every week follows the same rhythm: prepare 180 minutes, work in class 150 minutes, deepen 180 minutes. The deepening time goes into the module's assignment, with one [practice task](practice/index.md) of 45 to 75 minutes that prepares for it.
 
 {table(["Week", "Topic", "EHE v2", "Outcome", "Note"], [[f"[{w['wk']}](#week-{w['wk']})", w["topic"], " ".join(L_ehe(e) for e in w["ehe"]) or ("Supplement" if w.get("supplement") else "–"), L_sub(MODULES[w["mod"] - 1]),
    f"**{MODULES[w['mod'] - 1]['name']} assessed**" if w.get("assess") else ("Check-in" if any(a["kind"] == "Check-in" for a in acts(w["wk"])) else "")] for w in WEEKS])}
@@ -362,7 +430,7 @@ Each chapter is a short version and links to the pages of the [book](book.md). T
 
 ## How attack topics are taught
 
-Students learn how an attack works so that they can recognise, analyse and stop it. Evidence is prepared and fictional. No task asks students to attack a system. See [Lab and ethics rules](ethics.md).
+Students learn how an attack works so that they can recognise, analyse and stop it. Evidence is prepared and fictional. The assignments and [practice tasks](practice/index.md) are about finding, closing and proving. None of them asks students to attack a system. Links to the *attack side* are optional, and use practice targets on the student's own laptop. See [Lab and ethics rules](ethics.md).
 """)
 
 # ------------------------------------------------------------------ tasks
@@ -529,13 +597,13 @@ You learn how attacks work in order to defend. The same action can be training i
 
 ## Rules
 
-1. Work only in the class lab network, on the prepared files and in the browser simulations linked on this site.
+1. Work only in the class lab network, on your own [practice computer](practice/index.md), on the prepared files, and in the simulations and handouts linked on this site.
 2. Never test, scan or capture traffic on the campus network, a classmate's device, a company or a public website.
 3. Written permission comes before any security test, in class and in your career.
 4. Do not bring real malware to class. Malware topics use harmless, prepared evidence.
 5. Use only fictional data. Do not enter your own passwords in exercises.
 6. If you find a real weakness by accident, stop, do not look further, and tell the lecturer.
-7. Put the lab back in its starting state when you finish.
+7. Put the lab back in its starting state when you finish. On your own practice computer, go back to the snapshot.
 
 Breaking rule 1, 2 or 4 stops your lab access and is handled under the university code of conduct.
 

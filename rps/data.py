@@ -109,6 +109,7 @@ REFS = [
 TOOLS = [
     ("[EHE Cyber Range](https://mrkazawa.github.io/uco-ethical-hacking/)", "Quizzes and simulations for each of the 12 EHE modules, in the browser", "Before class"),
     ("[CVSS crisis simulation](https://mrkazawa.github.io/cyber/cvss/)", "Practice in rating and ordering vulnerabilities", "Week 5"),
+    ("[Practice computer](practice/index.md)", "The student's own virtual machine with Ubuntu, for the ungraded practice tasks", "Every learning week, after class"),
     ("Wireshark", "Reading prepared packet captures", "Weeks 9 to 11"),
     ("[MikroTik guide](https://mrkazawa.github.io/mikrotik-guide/)", "Router configuration in WinBox", "Weeks 13 to 15"),
     ("Class lab network", "MikroTik routers and client computers, isolated from the campus network", "Weeks 13 to 16"),

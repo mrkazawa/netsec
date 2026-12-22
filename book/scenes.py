@@ -585,7 +585,35 @@ def w_review(kind):
     return p
 
 
+# ------------------------------------------------------------------ practice pages
+def p_vm():
+    p = Plate("A student laptop with a separate practice computer inside it, and a saved copy beside it", pad=10)
+    p.box(0, 0, -2, 118, 62, 2, "f", key=-1000)
+    p.box(8, 14, 0, 74, 40, 3, "g", key=10); p.quad("T", 14, 34, 3, 62, 12, "k2f", key=11)          # the laptop, seen large
+    p.box(8, 12, 3, 74, 2.4, 44, "g", key=8); p.quad("L", 11, 14.4, 6, 68, 38, "sky e", key=9)
+    p.quad("L", 34, 14.5, 9, 41, 31, "paper e", key=9.1); p.quad("L", 34, 14.6, 36, 41, 4, "ink", key=9.2)   # the machine in its window
+    p.rows("L", 38, 14.6, 32, 24, 5, 4, "t", key=9.3)
+    p.quad("L", 14, 14.5, 32, 13, 9, "w2", key=9.1); p.quad("L", 14, 14.5, 19, 13, 9, "w2", key=9.1)
+    p.box(90, 18, 0, 18, 14, 3, "y", key=120); p.box(91, 19, 3, 16, 12, 3, "n", key=121); p.box(92, 20, 6, 14, 10, 3, "y", key=122)
+    p.person(100, 50, 0, "q", "hijab", key=170)
+    p.tag(1, 20, 14, 46).tag(2, 72, 14, 36).tag(3, 99, 25, 14)
+    return p
+
+
+def p_net():
+    p = Plate("The shop network of the practice: guest, staff and server, joined by one router", pad=10)
+    for i, (x, c) in enumerate(((0, "q"), (46, "y"), (92, "b"))):
+        p.box(x, 0, -2, 42, 46, 2, "f", key=-1000 + i); p.box(x, 0, 0, 42, 1.4, 8, c, key=-900 + i); p.box(x, 1.4, 0, 1.4, 44.6, 8, c, key=-900 + i)
+    p.person(16, 12, 0, "p", "long"); p.phone(24, 22, 0, "s1", key=60)
+    p.table(56, 12, 22, 12, 11); p.laptop(63, 14, 11, "s1", key=96); p.person(68, 7, 0, "v", "hijab", key=74)
+    p.rack(108, 12, 0, 26, units=5, key=125)
+    p.box(54, 54, -2, 26, 14, 2, "f", key=100); p.router(63, 58, 0, key=152); p.lock(74, 58, 0, 1.3, "v", key=154)
+    for x in (21, 67, 113): p.cable([(x, 46, 0), (x, 60, 0), (67, 60, 0)], "cg", key=110)
+    p.tag(1, 10, 40, 4).tag(2, 56, 40, 4).tag(3, 104, 40, 4).tag(4, 60, 68, 0)
+    return p
+
+
 HERO = {1: w1_shop, 2: w2_chain, 3: w3_warehouse, 5: w5_clinic, 6: w6_keys, 7: w7_workshop, 9: w9_lan, 10: w10_web, 11: w11_kos, 13: w13_split, 14: w14_depots, 15: w15_desk,
         **{k: (lambda k=k: w_review(k)) for k in (4, 8, 12, 16)}}
 FIG = {"gates": w1_gates, "layers": w1_layers, "people": w2_people, "spread": w5_spread, "factors": w6_factors,
-       "specimens": w5_specimens, "crowd": w9_crowd, "purdue": w11_purdue, "crypt": w14_crypt, "models": w13_models, "loop": w15_loop}
+       "specimens": w5_specimens, "crowd": w9_crowd, "purdue": w11_purdue, "crypt": w14_crypt, "models": w13_models, "loop": w15_loop, "vm": p_vm, "net": p_net}
