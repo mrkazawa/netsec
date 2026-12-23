@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generate the Markdown pages in docs/ from the lesson plan sources in rps/.
 Run from the repo root:  python tools/gen_site.py"""
-import html, os, re, sys
+import html, os, posixpath, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "rps"))
@@ -24,23 +24,27 @@ assert all(r[1] for r in run()), "OBE checks failed: python rps/check.py"
 DOCS = os.path.join(ROOT, "docs")
 CPLV, INDV = contributions()
 AIL = {n: (name, d) for n, name, d in AI_LEVELS}
+BLOOM_TIP = {2: "Explain an idea in your own words.", 3: "Use a method in a new situation.", 4: "Break a situation into parts and show how they are related."}
 BANDS = [("D", "45–54.99"), ("C", "55–69.99"), ("B", "70–84.99"), ("A", "85–100")]
 
 
 # ------------------------------------------------------------------ labels
 def cpl_of(i): return IND[i][0]
-def L_cpl(n, name=False): return lbl(f"cpl c{n}", f"CPL-{n}", CPL[n][0]) + (f" {CPL[n][0]}" if name else "")
-def L_ind(i, name=False): return lbl(f"ind c{cpl_of(i)}", f"CPL-{i}", IND[i][1]) + (f" {IND[i][1]}" if name else "")
-def L_cpmk(): return lbl("cpmk", "CPMK", CPMK)
-def L_sub(m): return lbl("sub", f"Sub-CPMK {m['no']}", m["sub"])
-def L_ai(n, name=False): return lbl(f"ai a{n}", f"AI level {n}", AIL[n][0]) + (f" {AIL[n][0]}" if name else "")
-def L_bloom(n): return lbl(f"bloom b{n}", f"C{n} {BLOOM[n]}")
-def L_wk(n): return lbl("wk", f"Week {n}")
+def T_cpl(n): return dict(tip=CPL[n][1], head=f"CPL-{n} · {CPL[n][0]}")
+def T_ind(i): return dict(tip=f"Measures CPL-{cpl_of(i)}, {CPL[cpl_of(i)][0]}. Counts for {INDV[i]:g}% of the final grade.", head=f"CPL-{i} · {IND[i][1]}")
+def T_sub(m): return dict(tip=f"{m['sub']} Assessed in {m['name']}, {m['weight']}% of the final grade.", head=f"Sub-CPMK {m['no']}")
+def L_cpl(n, name=False): return lbl(f"cpl c{n}", f"CPL-{n}", **T_cpl(n)) + (f" {CPL[n][0]}" if name else "")
+def L_ind(i, name=False): return lbl(f"ind c{cpl_of(i)}", f"CPL-{i}", **T_ind(i)) + (f" {IND[i][1]}" if name else "")
+def L_cpmk(): return lbl("cpmk", "CPMK", CPMK, "CPMK · Course outcome")
+def L_sub(m): return lbl("sub", f"Sub-CPMK {m['no']}", **T_sub(m))
+def L_ai(n, name=False): return lbl(f"ai a{n}", f"AI level {n}", AIL[n][1], f"AI level {n} · {AIL[n][0]}") + (f" {AIL[n][0]}" if name else "")
+def L_bloom(n): return lbl(f"bloom b{n}", f"C{n} {BLOOM[n]}", BLOOM_TIP[n], f"C{n} · {BLOOM[n]}")
+def L_wk(n): return lbl("wk", f"Week {n}", WEEKS[n - 1]["topic"])
 def L_ehe(n, link=True):
-    s = lbl("ref", f"EHE {n}", EHE[n][0])
+    s = lbl("ref", f"EHE {n}", f"{EHE[n][0]}. {EHE[n][2]}% of the EHE exam.", f"EHE module {n}")
     return f"[{s}](exercises/week-{next(w['wk'] for w in WEEKS if n in w['ehe']):02d}.md)" if link else s
 def L_task(m, base=None):
-    s = lbl("task alp" if m["name"] == "ALP" else "task", m["name"], m["task"])
+    s = lbl("task alp" if m["name"] == "ALP" else "task", m["name"], f"Week {m['weeks'][1]}, {m['weight']}% of the final grade.", f"{m['name']} · {m['task']}")
     return s if base is None else f"[{s}]({base}{m['slug']}.md)"
 def L_crit(k, w=False):
     m, c = CRIT[k]
@@ -51,7 +55,7 @@ def legend():
     items = [
         (L_cpl(2) + L_cpl(3) + L_cpl(6), "Graduate learning outcomes (CPL) of the study programme. One colour per CPL."),
         (L_ind("2.1") + L_ind("3.2") + L_ind("6.3"), "Indicators: how a CPL is measured. Same colour as the CPL. CPL-3.2 is indicator 2 of CPL-3."),
-        (L_cpmk() + lbl("sub", "Sub-CPMK 1"), "Course outcome and its four parts, one per module."),
+        (L_cpmk() + L_sub(MODULES[0]), "Course outcome and its four parts, one per module."),
         (L_task(MODULES[0]) + L_task(MODULES[3]), "Assignments. AFL is assessment for learning. ALP is the final assessment."),
         (L_bloom(2) + L_bloom(4), "Level of thinking (Bloom)."),
         (L_ai(1) + L_ai(4), "How much AI is allowed, from 1 (none) to 5 (full)."),
@@ -85,8 +89,21 @@ def ol(xs): return "\n".join(f"{i}. {x}" for i, x in enumerate(xs, 1))
 def dots(xs): return "<br>".join("• " + x for x in xs)
 
 
+# A learning week is the parent of its exercises and practice task in the sidebar. Zensical links the parent
+# itself only when its page is an index.md, so these pages are written as learn/week-NN/index.md. The address stays the same.
+PARENT = {f"learn/week-{w['wk']:02d}.md": f"learn/week-{w['wk']:02d}/index.md" for w in WEEKS if not w.get("assess")}
+
+
 def page(path, text):
-    p = os.path.join(DOCS, path)
+    new = PARENT.get(path, path)
+
+    def md(m):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(path), m[1]))
+        return "](" + posixpath.relpath(PARENT.get(target, target), posixpath.dirname(new) or ".") + m[2] + ")"
+    text = re.sub(r"\]\((?![a-z]+:)([^()#\s]+\.md)(#[^()\s]*)?\)", lambda m: md([m[0], m[1], m[2] or ""]), text)
+    if new != path:
+        text = re.sub(r'\b(href|src)="(?![a-z]+:|[#/])', r'\1="../', text)
+    p = os.path.join(DOCS, new)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write(text.strip() + "\n")
@@ -99,17 +116,17 @@ def overview_sankey():
     for m in MODULES:
         nid = f"m{m['no']}"
         cols[1].append(nid)
-        nodes[nid] = dict(label=f"Sub-CPMK {m['no']} · {m['name']}", sub=f"{m['weight']}% · C{m['level']} {BLOOM[m['level']]}", cls="cpmk", tip=m["sub"])
+        nodes[nid] = dict(label=f"Sub-CPMK {m['no']} · {m['name']}", sub=f"{m['weight']}% · C{m['level']} {BLOOM[m['level']]}", cls="cpmk", **T_sub(m))
         links.append(dict(s="cpmk", t=nid, v=m["weight"], cls="cpmk", tip=f"{m['name']}: {m['weight']}% of the grade"))
         for c in m["criteria"]:
             links.append(dict(s=nid, t="i" + c["ind"], v=share(m, c), cls=f"c{cpl_of(c['ind'])}",
                               tip=f"{m['name']}, {c['name']} ({c['w']}%) to CPL-{c['ind']} {IND[c['ind']][1]}: {share(m, c):g}% of the grade"))
     for i in IND_ORDER:
         n = cpl_of(i)
-        nodes["i" + i] = dict(label=f"CPL-{i}", sub=f"{IND[i][2]} · {INDV[i]:g}%", cls=f"c{n}", tip=IND[i][1])
+        nodes["i" + i] = dict(label=f"CPL-{i}", sub=f"{IND[i][2]} · {INDV[i]:g}%", cls=f"c{n}", **T_ind(i))
         links.append(dict(s="i" + i, t=f"c{n}", v=INDV[i], cls=f"c{n}", tip=f"CPL-{i} to CPL-{n}: {INDV[i]:g}%"))
     for n in CPL_ORDER:
-        nodes[f"c{n}"] = dict(label=f"CPL-{n} · {CPLV[n]:g}%", sub=CPL[n][0], cls=f"c{n}", tip=CPL[n][1])
+        nodes[f"c{n}"] = dict(label=f"CPL-{n} · {CPLV[n]:g}%", sub=CPL[n][0], cls=f"c{n}", **T_cpl(n))
     return sankey(cols, nodes, links, width=920, height=470, left=115, right=205, node_w=14, gap=16,
                   caption="How the final grade flows from the course outcome to the CPL. Width is the share of the final grade.")
 
@@ -138,7 +155,7 @@ def week_timeline():
                 hit = [a["name"] for a in acts(w["wk"]) if k in a["links"]]
                 if hit:
                     cells[w["wk"]] = ("L", len(hit), f"{c['name']}, week {w['wk']}: {', '.join(hit)}")
-        rows.append(dict(id=k, label=f"CPL-{c['ind']}", sub=c["name"], cls=f"c{cpl_of(c['ind'])}", group=m["name"], cells=cells))
+        rows.append(dict(id=k, label=f"CPL-{c['ind']}", sub=c["name"], cls=f"c{cpl_of(c['ind'])}", group=m["name"], cells=cells, **T_ind(c["ind"])))
     return timeline(rows, [dict(wk=w["wk"], mod=w["mod"]) for w in WEEKS],
                     caption="Every criterion is practised before it is assessed.")
 

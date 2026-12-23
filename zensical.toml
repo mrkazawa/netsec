@@ -9,54 +9,74 @@ nav = [
   { "Home" = "index.md" },
   { "Learn" = [
     "learn/index.md",
-    { "Week 1 · What are we protecting? CIA, AAA and defence in depth" = "learn/week-01.md" },
-    { "Week 2 · How attackers think, and where the law draws the line" = "learn/week-02.md" },
-    { "Week 3 · Five phases of an attack, seen by the defender" = "learn/week-03.md" },
+    { "Week 1 · What are we protecting? CIA, AAA and defence in depth" = [
+      "learn/week-01/index.md",
+      { "Exercises" = "exercises/week-01.md" },
+      { "Practice · What is on my machine?" = "practice/week-01.md" },
+    ] },
+    { "Week 2 · How attackers think, and where the law draws the line" = [
+      "learn/week-02/index.md",
+      { "Exercises" = "exercises/week-02.md" },
+      { "Practice · Find the traces" = "practice/week-02.md" },
+    ] },
+    { "Week 3 · Five phases of an attack, seen by the defender" = [
+      "learn/week-03/index.md",
+      { "Exercises" = "exercises/week-03.md" },
+      { "Practice · Close what you do not need" = "practice/week-03.md" },
+    ] },
     { "Week 4 · AFL-1 assessment" = "learn/week-04.md" },
-    { "Week 5 · Malware and vulnerabilities: what is dangerous for us?" = "learn/week-05.md" },
-    { "Week 6 · Passwords, accounts, and checking what AI tells you" = "learn/week-06.md" },
-    { "Week 7 · Social engineering: attacks on people" = "learn/week-07.md" },
+    { "Week 5 · Malware and vulnerabilities: what is dangerous for us?" = [
+      "learn/week-05/index.md",
+      { "Exercises" = "exercises/week-05.md" },
+      { "Practice · Update and rate" = "practice/week-05.md" },
+    ] },
+    { "Week 6 · Passwords, accounts, and checking what AI tells you" = [
+      "learn/week-06/index.md",
+      { "Exercises" = "exercises/week-06.md" },
+      { "Practice · Accounts and passwords" = "practice/week-06.md" },
+    ] },
+    { "Week 7 · Social engineering: attacks on people" = [
+      "learn/week-07/index.md",
+      { "Exercises" = "exercises/week-07.md" },
+      { "Practice · Three messages for Wulan" = "practice/week-07.md" },
+    ] },
     { "Week 8 · AFL-2 assessment" = "learn/week-08.md" },
-    { "Week 9 · Attacks on the network: sniffing, spoofing, denial of service" = "learn/week-09.md" },
-    { "Week 10 · Attacks on web applications" = "learn/week-10.md" },
-    { "Week 11 · Wi-Fi, phones and smart devices" = "learn/week-11.md" },
+    { "Week 9 · Attacks on the network: sniffing, spoofing, denial of service" = [
+      "learn/week-09/index.md",
+      { "Exercises" = "exercises/week-09.md" },
+      { "Practice · Read an office capture" = "practice/week-09.md" },
+    ] },
+    { "Week 10 · Attacks on web applications" = [
+      "learn/week-10/index.md",
+      { "Exercises" = "exercises/week-10.md" },
+      { "Practice · One evening in the log" = "practice/week-10.md" },
+    ] },
+    { "Week 11 · Wi-Fi, phones and smart devices" = [
+      "learn/week-11/index.md",
+      { "Exercises" = "exercises/week-11.md" },
+      { "Practice · Check the devices of Kos Pintar" = "practice/week-11.md" },
+    ] },
     { "Week 12 · AFL-3 assessment" = "learn/week-12.md" },
-    { "Week 13 · Divide and harden: segmentation, access and the cloud" = "learn/week-13.md" },
-    { "Week 14 · Allow, block and encrypt; how a security test is agreed" = "learn/week-14.md" },
-    { "Week 15 · Detect and respond" = "learn/week-15.md" },
+    { "Week 13 · Divide and harden: segmentation, access and the cloud" = [
+      "learn/week-13/index.md",
+      { "Exercises" = "exercises/week-13.md" },
+      { "Practice · Three zones" = "practice/week-13.md" },
+    ] },
+    { "Week 14 · Allow, block and encrypt; how a security test is agreed" = [
+      "learn/week-14/index.md",
+      { "Exercises" = "exercises/week-14.md" },
+      { "Practice · Repair the rule order" = "practice/week-14.md" },
+    ] },
+    { "Week 15 · Detect and respond" = [
+      "learn/week-15/index.md",
+      { "Exercises" = "exercises/week-15.md" },
+      { "Practice · See it in the log" = "practice/week-15.md" },
+    ] },
     { "Week 16 · ALP: an incident you have not seen" = "learn/week-16.md" },
     { "Mock exam" = "learn/exam.md" },
+    { "All exercises" = "exercises/index.md" },
+    { "All practice tasks" = "practice/index.md" },
     { "The EHE book" = "book.md" },
-  ] },
-  { "Exercises" = [
-    "exercises/index.md",
-    { "Week 1 · What are we protecting? CIA, AAA and defence in depth" = "exercises/week-01.md" },
-    { "Week 2 · How attackers think, and where the law draws the line" = "exercises/week-02.md" },
-    { "Week 3 · Five phases of an attack, seen by the defender" = "exercises/week-03.md" },
-    { "Week 5 · Malware and vulnerabilities: what is dangerous for us?" = "exercises/week-05.md" },
-    { "Week 6 · Passwords, accounts, and checking what AI tells you" = "exercises/week-06.md" },
-    { "Week 7 · Social engineering: attacks on people" = "exercises/week-07.md" },
-    { "Week 9 · Attacks on the network: sniffing, spoofing, denial of service" = "exercises/week-09.md" },
-    { "Week 10 · Attacks on web applications" = "exercises/week-10.md" },
-    { "Week 11 · Wi-Fi, phones and smart devices" = "exercises/week-11.md" },
-    { "Week 13 · Divide and harden: segmentation, access and the cloud" = "exercises/week-13.md" },
-    { "Week 14 · Allow, block and encrypt; how a security test is agreed" = "exercises/week-14.md" },
-    { "Week 15 · Detect and respond" = "exercises/week-15.md" },
-  ] },
-  { "Practice" = [
-    "practice/index.md",
-    { "Week 1 · What is on my machine?" = "practice/week-01.md" },
-    { "Week 2 · Find the traces" = "practice/week-02.md" },
-    { "Week 3 · Close what you do not need" = "practice/week-03.md" },
-    { "Week 5 · Update and rate" = "practice/week-05.md" },
-    { "Week 6 · Accounts and passwords" = "practice/week-06.md" },
-    { "Week 7 · Three messages for Wulan" = "practice/week-07.md" },
-    { "Week 9 · Read an office capture" = "practice/week-09.md" },
-    { "Week 10 · One evening in the log" = "practice/week-10.md" },
-    { "Week 11 · Check the devices of Kos Pintar" = "practice/week-11.md" },
-    { "Week 13 · Three zones" = "practice/week-13.md" },
-    { "Week 14 · Repair the rule order" = "practice/week-14.md" },
-    { "Week 15 · See it in the log" = "practice/week-15.md" },
   ] },
   { "Course" = [
     { "Lesson plan (RPS)" = "rps.md" },
@@ -82,7 +102,7 @@ nav = [
 ]
 
 extra_css = ["assets/site.css", "assets/plate.css", "assets/learn.css", "assets/range/range.css"]
-extra_javascript = ["assets/vendor/cvss40.js", "assets/learn.js", "assets/reader.js"]
+extra_javascript = ["assets/vendor/cvss40.js", "assets/learn.js", "assets/reader.js", "assets/tips.js"]
 
 [project.theme]
 language = "en"
@@ -92,7 +112,6 @@ features = [
   "navigation.top",
   "navigation.footer",
   "navigation.indexes",
-  "navigation.sections",
   "search.highlight",
   "toc.follow",
 ]

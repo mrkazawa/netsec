@@ -29,6 +29,11 @@
   border: 1px solid var(--neut-line); border-radius: .4rem; box-shadow: none;
 }
 .md-grid { max-width: 1400px; }
+.md-nav__link .md-nav__icon { flex-shrink: 0; }
+/* Search: at the right edge of the header, wide enough to look like a text field */
+.md-header__source { display: none !important; }
+@media screen and (min-width: 60em) { .md-search__button { width: clamp(13rem, 26vw, 18rem); } }
+
 
 /* ------------------------------------------------------------------ colour roles
    One hue per family. CPL hues follow the validated categorical order (blue, orange, aqua). */
@@ -132,6 +137,12 @@ svg.viz .modbar { fill: var(--cpmk-viz); }
 [data-md-color-scheme="slate"] .md-typeset .lbl.st.ok { background: rgba(10,172,35,.22); color: #a6e6b0; }
 [data-md-color-scheme="slate"] .md-typeset .lbl.st.todo { background: rgba(210,142,5,.22); color: #f5d38a; }
 .md-typeset a > .lbl { cursor: pointer; }
+.md-typeset .legend .lbl + .lbl { margin-left: .2em; }
+/* explanation box, see tips.js */
+.md-typeset .lbl[data-tip] { cursor: help; } .md-typeset a > .lbl[data-tip] { cursor: pointer; } svg.viz [data-tip] { cursor: help; }
+.tip { position: fixed; z-index: 20; box-sizing: border-box; max-width: min(20rem, calc(100vw - 16px)); padding: .5rem .7rem; border-radius: .4rem; border: 1px solid var(--neut-line); background: var(--md-default-bg-color); color: var(--md-default-fg-color); box-shadow: 0 .2rem .7rem rgba(0, 0, 0, .16); font-size: .7rem; line-height: 1.5; }
+.tip[hidden] { display: none; } .tip b { display: block; margin-bottom: .1rem; } .tip span { color: var(--md-default-fg-color--light); }
+@media print { .tip { display: none; } }
 .md-typeset a:hover > .lbl { text-decoration: underline; }
 /* Wide tables scroll on a phone instead of squeezing every column */
 @media screen and (max-width: 48em) {

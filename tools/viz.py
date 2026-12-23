@@ -8,8 +8,13 @@ is neutral with a stripe in the hue of the CPL it measures."""
 from html import escape
 
 
-def lbl(cls, text, tip=""):
-    t = f' title="{escape(tip, quote=True)}"' if tip else ""
+def tipped(tip, head=""):
+    """Attributes for the explanation box, see docs/assets/tips.js"""
+    return (f' data-head="{escape(head, quote=True)}"' if head else "") + f' data-tip="{escape(tip, quote=True)}"' if tip else ""
+
+
+def lbl(cls, text, tip="", head=""):
+    t = tipped(tip, head or text)
     return f'<span class="lbl {cls}"{t}>{escape(text)}</span>'
 
 
@@ -52,15 +57,14 @@ def sankey(cols, nodes, links, width=1000, height=None, node_w=12, gap=12, unit=
         d = L["v"] * unit
         a, b = L["sy"], L["ty"]
         out.append(f'<path class="lk {L["cls"]}" d="M{x0:.1f},{a:.1f} C{xm:.1f},{a:.1f} {xm:.1f},{b:.1f} {x1:.1f},{b:.1f} '
-                   f'L{x1:.1f},{b + d:.1f} C{xm:.1f},{b + d:.1f} {xm:.1f},{a + d:.1f} {x0:.1f},{a + d:.1f} Z">'
-                   f'<title>{escape(L.get("tip", ""))}</title></path>')
+                   f'L{x1:.1f},{b + d:.1f} C{xm:.1f},{b + d:.1f} {xm:.1f},{a + d:.1f} {x0:.1f},{a + d:.1f} Z"{tipped(L.get("tip", ""))}/>')
     last = len(cols) - 1
     for ci, c in enumerate(cols):
         for n in c:
             x, y0, y1 = pos[n]
             N = nodes[n]
-            out.append(f'<rect class="nd {N["cls"]}" x="{x:.1f}" y="{y0:.1f}" width="{node_w}" height="{max(y1 - y0, 2):.1f}" rx="3">'
-                       f'<title>{escape(N.get("tip", N["label"]))}</title></rect>')
+            tp = tipped(N.get("tip", ""), N.get("head", N["label"]))
+            out.append(f'<rect class="nd {N["cls"]}" x="{x:.1f}" y="{y0:.1f}" width="{node_w}" height="{max(y1 - y0, 2):.1f}" rx="3"{tp}/>')
             cy = (y0 + y1) / 2
             if ci == 0:
                 tx, anchor = x - 8, "end"
@@ -70,10 +74,10 @@ def sankey(cols, nodes, links, width=1000, height=None, node_w=12, gap=12, unit=
                 continue
             sub = N.get("sub", "")
             if sub:
-                out.append(f'<text class="tl" x="{tx:.1f}" y="{cy - 2:.1f}" text-anchor="{anchor}">{escape(N["label"])}</text>'
-                           f'<text class="ts" x="{tx:.1f}" y="{cy + 12:.1f}" text-anchor="{anchor}">{escape(sub)}</text>')
+                out.append(f'<text class="tl" x="{tx:.1f}" y="{cy - 2:.1f}" text-anchor="{anchor}"{tp}>{escape(N["label"])}</text>'
+                           f'<text class="ts" x="{tx:.1f}" y="{cy + 12:.1f}" text-anchor="{anchor}"{tp}>{escape(sub)}</text>')
             else:
-                out.append(f'<text class="tl" x="{tx:.1f}" y="{cy + 4:.1f}" text-anchor="{anchor}">{escape(N["label"])}</text>')
+                out.append(f'<text class="tl" x="{tx:.1f}" y="{cy + 4:.1f}" text-anchor="{anchor}"{tp}>{escape(N["label"])}</text>')
     svg = (f'<svg class="viz" viewBox="0 0 {width} {H:.0f}" role="img" aria-label="{escape(caption)}" '
            f'xmlns="http://www.w3.org/2000/svg">' + "".join(out) + "</svg>")
     cap = f"<figcaption>{caption}</figcaption>" if caption else ""
@@ -111,7 +115,7 @@ def timeline(rows, weeks, caption="", width=1000):
             out.append(f'<line class="sep" x1="8" x2="{width - 10}" y1="{y - 4}" y2="{y - 4}"/>')
         prev = r["group"]
         cy = y + rh / 2
-        out.append(f'<text class="tl" x="10" y="{cy + 4:.1f}">{escape(r["label"])}</text>'
+        out.append(f'<text class="tl" x="10" y="{cy + 4:.1f}"{tipped(r.get("tip", ""), r.get("head", ""))}>{escape(r["label"])}</text>'
                    f'<text class="ts" x="74" y="{cy + 4:.1f}">{escape(r["sub"])}</text>')
         out.append(f'<line class="grid" x1="{left}" x2="{width - 10}" y1="{cy:.1f}" y2="{cy:.1f}"/>')
         for i, w in enumerate(weeks):
@@ -123,10 +127,10 @@ def timeline(rows, weeks, caption="", width=1000):
             if kind == "A":
                 s = 8
                 out.append(f'<rect class="asmt" x="{cx - s:.1f}" y="{cy - s:.1f}" width="{2 * s}" height="{2 * s}" rx="3" '
-                           f'transform="rotate(45 {cx:.1f} {cy:.1f})"><title>{escape(tip)}</title></rect>')
+                           f'transform="rotate(45 {cx:.1f} {cy:.1f})"{tipped(tip)}/>')
             else:
                 rad = 4 + 2 * min(n, 3)
-                out.append(f'<circle class="dot {r["cls"]}" cx="{cx:.1f}" cy="{cy:.1f}" r="{rad}"><title>{escape(tip)}</title></circle>')
+                out.append(f'<circle class="dot {r["cls"]}" cx="{cx:.1f}" cy="{cy:.1f}" r="{rad}"{tipped(tip)}/>')
         y += rh
     # legend
     ly = H - 10

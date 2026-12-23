@@ -23,7 +23,9 @@ The Markdown pages in `docs/` are generated and not committed. Edit the sources 
 | `book/scenes.py`, `book/iso.py` | The drawings, and the small kit that draws them |
 | `book/toc.json` | Heading of each EHE page that a chapter links to |
 | `docs/assets/learn.js`, `reader.js` | Exercises, and the reader that opens the student's own EHE PDF |
+| `docs/assets/tips.js` | The explanation box of the labels and diagrams. Its texts come from `tools/gen_site.py` |
 | `tools/gen_site.py` | Builds the pages |
+| `zensical.toml` | Sidebar. Each learning week is the parent of its exercises and practice task |
 
 ```
 python rps/check.py
