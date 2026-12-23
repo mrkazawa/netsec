@@ -1,0 +1,3123 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Lesson plan, 16-week plan and assignments of Network Security (ISB02503402), Information Systems, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/netsec/learn/week-10/">
+      
+      
+      
+      
+        <link rel="prev" href="../../practice/week-09/">
+      
+      
+        <link rel="next" href="../../exercises/week-10/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Week 10 · Attacks on web applications - Network Security · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/plate.css">
+    
+      <link rel="stylesheet" href="../../assets/learn.css">
+    
+      <link rel="stylesheet" href="../../assets/range/range.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Network Security · ISB" class="md-header__button md-logo" aria-label="Network Security · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Security · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week 10 · Attacks on web applications
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Security · ISB" class="md-nav__button md-logo" aria-label="Network Security · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
+
+    </a>
+    Network Security · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Learn
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Learn
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-01/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 1 · What are we protecting? CIA, AAA and defence in depth
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 1 · What are we protecting? CIA, AAA and defence in depth
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · What is on my machine?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-02/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 2 · How attackers think, and where the law draws the line
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 2 · How attackers think, and where the law draws the line
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Find the traces
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-03/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 3 · Five phases of an attack, seen by the defender
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 3 · Five phases of an attack, seen by the defender
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Close what you do not need
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 4 · AFL-1 assessment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-05/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 5 · Malware and vulnerabilities: what is dangerous for us?
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 5 · Malware and vulnerabilities: what is dangerous for us?
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Update and rate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-06/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 6 · Passwords, accounts, and checking what AI tells you
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 6 · Passwords, accounts, and checking what AI tells you
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Accounts and passwords
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-07/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 7 · Social engineering: attacks on people
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 7 · Social engineering: attacks on people
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Three messages for Wulan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 8 · AFL-2 assessment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-09/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 9 · Attacks on the network: sniffing, spoofing, denial of service
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 9 · Attacks on the network: sniffing, spoofing, denial of service
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Read an office capture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="././" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 10 · Attacks on web applications
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 10 · Attacks on web applications
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · One evening in the log
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-11/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 11 · Wi-Fi, phones and smart devices
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 11 · Wi-Fi, phones and smart devices
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Check the devices of Kos Pintar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 12 · AFL-3 assessment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-13/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 13 · Divide and harden: segmentation, access and the cloud
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_14" id="__nav_2_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 13 · Divide and harden: segmentation, access and the cloud
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Three zones
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_15" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-14/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 14 · Allow, block and encrypt; how a security test is agreed
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_15" id="__nav_2_15_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_15">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 14 · Allow, block and encrypt; how a security test is agreed
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Repair the rule order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_16" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../week-15/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 15 · Detect and respond
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_16" id="__nav_2_16_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_16">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 15 · Detect and respond
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · See it in the log
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 16 · ALP: an incident you have not seen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mock exam
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  All exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  All practice tasks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The EHE book
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Course
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Course
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lesson plan (RPS)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../weeks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  16-week plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ehe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  EHE v2 map
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Case cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lab and ethics rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tasks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assignments
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Assignments
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-1 · Security Baseline Brief
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-2 · Threat and Risk Analysis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-3 · Attack Evidence Investigation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ALP · Secure the Network and Handle an Incident
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OBE and quality
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  OBE and quality
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OBE alignment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../attainment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Attainment and improvement
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Module description
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../accreditation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accreditation evidence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#one-order-four-stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One order, four stops
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attacks-on-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Attacks on the server
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#owasp-top-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OWASP Top 10
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#injection-when-a-name-becomes-a-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Injection: when a name becomes a command
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-a-web-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read a web log
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Protection
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#words-for-the-exam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Words for the exam
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check yourself
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practise-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Practise it
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#take-it-to-afl-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Take it to AFL-3
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="week-10-attacks-on-web-applications">Week 10 · Attacks on web applications<a class="headerlink" href="#week-10-attacks-on-web-applications" title="Permanent link">&para;</a></h1>
+<p><span class="lbl sub" data-head="Sub-CPMK 3" data-tip="Students are able to analyse attacks on networks, web applications, wireless, mobile and IoT devices in a small-business case from traffic and log evidence, identifying the technique, entry point, impact and risk correctly. Assessed in AFL-3, 25% of the final grade.">Sub-CPMK 3</span> <a href="../../tasks/afl-3/"><span class="lbl task" data-head="AFL-3 · Attack Evidence Investigation" data-tip="Week 12, 25% of the final grade.">AFL-3</span></a> <span class="lbl ref" data-head="EHE module 8" data-tip="Web Application Attacks and Countermeasures. 12% of the EHE exam.">EHE 8</span></p>
+<p><strong>After this you can:</strong> recognise web attacks in a server log and place them in the OWASP Top 10.</p>
+<p class="lead">A web shop is open all night, to everyone. Its log remembers who came and what they asked for.</p>
+
+<p class="place">The Batik Laras web shop</p>
+
+<figure class="scene wide"><div class="sheet"><svg class="plate " viewBox="-48 -32 212 155" role="img" aria-label="The Batik Laras web shop: browser, web server, application and database on one path"><path class="f1 e" d="M0.0,0.0L154.2,89.0L116.0,111.0L-38.1,22.0Z"/><path class="f2 e" d="M-38.1,22.0L116.0,111.0L116.0,112.6L-38.1,23.6Z"/><path class="f3 e" d="M154.2,89.0L116.0,111.0L116.0,112.6L154.2,90.6Z"/><path class="cb" d="M19.1,32.0L38.1,43.0"/><path class="cb" d="M46.8,48.0L67.5,60.0"/><path class="cb" d="M86.6,71.0L103.9,81.0"/><path class="b2" d="M36.7,39.8L38.1,43.0L32.6,42.2Z"/><path class="b2" d="M66.2,56.8L67.5,60.0L62.0,59.2Z"/><path class="b2" d="M102.5,77.8L103.9,81.0L98.4,80.2Z"/><path class="g1 e" d="M-6.9,-16.0L22.5,1.0L20.8,2.0L-8.7,-15.0Z"/><path class="g2 e" d="M-8.7,-15.0L20.8,2.0L20.8,30.0L-8.7,13.0Z"/><path class="g3 e" d="M22.5,1.0L20.8,2.0L20.8,30.0L22.5,29.0Z"/><path class="paper s" d="M-7.4,12.3L19.6,27.9L19.6,7.3L-7.4,-8.3Z"/><path class="n2 s" d="M-7.4,-9.1L19.6,6.5L19.6,2.9L-7.4,-12.7Z"/><path class="paper s" d="M-2.6,-7.1L18.2,4.9L18.2,2.9L-2.6,-9.1Z"/><path class="y1 s" d="M-5.7,7.1L1.2,11.1L1.2,-0.5L-5.7,-4.5Z"/><path class="v1 s" d="M2.6,11.9L9.5,15.9L9.5,4.3L2.6,0.3Z"/><path class="b1 s" d="M10.9,16.7L17.8,20.7L17.8,9.1L10.9,5.1Z"/><path class="ln2" d="M-5.0,5.5L-2.3,4.9L0.5,8.7"/><path class="ln2" d="M-5.0,2.1L-2.3,1.5L0.5,5.3"/><path class="ln2" d="M-5.0,-1.3L-2.3,-1.9L0.5,1.9"/><path class="t" d="M-5.7,9.1L0.3,12.6"/><path class="ln2" d="M3.3,10.3L6.1,9.7L8.8,13.5"/><path class="ln2" d="M3.3,6.9L6.1,6.3L8.8,10.1"/><path class="ln2" d="M3.3,3.5L6.1,2.9L8.8,6.7"/><path class="t" d="M2.6,13.9L8.7,17.4"/><path class="ln2" d="M11.6,15.1L14.4,14.5L17.1,18.3"/><path class="ln2" d="M11.6,11.7L14.4,11.1L17.1,14.9"/><path class="ln2" d="M11.6,8.3L14.4,7.7L17.1,11.5"/><path class="t" d="M10.9,18.7L17.0,22.2"/><path class="t" d="M-5.7,10.9L-1.5,13.3"/><path class="t" d="M2.6,15.7L6.8,18.1"/><path class="t" d="M10.9,20.5L15.2,22.9"/><g transform="translate(-15.6 25.0)"><ellipse class="sh" cx="1.6" cy="0.8" rx="7.6" ry="3.6"/><path class="q2 e" d="M-5.6,-0.6C-5.8,-9.0 -5.4,-15.0 -3.6,-18.4Q0,-20.6 3.6,-18.4C5.4,-15.0 5.8,-9.0 5.6,-0.6Q0,3.4 -5.6,-0.6Z"/><path class="q3" d="M1.7,1.2C2.6,-7.0 2.3,-14.0 1.0,-19.0Q2.6,-19.0 3.4,-18.2C5.0,-15.0 5.4,-9.0 5.2,-0.7Q3.8,0.8 1.7,1.2Z"/><path class="hl" d="M-3.3,-13.6Q-4.4,-9.0 -2.2,-7.2L1.6,-8.6"/><path class="hr e" d="M-4.9,-17.0C-6.0,-25.0 -4.0,-29.0 0,-29.0C4.4,-29.0 6.0,-25.0 4.8,-16.6Z"/><ellipse class="k1 e" cx="-0.8" cy="-22.6" rx="3.3" ry="3.7"/><path class="hr" d="M-4.1,-24.0Q-1.0,-28.0 2.5,-24.6L3.0,-28.0L-3.0,-28.0Z"/></g><path class="y1 e" d="M28.6,32.5L32.0,34.5L28.6,36.5L25.1,34.5Z"/><path class="y2 e" d="M25.1,34.5L28.6,36.5L28.6,39.5L25.1,37.5Z"/><path class="y3 e" d="M32.0,34.5L28.6,36.5L28.6,39.5L32.0,37.5Z"/><path class="b1 e" d="M45.9,11.5L52.8,15.5L45.9,19.5L39.0,15.5Z"/><path class="b2 e" d="M39.0,15.5L45.9,19.5L45.9,47.5L39.0,43.5Z"/><path class="b3 e" d="M52.8,15.5L45.9,19.5L45.9,47.5L52.8,43.5Z"/><path class="b2 s" d="M39.7,42.6L45.2,45.8L45.2,41.3L39.7,38.1Z"/><path class="b2 s" d="M39.7,37.4L45.2,40.6L45.2,36.1L39.7,32.9Z"/><path class="b2 s" d="M39.7,32.2L45.2,35.4L45.2,30.9L39.7,27.7Z"/><path class="b2 s" d="M39.7,27.0L45.2,30.2L45.2,25.7L39.7,22.5Z"/><path class="b2 s" d="M39.7,21.8L45.2,25.0L45.2,20.5L39.7,17.3Z"/><path class="ok" d="M40.2,40.9L40.9,41.3L40.9,40.7L40.2,40.3Z"/><path class="t" d="M41.6,41.4L44.5,43.1"/><path class="ok" d="M40.2,35.7L40.9,36.1L40.9,35.5L40.2,35.1Z"/><path class="t" d="M41.6,36.2L44.5,37.9"/><path class="ok" d="M40.2,30.5L40.9,30.9L40.9,30.3L40.2,29.9Z"/><path class="t" d="M41.6,31.0L44.5,32.7"/><path class="ok" d="M40.2,25.3L40.9,25.7L40.9,25.1L40.2,24.7Z"/><path class="t" d="M41.6,25.8L44.5,27.5"/><path class="ok" d="M40.2,20.1L40.9,20.5L40.9,19.9L40.2,19.5Z"/><path class="t" d="M41.6,20.6L44.5,22.3"/><path class="r1 e" d="M58.0,49.5L61.5,51.5L58.0,53.5L54.6,51.5Z"/><path class="r2 e" d="M54.6,51.5L58.0,53.5L58.0,56.5L54.6,54.5Z"/><path class="r3 e" d="M61.5,51.5L58.0,53.5L58.0,56.5L61.5,54.5Z"/><path class="n1 e" d="M77.1,39.5L94.4,49.5L80.5,57.5L63.2,47.5Z"/><path class="n2 e" d="M63.2,47.5L80.5,57.5L80.5,73.5L63.2,63.5Z"/><path class="n3 e" d="M94.4,49.5L80.5,57.5L80.5,73.5L94.4,65.5Z"/><path class="ink s" d="M65.8,61.0L77.9,68.0L77.9,60.0L65.8,53.0Z"/><path class="tw" d="M67.2,55.4L75.0,59.9"/><path class="tw" d="M67.2,57.0L72.7,60.1"/><path class="tw" d="M67.2,58.6L73.8,62.4"/><path class="tw" d="M67.2,60.2L71.5,62.7"/><path class="w2 e" d="M71.9,46.5V48.5A6.9,4.0 0 0 0 85.7,48.5V46.5Z"/><path class="w3" d="M81.2,50.1V52.2A6.9,4.0 0 0 0 85.7,48.5V46.5Z"/><path class="ol" d="M71.9,46.5V48.5A6.9,4.0 0 0 0 85.7,48.5V46.5"/><ellipse class="w1 e" cx="78.8" cy="46.5" rx="6.9" ry="4.0"/><path class="w2 e" d="M74.9,43.5V46.5A3.9,2.3 0 0 0 82.7,46.5V43.5Z"/><path class="w3" d="M80.2,45.5V48.6A3.9,2.3 0 0 0 82.7,46.5V43.5Z"/><path class="ol" d="M74.9,43.5V46.5A3.9,2.3 0 0 0 82.7,46.5V43.5"/><ellipse class="w1 e" cx="78.8" cy="43.5" rx="3.9" ry="2.3"/><path class="y2 e" d="M102.9,79.5V85.5A12.2,7.1 0 0 0 127.4,85.5V79.5Z"/><path class="y3" d="M119.5,85.9V92.1A12.2,7.1 0 0 0 127.4,85.5V79.5Z"/><path class="ol" d="M102.9,79.5V85.5A12.2,7.1 0 0 0 127.4,85.5V79.5"/><ellipse class="y1 e" cx="115.2" cy="79.5" rx="12.2" ry="7.1"/><path class="y2 e" d="M102.9,73.0V79.0A12.2,7.1 0 0 0 127.4,79.0V73.0Z"/><path class="y3" d="M119.5,79.4V85.6A12.2,7.1 0 0 0 127.4,79.0V73.0Z"/><path class="ol" d="M102.9,73.0V79.0A12.2,7.1 0 0 0 127.4,79.0V73.0"/><ellipse class="y1 e" cx="115.2" cy="73.0" rx="12.2" ry="7.1"/><path class="y2 e" d="M102.9,66.5V72.5A12.2,7.1 0 0 0 127.4,72.5V66.5Z"/><path class="y3" d="M119.5,72.9V79.1A12.2,7.1 0 0 0 127.4,72.5V66.5Z"/><path class="ol" d="M102.9,66.5V72.5A12.2,7.1 0 0 0 127.4,72.5V66.5"/><ellipse class="y1 e" cx="115.2" cy="66.5" rx="12.2" ry="7.1"/><path class="y2 e" d="M102.9,60.0V66.0A12.2,7.1 0 0 0 127.4,66.0V60.0Z"/><path class="y3" d="M119.5,66.4V72.6A12.2,7.1 0 0 0 127.4,66.0V60.0Z"/><path class="ol" d="M102.9,60.0V66.0A12.2,7.1 0 0 0 127.4,66.0V60.0"/><ellipse class="y1 e" cx="115.2" cy="60.0" rx="12.2" ry="7.1"/><path class="v3 e" d="M80.5,66.5L85.7,67.6L90.9,72.5L90.9,78.5L89.1,81.3L85.7,81.5L82.4,77.4L80.5,72.5Z"/><path class="v3 s" d="M85.7,67.6L90.9,72.5L89.7,73.2L84.5,68.3Z"/><path class="v3 s" d="M90.9,72.5L90.9,78.5L89.7,79.2L89.7,73.2Z"/><path class="v3 s" d="M90.9,78.5L89.1,81.3L87.8,82.0L89.7,79.2Z"/><path class="v3 s" d="M89.1,81.3L85.7,81.5L84.5,82.2L87.8,82.0Z"/><path class="v1 e" d="M79.3,67.2L84.5,68.3L89.7,73.2L89.7,79.2L87.8,82.0L84.5,82.2L81.2,78.1L79.3,73.2Z"/><path class="tick" d="M82.0,73.8L83.9,77.1L87.2,74.4"/><g class="mk" data-n="1" transform="translate(6.9 -16.0)"><circle r="4.6"/><text y="1.75">1</text></g><g class="mk" data-n="2" transform="translate(45.9 6.5)"><circle r="4.6"/><text y="1.75">2</text></g><g class="mk" data-n="3" transform="translate(78.8 33.5)"><circle r="4.6"/><text y="1.75">3</text></g><g class="mk" data-n="4" transform="translate(115.2 48.5)"><circle r="4.6"/><text y="1.75">4</text></g><g class="mk" data-n="5" transform="translate(50.2 59.0)"><circle r="4.6"/><text y="1.75">5</text></g></svg></div><ol class="keys"><li data-n="1"><span class="n">1</span><span><b>The browser</b> Belongs to the visitor. Never trust what it sends.</span></li><li data-n="2"><span class="n">2</span><span><b>The web server</b> Receives every request and writes it in the log.</span></li><li data-n="3"><span class="n">3</span><span><b>The application</b> Turns a request into a question for the database.</span></li><li data-n="4"><span class="n">4</span><span><b>The database</b> Products, customers, orders. The real target.</span></li><li data-n="5"><span class="n">5</span><span><b>A strange request</b> Looks like a search, but wants something else.</span></li></ol></figure>
+
+<h2 id="one-order-four-stops">One order, four stops<a class="headerlink" href="#one-order-four-stops" title="Permanent link">&para;</a></h2>
+<p>Browser → web server → application → database, and back. Every arrow is a place to check. The rule for all of them: <strong>what comes from outside is not trusted until it is checked.</strong></p>
+<div class="more"><span class="more-t">More in the EHE book</span><ul><li><a href="../../book/#p=525" target="ehe-book"><span class="pg">p. 525</span>How Web Servers Work?</a></li><li><a href="../../book/#p=553" target="ehe-book"><span class="pg">p. 553</span>How Web Application Works?</a></li><li><a href="../../book/#p=554" target="ehe-book"><span class="pg">p. 554</span>Web Application Architecture</a></li></ul></div>
+
+<h2 id="attacks-on-the-server">Attacks on the server<a class="headerlink" href="#attacks-on-the-server" title="Permanent link">&para;</a></h2>
+<p>The server is the building, the application is the shop inside. Common problems with the building:</p>
+<ul>
+<li><strong>Misconfiguration:</strong> default pages, test files, too much information in error messages.</li>
+<li><strong>Password guessing</strong> on the administration page or on SSH.</li>
+<li><strong>Defacement:</strong> someone changes the look or content of the site.</li>
+<li><strong>DNS hijacking:</strong> visitors are sent to another server.</li>
+</ul>
+<p><strong>What helps:</strong> updates, fewer services, separate accounts, and administration not open to the whole internet.</p>
+<div class="more"><span class="more-t">More in the EHE book</span><ul><li><a href="../../book/#p=534" target="ehe-book"><span class="pg">p. 534</span>Why are Web Servers Vulnerable to Compromise?</a></li><li><a href="../../book/#p=536" target="ehe-book"><span class="pg">p. 536</span>DNS Server Hijacking</a></li><li><a href="../../book/#p=537" target="ehe-book"><span class="pg">p. 537</span>Website Defacement</a></li><li><a href="../../book/#p=539" target="ehe-book"><span class="pg">p. 539</span>Web Server Misconfiguration</a></li><li><a href="../../book/#p=541" target="ehe-book"><span class="pg">p. 541</span>Web Server Password Cracking</a></li><li><a href="../../book/#p=547" target="ehe-book"><span class="pg">p. 547</span>Web Server Attack Countermeasures</a></li></ul></div>
+
+<h2 id="owasp-top-10">OWASP Top 10<a class="headerlink" href="#owasp-top-10" title="Permanent link">&para;</a></h2>
+<p><strong>OWASP</strong> lists the ten most important web application risks. EHE v2 uses the 2021 list, and so do we.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Risk</th>
+<th>In plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>Broken access control</td>
+<td>You can open what is not yours</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Cryptographic failures</td>
+<td>Secrets are not protected well</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Injection</td>
+<td>Input is treated as a command</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Insecure design</td>
+<td>The idea itself is unsafe</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Security misconfiguration</td>
+<td>Wrong or default settings</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Vulnerable and outdated components</td>
+<td>Old plugins and libraries</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Identification and authentication failures</td>
+<td>Weak login</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Software and data integrity failures</td>
+<td>Updates or data are trusted blindly</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Security logging and monitoring failures</td>
+<td>Nobody sees it happen</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Server-side request forgery</td>
+<td>The server is tricked into visiting an address</td>
+</tr>
+</tbody>
+</table>
+<p>OWASP has since published a <a href="https://owasp.org/Top10/">2025 edition</a>, with some risks new, merged or moved. For the exam, learn the 2021 list.</p>
+<div class="w w-sort" data-w="{&quot;t&quot;: &quot;sort&quot;, &quot;q&quot;: &quot;Batik Laras: which risk is this?&quot;, &quot;bins&quot;: [&quot;A01 Access control&quot;, &quot;A05 Misconfiguration&quot;, &quot;A06 Outdated components&quot;, &quot;A07 Authentication&quot;], &quot;items&quot;: [[&quot;Change the order number in the address and you see another customer&#x27;s order.&quot;, 0, &quot;Logged in, but not allowed to see this.&quot;], [&quot;The gallery plugin was last updated in 2021.&quot;, 2, &quot;Known holes, known to everyone.&quot;], [&quot;The error page shows the full path and database version.&quot;, 1, &quot;A setting for developers that was left on.&quot;], [&quot;The login page allows unlimited attempts.&quot;, 3, &quot;Guessing costs nothing.&quot;]]}"><noscript>This part needs JavaScript.</noscript></div>
+
+<div class="more"><span class="more-t">More in the EHE book</span><ul><li><a href="../../book/#p=563" target="ehe-book"><span class="pg">p. 563</span>OWASP Top 10 Application Security Risks – 2021</a></li><li><a href="../../book/#p=566" target="ehe-book"><span class="pg">p. 566</span>A02:2021 – Cryptographic Failure</a></li><li><a href="../../book/#p=569" target="ehe-book"><span class="pg">p. 569</span>A03:2021 – Injection</a></li><li><a href="../../book/#p=570" target="ehe-book"><span class="pg">p. 570</span>A04:2021 – Insecure Design</a></li><li><a href="../../book/#p=572" target="ehe-book"><span class="pg">p. 572</span>A05:2021 – Security Misconfiguration</a></li><li><a href="../../book/#p=576" target="ehe-book"><span class="pg">p. 576</span>A06:2021 – Vulnerable and Outdated Components</a></li><li><a href="../../book/#p=578" target="ehe-book"><span class="pg">p. 578</span>A07:2021 – Identification and Authentication Failures</a></li><li><a href="../../book/#p=580" target="ehe-book"><span class="pg">p. 580</span>A08:2021 – Software and Data Integrity Failures</a></li><li><a href="../../book/#p=581" target="ehe-book"><span class="pg">p. 581</span>A09:2021 – Security Login and Monitoring Failures</a></li><li><a href="../../book/#p=582" target="ehe-book"><span class="pg">p. 582</span>A10:2021 – Server-Side Request Forgery</a></li></ul></div>
+
+<h2 id="injection-when-a-name-becomes-a-command">Injection: when a name becomes a command<a class="headerlink" href="#injection-when-a-name-becomes-a-command" title="Permanent link">&para;</a></h2>
+<p>The application builds a sentence for the database and puts the visitor's text in it. If the text can end the sentence early, the rest may be read as a command. That is <strong>SQL injection</strong>. In <strong>cross-site scripting (XSS)</strong> the text is a script, and it runs in the browser of another visitor.</p>
+<p>You can see the weakness with a completely innocent name.</p>
+<div class="w w-query" data-w="{&quot;t&quot;: &quot;query&quot;}"><noscript>This part needs JavaScript.</noscript></div>
+
+<p>EHE describes three types. <strong>In-band</strong> (error-based, UNION): the answer appears on the page. <strong>Blind</strong> (Boolean-based, time-based): no data appears, only a difference or a delay. <strong>Out-of-band:</strong> the answer leaves through another channel. The protection is the same for all three.</p>
+<div class="more"><span class="more-t">More in the EHE book</span><ul><li><a href="../../book/#p=570" target="ehe-book"><span class="pg">p. 570</span>A04:2021 – Insecure Design</a></li><li><a href="../../book/#p=600" target="ehe-book"><span class="pg">p. 600</span>What is SQL Injection?</a></li><li><a href="../../book/#p=604" target="ehe-book"><span class="pg">p. 604</span>In-Band SQL Injection</a></li><li><a href="../../book/#p=608" target="ehe-book"><span class="pg">p. 608</span>Blind/Inferential SQL Injection</a></li><li><a href="../../book/#p=612" target="ehe-book"><span class="pg">p. 612</span>Out-of-Band SQL Injection</a></li><li><a href="../../book/#p=617" target="ehe-book"><span class="pg">p. 617</span>SQL Injection Attack Countermeasures</a></li></ul></div>
+
+<h2 id="read-a-web-log">Read a web log<a class="headerlink" href="#read-a-web-log" title="Permanent link">&para;</a></h2>
+<p>One line per request: address, time, what was asked, answer code, size. Codes worth knowing: <strong>200</strong> fine, <strong>401</strong> not logged in, <strong>403</strong> forbidden, <strong>404</strong> not found, <strong>500</strong> the application broke.</p>
+<div class="w w-spot" data-w="{&quot;t&quot;: &quot;spot&quot;, &quot;kind&quot;: &quot;log&quot;, &quot;q&quot;: &quot;Mark the four lines that belong to the attack.&quot;, &quot;rows&quot;: [[&quot;36.80.1.4     21:02:11  GET  /product/12            200   8,120&quot;, 0, &quot;A customer looks at a product.&quot;], [&quot;203.0.113.9   21:14:02  GET  /old-backup.zip        404     310&quot;, 1, &quot;Nobody links to this. Someone is guessing file names.&quot;], [&quot;203.0.113.9   21:14:03  GET  /admin                 403     298&quot;, 1, &quot;Same address, one second later. It is looking for doors.&quot;], [&quot;36.80.1.4     21:15:40  POST /cart                  200     540&quot;, 0, &quot;The customer buys something.&quot;], [&quot;203.0.113.9   21:16:30  GET  /search?q=kain%27      500   1,904&quot;, 1, &quot;%27 is a quote mark. The answer 500 says the application broke on it.&quot;], [&quot;66.249.66.1   21:17:00  GET  /robots.txt            200     120&quot;, 0, &quot;A search engine introduces itself this way.&quot;], [&quot;203.0.113.9   21:19:55  GET  /search?q=...          200 482,300&quot;, 1, &quot;A search result is normally about 8,000 bytes. This one is sixty times bigger.&quot;]]}"><noscript>This part needs JavaScript.</noscript></div>
+
+<p>The last line is the serious one. Size tells you that something left the building.</p>
+<div class="more"><span class="more-t">More in the EHE book</span><ul><li><a href="../../book/#p=581" target="ehe-book"><span class="pg">p. 581</span>A09:2021 – Security Login and Monitoring Failures</a></li><li><a href="../../book/#p=619" target="ehe-book"><span class="pg">p. 619</span>SQL Injection Detection Tools</a></li></ul></div>
+
+<h2 id="protection">Protection<a class="headerlink" href="#protection" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Check for every request whether this user may open this record. Deny by default.</li>
+<li>Check input on the server, and use <strong>parameterized queries</strong>.</li>
+<li>Update plugins and remove the ones you do not use.</li>
+<li>Give the application a database account with few rights.</li>
+<li>MFA for administrators, a limit on attempts, HTTPS everywhere.</li>
+<li>A web application firewall in front, and a log that someone reads.</li>
+</ul>
+<div class="more"><span class="more-t">More in the EHE book</span><ul><li><a href="../../book/#p=546" target="ehe-book"><span class="pg">p. 546</span>Web Server Attack Countermeasures</a></li><li><a href="../../book/#p=588" target="ehe-book"><span class="pg">p. 588</span>Web Application Attack Countermeasures</a></li><li><a href="../../book/#p=617" target="ehe-book"><span class="pg">p. 617</span>SQL Injection Attack Countermeasures</a></li></ul></div>
+
+<h2 id="words-for-the-exam">Words for the exam<a class="headerlink" href="#words-for-the-exam" title="Permanent link">&para;</a></h2>
+<p>More names from the book. Hide the meanings and test yourself.</p>
+<div class="words"><div class="bar"></div><ul><li><b>Cross-site scripting (XSS)</b><span class="m">Untrusted input becomes a script that runs in another visitor&#x27;s browser.</span><a href="../../book/#p=570" target="ehe-book">p. 570</a></li><li><b>Error-based and UNION SQL injection</b><span class="m">In-band types: read data from error messages, or join a second query&#x27;s results.</span><a href="../../book/#p=605" target="ehe-book">p. 605</a></li><li><b>Boolean-based and time-based blind SQL injection</b><span class="m">Attacker learns from true/false page differences, or from how long answers take.</span><a href="../../book/#p=609" target="ehe-book">p. 609</a></li><li><b>Parameter tampering</b><span class="m">Changing values in URLs, hidden fields or cookies, for example a price.</span><a href="../../book/#p=573" target="ehe-book">p. 573</a></li><li><b>Command injection</b><span class="m">Input is executed as a command on the server&#x27;s operating system.</span><a href="../../book/#p=569" target="ehe-book">p. 569</a></li><li><b>Document root and server root</b><span class="m">Document root: public website files. Server root: configuration, logs and programs.</span><a href="../../book/#p=526" target="ehe-book">p. 526</a></li><li><b>Three web application layers</b><span class="m">Client (presentation), business logic (web server and application), and database.</span><a href="../../book/#p=555" target="ehe-book">p. 555</a></li><li><b>SOAP and REST</b><span class="m">SOAP: strict protocol with XML. REST: simple, stateless style, usually with JSON.</span><a href="../../book/#p=561" target="ehe-book">p. 561</a></li><li><b>WSDL and UDDI</b><span class="m">WSDL describes what a web service offers. UDDI is the directory listing services.</span><a href="../../book/#p=559" target="ehe-book">p. 559</a></li><li><b>SSH brute-force attack</b><span class="m">Trying many logins on SSH (port 22) to get remote access.</span><a href="../../book/#p=541" target="ehe-book">p. 541</a></li><li><b>sqlmap</b><span class="m">Open-source tool that automatically finds and exploits SQL injection flaws.</span><a href="../../book/#p=613" target="ehe-book">p. 613</a></li><li><b>Burp Suite</b><span class="m">Web testing platform: proxy, scanner, Intruder, Repeater and Sequencer.</span><a href="../../book/#p=584" target="ehe-book">p. 584</a></li><li><b>OWASP ZAP</b><span class="m">Open-source proxy and scanner that finds web flaws such as SQL injection.</span><a href="../../book/#p=619" target="ehe-book">p. 619</a></li><li><b>THC Hydra</b><span class="m">Fast tool that guesses logins for many protocols, such as SSH and FTP.</span><a href="../../book/#p=544" target="ehe-book">p. 544</a></li></ul></div>
+
+<h2 id="check-yourself">Check yourself<a class="headerlink" href="#check-yourself" title="Permanent link">&para;</a></h2>
+<p>Practice only: no grade, and nothing is stored. The questions are written from the EHE book, in the style of the exam.</p>
+<div class="w w-practice" data-w="{&quot;t&quot;: &quot;practice&quot;, &quot;n&quot;: 10, &quot;base&quot;: &quot;../../book/&quot;, &quot;bank&quot;: [[&quot;Which part of a web server holds the HTML pages and images that visitors may open in their browser?&quot;, [&quot;Document root&quot;, &quot;Server root&quot;, &quot;Logs directory&quot;, &quot;Configuration directory&quot;], &quot;The document root stores the public files. The server root holds configuration, logs and programs for internal use.&quot;, 526, 8], [&quot;Customers type the correct address of Batik Laras but arrive at a fake shop. The records on a DNS server were changed. Which attack is this?&quot;, [&quot;DNS server hijacking&quot;, &quot;Website defacement&quot;, &quot;Cross-site scripting&quot;, &quot;Server-side request forgery&quot;], &quot;The attacker changed the name-to-address mapping, so visitors go to another server. In defacement the real site itself is changed.&quot;, 536, 8], [&quot;The website of Kopi Senja shows detailed error messages, and sample scripts from the installation are still online. What is this problem called?&quot;, [&quot;Web server misconfiguration&quot;, &quot;Server-side request forgery&quot;, &quot;A cryptographic failure&quot;, &quot;Website defacement&quot;], &quot;Verbose error messages and leftover sample files are typical signs of a web server that was not configured securely.&quot;, 539, 8], [&quot;An attacker guesses web server passwords from a word list, but also mixes in numbers and symbols. Which password attack is this?&quot;, [&quot;Hybrid attack&quot;, &quot;Dictionary attack&quot;, &quot;Brute-force attack&quot;, &quot;Simple guessing&quot;], &quot;A hybrid attack combines a dictionary attack and a brute-force attack. A pure dictionary attack uses only the prepared list.&quot;, 543, 8], [&quot;Bengkel Maju Jaya is setting up its first web server. Where should this server run, according to good practice?&quot;, [&quot;On its own dedicated machine&quot;, &quot;On the company&#x27;s domain controller&quot;, &quot;On the administrator&#x27;s daily laptop&quot;, &quot;On the same machine as the database&quot;], &quot;The book advises a dedicated web server, with the database on another server and never on a domain controller.&quot;, 547, 8], [&quot;A customer opens a dynamic product page in a web shop. Which part runs the scripts that create the page content?&quot;, [&quot;The web application server&quot;, &quot;The customer&#x27;s web browser&quot;, &quot;The DNS server&quot;, &quot;The web proxy&quot;], &quot;The web server passes dynamic requests to the application server, which runs the scripts and asks the database for data.&quot;, 553, 8], [&quot;Which web service protocol structures its messages in XML, follows strict standards, and is common in banking?&quot;, [&quot;SOAP&quot;, &quot;REST&quot;, &quot;UDDI&quot;, &quot;JSON&quot;], &quot;SOAP relies on XML and strict rules. REST is a lighter style that mostly uses JSON.&quot;, 561, 8], [&quot;A teacher at Cerdas Les logs in with a normal account, types the address of the administrator page, and it opens. Which OWASP 2021 risk is this?&quot;, [&quot;Broken access control&quot;, &quot;Identification and authentication failures&quot;, &quot;Software and data integrity failures&quot;, &quot;Vulnerable and outdated components&quot;], &quot;The login worked correctly, but the application did not check what this user is allowed to open.&quot;, 565, 8], [&quot;Klinik Sehat Bersama sends patient data from its web form over plain HTTP. Which OWASP 2021 risk fits best?&quot;, [&quot;Cryptographic failures&quot;, &quot;Insecure design&quot;, &quot;Injection&quot;, &quot;Broken access control&quot;], &quot;Sensitive data travels in clear text, without encryption in transit. That is a cryptographic failure.&quot;, 566, 8], [&quot;A visitor hides a script in a product review. The script runs in the browser of everyone who reads the review. What is this attack?&quot;, [&quot;Cross-site scripting&quot;, &quot;SQL injection&quot;, &quot;Command injection&quot;, &quot;LDAP injection&quot;], &quot;In XSS the script runs in the victim&#x27;s browser. SQL injection targets the database, command injection the server&#x27;s operating system.&quot;, 570, 8], [&quot;The web shop installs plugin updates automatically and never checks where they come from or if they were changed. Which OWASP 2021 risk is this?&quot;, [&quot;Software and data integrity failures&quot;, &quot;Security logging and monitoring failures&quot;, &quot;Identification and authentication failures&quot;, &quot;Vulnerable and outdated components&quot;], &quot;Updates are trusted without an integrity check. The components are not outdated here, they are unverified.&quot;, 580, 8], [&quot;A website fetches a picture from any address that a user enters. An attacker enters an internal address, and the server opens it. Which attack is this?&quot;, [&quot;Server-side request forgery&quot;, &quot;DNS server hijacking&quot;, &quot;Cross-site scripting&quot;, &quot;SQL injection&quot;], &quot;The attacker makes the server itself send a request, often to internal systems behind the firewall.&quot;, 582, 8], [&quot;Which Burp Suite tool tests how random the session tokens of a website are?&quot;, [&quot;Sequencer&quot;, &quot;Repeater&quot;, &quot;Intruder&quot;, &quot;Spider&quot;], &quot;Sequencer checks the randomness of tokens. Repeater changes and resends single requests, and Intruder runs customized attacks.&quot;, 585, 8], [&quot;A user enters a correct username with a wrong password. What should the login page of Batik Laras answer?&quot;, [&quot;Invalid username and/or password&quot;, &quot;The password for this username is wrong&quot;, &quot;This username exists, please try again&quot;, &quot;Your password is one character too short&quot;], &quot;The answer should not show which part is wrong. Otherwise an attacker learns which usernames exist.&quot;, 593, 8], [&quot;What makes a web application vulnerable to SQL injection?&quot;, [&quot;User input is not checked before it reaches a query&quot;, &quot;The database server runs on a separate machine&quot;, &quot;The web server answers too many requests at once&quot;, &quot;The website uses an expired security certificate&quot;], &quot;The flaw is in the application, which passes unchecked input into an SQL statement. It is not a flaw of the database.&quot;, 600, 8], [&quot;After an injection, the normal product list also shows rows from a different table of the database. Which type of SQL injection is this?&quot;, [&quot;UNION-based&quot;, &quot;Boolean-based blind&quot;, &quot;Time-based blind&quot;, &quot;Out-of-band&quot;], &quot;UNION joins the result of a second query to the original result. In blind types, no data appears on the page.&quot;, 606, 8], [&quot;A web page shows no errors and no data. The attacker only measures how long each answer takes. Which type of SQL injection is this?&quot;, [&quot;Time-based blind&quot;, &quot;Boolean-based blind&quot;, &quot;Error-based&quot;, &quot;UNION-based&quot;], &quot;The delay tells the attacker yes or no. Boolean-based blind injection looks at differences in the page content instead.&quot;, 611, 8], [&quot;What is sqlmap mainly used for?&quot;, [&quot;Automating the search for SQL injection flaws&quot;, &quot;Guessing the passwords of SSH and FTP servers&quot;, &quot;Making daily backups of a database server&quot;, &quot;Blocking harmful requests before they reach a website&quot;], &quot;sqlmap automates detecting and exploiting SQL injection. Password guessing on many protocols is the job of THC Hydra.&quot;, 613, 8], [&quot;The web shop connects to its database with a full administrator account. Which change limits the damage of an SQL injection?&quot;, [&quot;Use an account with only the rights it needs&quot;, &quot;Give the administrator account a longer name&quot;, &quot;Show full database errors to all visitors&quot;, &quot;Move the search box to another page&quot;], &quot;Least privilege: with few rights, an injected query can do much less.&quot;, 618, 8], [&quot;A tester needs an open-source tool that works as a proxy between browser and website and scans for SQL injection and XSS. Which tool fits?&quot;, [&quot;OWASP ZAP&quot;, &quot;THC Hydra&quot;, &quot;Aircrack-ng&quot;, &quot;RainbowCrack&quot;], &quot;ZAP is an intercepting proxy with automated and manual scanning. The other tools crack passwords or Wi-Fi keys.&quot;, 619, 8], [&quot;A customer changes the number in the address bar and sees another person&#x27;s order. Which risk?&quot;, [&quot;Broken access control&quot;, &quot;Injection&quot;, &quot;Cryptographic failures&quot;], &quot;The application did not ask: is this order yours?&quot;, 0, 0], [&quot;Best protection against SQL injection?&quot;, [&quot;Parameterized queries&quot;, &quot;A longer password&quot;, &quot;Hiding the search box&quot;], &quot;Text stays text and can never become a command.&quot;, 0, 0], [&quot;200 requests with code 404 from one address in a minute. What does it suggest?&quot;, [&quot;Someone is guessing file names&quot;, &quot;A happy customer&quot;, &quot;The server is off&quot;], &quot;It could also be a broken link, so look at which names were asked.&quot;, 0, 0]]}"><noscript>This part needs JavaScript.</noscript></div>
+
+<h2 id="practise-it">Practise it<a class="headerlink" href="#practise-it" title="Permanent link">&para;</a></h2>
+<p><strong>In the browser</strong> · 13 short exercises, for example <em>SQL injection in a small shop</em> and <em>Cross-site scripting</em>. <a href="../../exercises/week-10/">Open the exercises</a></p>
+<p><strong>On your own practice computer</strong> · One evening in the log, 60 minutes. Find one visitor among many, and build a timeline from a web server log. <a href="../../practice/week-10/">Start the practice</a></p>
+<h2 id="take-it-to-afl-3">Take it to AFL-3<a class="headerlink" href="#take-it-to-afl-3" title="Permanent link">&para;</a></h2>
+<p>Extend your timeline with the web log. For each step, write the line number, the OWASP risk and how sure you are. <a href="../../tasks/afl-3/">Open the assignment</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../practice/week-09/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Practice · Read an office capture">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Practice · Read an office capture
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../exercises/week-10/" class="md-footer__link md-footer__link--next" aria-label="Next: Exercises">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Exercises
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Network Security ISB02503402 · Information Systems, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/vendor/cvss40.js"></script>
+      
+        <script src="../../assets/learn.js"></script>
+      
+        <script src="../../assets/reader.js"></script>
+      
+        <script src="../../assets/tips.js"></script>
+      
+    
+  </body>
+</html>
