@@ -1,0 +1,3382 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Lesson plan, 16-week plan and assignments of Network Security (ISB02503402), Information Systems, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/netsec/tasks/alp/">
+      
+      
+      
+      
+        <link rel="prev" href="../afl-3/">
+      
+      
+        <link rel="next" href="../../ai/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>ALP · Secure the Network and Handle an Incident - Network Security · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/plate.css">
+    
+      <link rel="stylesheet" href="../../assets/learn.css">
+    
+      <link rel="stylesheet" href="../../assets/range/range.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Network Security · ISB" class="md-header__button md-logo" aria-label="Network Security · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Security · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ALP · Secure the Network and Handle an Incident
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Security · ISB" class="md-nav__button md-logo" aria-label="Network Security · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
+
+    </a>
+    Network Security · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Learn
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Learn
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-01/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 1 · What are we protecting? CIA, AAA and defence in depth
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 1 · What are we protecting? CIA, AAA and defence in depth
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · What is on my machine?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-02/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 2 · How attackers think, and where the law draws the line
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 2 · How attackers think, and where the law draws the line
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Find the traces
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-03/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 3 · Five phases of an attack, seen by the defender
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 3 · Five phases of an attack, seen by the defender
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Close what you do not need
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/week-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 4 · AFL-1 assessment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-05/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 5 · Malware and vulnerabilities: what is dangerous for us?
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 5 · Malware and vulnerabilities: what is dangerous for us?
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Update and rate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-06/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 6 · Passwords, accounts, and checking what AI tells you
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 6 · Passwords, accounts, and checking what AI tells you
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Accounts and passwords
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-07/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 7 · Social engineering: attacks on people
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 7 · Social engineering: attacks on people
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Three messages for Wulan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/week-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 8 · AFL-2 assessment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-09/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 9 · Attacks on the network: sniffing, spoofing, denial of service
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 9 · Attacks on the network: sniffing, spoofing, denial of service
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Read an office capture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-10/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 10 · Attacks on web applications
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 10 · Attacks on web applications
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · One evening in the log
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-11/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 11 · Wi-Fi, phones and smart devices
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 11 · Wi-Fi, phones and smart devices
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Check the devices of Kos Pintar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/week-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 12 · AFL-3 assessment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-13/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 13 · Divide and harden: segmentation, access and the cloud
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_14" id="__nav_2_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 13 · Divide and harden: segmentation, access and the cloud
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Three zones
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_15" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-14/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 14 · Allow, block and encrypt; how a security test is agreed
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_15" id="__nav_2_15_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_15">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 14 · Allow, block and encrypt; how a security test is agreed
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · Repair the rule order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_16" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/week-15/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 15 · Detect and respond
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_16" id="__nav_2_16_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_16">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Week 15 · Detect and respond
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/week-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/week-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Practice · See it in the log
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/week-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Week 16 · ALP: an incident you have not seen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mock exam
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  All exercises
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  All practice tasks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The EHE book
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Course
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Course
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lesson plan (RPS)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../weeks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  16-week plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ehe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  EHE v2 map
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Case cards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lab and ethics rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assignments
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Assignments
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-1 · Security Baseline Brief
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-2 · Threat and Risk Analysis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AFL-3 · Attack Evidence Investigation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ALP · Secure the Network and Handle an Incident
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ALP · Secure the Network and Handle an Incident
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#situation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Situation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outcome-you-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Outcome you show
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-hand-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you hand in
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI criteria
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubric" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rubric
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-these-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why these criteria
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Activities
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-before-you-submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check before you submit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OBE and quality
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  OBE and quality
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OBE alignment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../attainment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Attainment and improvement
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Module description
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../accreditation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accreditation evidence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#situation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Situation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outcome-you-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Outcome you show
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-hand-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you hand in
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI criteria
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubric" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rubric
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-these-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why these criteria
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Activities
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-before-you-submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check before you submit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="alp-secure-the-network-and-handle-an-incident">ALP · Secure the Network and Handle an Incident<a class="headerlink" href="#alp-secure-the-network-and-handle-an-incident" title="Permanent link">&para;</a></h1>
+<p><span class="lbl task alp" data-head="ALP · Secure the Network and Handle an Incident" data-tip="Week 16, 25% of the final grade.">ALP</span> <span class="lbl sub" data-head="Sub-CPMK 4" data-tip="Students are able to apply network security techniques (segmentation, firewall rules, encryption, hardening, logging and detection) to a small-business lab network, verify that each one works, and justify the priority decision on a new incident. Assessed in ALP, 25% of the final grade.">Sub-CPMK 4</span> <span class="lbl bloom b3" data-head="C3 · Apply" data-tip="Use a method in a new situation.">C3 Apply</span> <span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span> <span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span> <span class="lbl ind c2" data-head="CPL-2.1 · Initiative and participation intensity" data-tip="Measures CPL-2, Initiative and Adaptability. Counts for 12.5% of the final grade.">CPL-2.1</span> <span class="lbl ai a1" data-head="AI level 1 · No AI" data-tip="The work is done without any AI help.">AI level 1</span></p>
+<p><strong>Weeks 13–16 · individual · 25% of the final grade · assessed in week 16</strong></p>
+<h2 id="situation">Situation<a class="headerlink" href="#situation" title="Permanent link">&para;</a></h2>
+<p>The owner accepts your findings and says: "Then fix it." In weeks 13 to 15 you secure a lab copy of the case network, step by step. In week 16 you meet an incident you have not seen before. You have one session to contain it, prove that your fix works, and tell the owner what to do next.</p>
+<p><strong>Your work answers:</strong></p>
+<ul>
+<li>Which controls reduce the most important risks from AFL-2 and AFL-3?</li>
+<li>How do you prove that a control works and that the business can still operate?</li>
+<li>What is happening now, and what do you do first?</li>
+<li>What do you advise the owner, and what does it cost them?</li>
+</ul>
+<h2 id="outcome-you-show">Outcome you show<a class="headerlink" href="#outcome-you-show" title="Permanent link">&para;</a></h2>
+<p>Students are able to apply network security techniques (segmentation, firewall rules, encryption, hardening, logging and detection) to a small-business lab network, verify that each one works, and justify the priority decision on a new incident.</p>
+<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Weeks 13 to 15, in class: secure the lab network and keep the change log. The change log is part of ALP.</li>
+<li>Week 16, first 15 minutes: read the incident card and check the lab network.</li>
+<li>Next 75 minutes: contain the incident, repair the network and test.</li>
+<li>Next 40 minutes: write the decision memo by hand or on the lab computer.</li>
+<li>Last 20 minutes: show one test to the lecturer and answer one question.</li>
+</ol>
+<h2 id="what-you-hand-in">What you hand in<a class="headerlink" href="#what-you-hand-in" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Change log with before-and-after tests, made in class in weeks 13 to 15</li>
+<li>Repaired lab network in week 16</li>
+<li>Decision memo, 1 page, written in class in week 16</li>
+</ul>
+<div class="tw" style="--c1:100.0%;--c2:1%;--ws2:nowrap;">
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Change log, entries 1 to 5 (weeks 13 to 15)</td>
+<td>in class</td>
+</tr>
+<tr>
+<td>Decision memo: what happened, first action and reason, proof, advice to the owner</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="ai-criteria">AI criteria<a class="headerlink" href="#ai-criteria" title="Permanent link">&para;</a></h2>
+<p><span class="lbl ai a1" data-head="AI level 1 · No AI" data-tip="The work is done without any AI help.">AI level 1</span> <strong>No AI.</strong> The work is done without any AI help.</p>
+<p>ALP shows what you can do yourself when a system fails. In a real incident, time is short and the network may be offline. All ALP evidence is made in class, so this level can be observed.</p>
+<div class="tw" style="--c1:1%;--ws1:nowrap;--c2:100.0%;">
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Rule for ALP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You may use AI for</td>
+<td>• Nothing AI-based during the work. You may use your own change log, your own notes and the product documentation.</td>
+</tr>
+<tr>
+<td>Not allowed</td>
+<td>• Chatbots, AI search answers, and AI features in editors or browsers<br>• AI-made configuration or memo text<br>• Notes that contain prepared AI answers</td>
+</tr>
+<tr>
+<td>Evidence you give</td>
+<td>A signed "No AI used" statement on the memo</td>
+</tr>
+<tr>
+<td>How it is checked</td>
+<td>Work is done in class on lab computers; one question on the spot</td>
+</tr>
+<tr>
+<td>If the rule is broken</td>
+<td>Your session stops. You take the assessment again with a new incident, as a resubmission with a maximum score of 70.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This is a condition for grading, not a rubric score: it is met or not met. General rules are on the <a href="../../ai/">AI use</a> page.</p>
+<h2 id="rubric">Rubric<a class="headerlink" href="#rubric" title="Permanent link">&para;</a></h2>
+<p>Mastery is band <span class="lbl band B">B</span>, a score of 70 or more.</p>
+<div class="tw wide" style="--c1:10.9%;--c2:16.5%;--c3:21.5%;--c4:28.4%;--c5:22.7%;">
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th><span class="lbl band D">D</span> 45–54.99</th>
+<th><span class="lbl band C">C</span> 55–69.99</th>
+<th><span class="lbl band B">B</span> 70–84.99</th>
+<th><span class="lbl band A">A</span> 85–100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span><br><strong>Security decision</strong><br>40%</td>
+<td>The chosen action does not address the incident, or makes it worse.</td>
+<td>The action reduces the problem, but the order or the reason is weak, or business operation is not considered.</td>
+<td>The right control is applied first and stops the incident, the business can keep operating, and the memo gives the reason.</td>
+<td>As B, and the memo weighs at least one alternative on cost, ethics or long-term upkeep.</td>
+</tr>
+<tr>
+<td><span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span><br><strong>Proof that it works</strong><br>30%</td>
+<td>Changes are not recorded, or no test is shown.</td>
+<td>Changes are recorded, but some tests are missing or do not prove the claim.</td>
+<td>Every change has a purpose, the setting, a before-and-after test and a correct result, including a test that normal work still functions.</td>
+<td>As B, and each change has a way to undo it and a log entry or alert that will show future attempts.</td>
+</tr>
+<tr>
+<td><span class="lbl ind c2" data-head="CPL-2.1 · Initiative and participation intensity" data-tip="Measures CPL-2, Initiative and Adaptability. Counts for 12.5% of the final grade.">CPL-2.1</span><br><strong>Adapting to a new situation</strong><br>30%</td>
+<td>Work stops at the first problem, or only follows step-by-step help.</td>
+<td>The student continues after a problem, but only with the lecturer's direction.</td>
+<td>When something fails, the student finds the cause, changes the approach and records what changed, without being told the solution.</td>
+<td>As B, and the student notices and handles a related weakness that was not mentioned in the task.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="why-these-criteria">Why these criteria<a class="headerlink" href="#why-these-criteria" title="Permanent link">&para;</a></h2>
+<div class="tw" style="--c1:18.5%;--c2:52.3%;--c3:29.3%;">
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Why it measures the CPL</th>
+<th>Where the evidence is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span> Security decision</td>
+<td>CPL-6 asks for sound decisions based on knowledge, ethics and sustainability. Here the student chooses, acts and gives reasons, under realistic limits.</td>
+<td>State of the lab network at the end of week 16; decision memo</td>
+</tr>
+<tr>
+<td><span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span> Proof that it works</td>
+<td>CPL-6 decisions need complete and accurate information. A control without a test is only an assumption.</td>
+<td>Change log of weeks 13 to 15; tests in week 16</td>
+</tr>
+<tr>
+<td><span class="lbl ind c2" data-head="CPL-2.1 · Initiative and participation intensity" data-tip="Measures CPL-2, Initiative and Adaptability. Counts for 12.5% of the final grade.">CPL-2.1</span> Adapting to a new situation</td>
+<td>CPL-2 asks for initiative and adapting to change. An unseen incident shows how a student adapts, because no prepared answer exists.</td>
+<td>Problem notes in the change log; observation sheet in week 16</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="activities">Activities<a class="headerlink" href="#activities" title="Permanent link">&para;</a></h2>
+<p>These class activities prepare you for the assignment. Their results go into it.</p>
+<figure class="viz-fig"><svg class="viz" viewBox="0 0 1000 488" role="img" aria-label="Which activity prepares you for which criterion." xmlns="http://www.w3.org/2000/svg"><path class="lk c6" d="M232.0,4.0 C460.0,4.0 460.0,31.0 688.0,31.0 L688.0,61.0 C460.0,61.0 460.0,34.0 232.0,34.0 Z" data-tip="Divide the network → Security decision: You choose which segments the business needs and why."/><path class="lk c6" d="M232.0,34.0 C460.0,34.0 460.0,199.0 688.0,199.0 L688.0,229.0 C460.0,229.0 460.0,64.0 232.0,64.0 Z" data-tip="Divide the network → Proof that it works: You record a before-and-after test for each change."/><path class="lk c6" d="M232.0,82.0 C460.0,82.0 460.0,61.0 688.0,61.0 L688.0,91.0 C460.0,91.0 460.0,112.0 232.0,112.0 Z" data-tip="Who protects the cloud? → Security decision: You practise choosing one first action and giving the reason."/><path class="lk c6" d="M232.0,160.0 C460.0,160.0 460.0,229.0 688.0,229.0 L688.0,259.0 C460.0,259.0 460.0,190.0 232.0,190.0 Z" data-tip="Write the rules → Proof that it works: You prove that wanted traffic passes and unwanted traffic is blocked."/><path class="lk c2" d="M232.0,190.0 C460.0,190.0 460.0,367.0 688.0,367.0 L688.0,397.0 C460.0,397.0 460.0,220.0 232.0,220.0 Z" data-tip="Write the rules → Adapting to a new situation: A wrong rule order is a common problem that you must find and solve yourself."/><path class="lk c6" d="M232.0,130.0 C460.0,130.0 460.0,91.0 688.0,91.0 L688.0,121.0 C460.0,121.0 460.0,160.0 232.0,160.0 Z" data-tip="Write the rules → Security decision: You decide what the business must be able to do."/><path class="lk c6" d="M232.0,238.0 C460.0,238.0 460.0,259.0 688.0,259.0 L688.0,289.0 C460.0,289.0 460.0,268.0 232.0,268.0 Z" data-tip="Scope of a test → Proof that it works: You practise writing a finding that another person can check."/><path class="lk c2" d="M232.0,346.0 C460.0,346.0 460.0,397.0 688.0,397.0 L688.0,427.0 C460.0,427.0 460.0,376.0 232.0,376.0 Z" data-tip="See and respond → Adapting to a new situation: You react to an event you did not prepare for."/><path class="lk c6" d="M232.0,286.0 C460.0,286.0 460.0,121.0 688.0,121.0 L688.0,151.0 C460.0,151.0 460.0,316.0 232.0,316.0 Z" data-tip="See and respond → Security decision: You choose the first action under time limits."/><path class="lk c6" d="M232.0,316.0 C460.0,316.0 460.0,289.0 688.0,289.0 L688.0,319.0 C460.0,319.0 460.0,346.0 232.0,346.0 Z" data-tip="See and respond → Proof that it works: The log entry proves that detection works."/><path class="lk c6" d="M232.0,394.0 C460.0,394.0 460.0,151.0 688.0,151.0 L688.0,181.0 C460.0,181.0 460.0,424.0 232.0,424.0 Z" data-tip="Check-in 4 → Security decision: You rehearse the decision and the memo."/><path class="lk c6" d="M232.0,424.0 C460.0,424.0 460.0,319.0 688.0,319.0 L688.0,349.0 C460.0,349.0 460.0,454.0 232.0,454.0 Z" data-tip="Check-in 4 → Proof that it works: Feedback shows which tests are missing."/><path class="lk c2" d="M232.0,454.0 C460.0,454.0 460.0,427.0 688.0,427.0 L688.0,457.0 C460.0,457.0 460.0,484.0 232.0,484.0 Z" data-tip="Check-in 4 → Adapting to a new situation: You adapt your approach after feedback."/><rect class="nd neut" x="220.0" y="4.0" width="12" height="60.0" rx="3" data-head="Divide the network" data-tip="Separate guests, staff and servers, and remove what is not needed."/><text class="tl" x="212.0" y="32.0" text-anchor="end" data-head="Divide the network" data-tip="Separate guests, staff and servers, and remove what is not needed.">Divide the network</text><text class="ts" x="212.0" y="46.0" text-anchor="end" data-head="Divide the network" data-tip="Separate guests, staff and servers, and remove what is not needed.">Week 13 · Lab practice</text><rect class="nd neut" x="220.0" y="82.0" width="12" height="30.0" rx="3" data-head="Who protects the cloud?" data-tip="Apply shared responsibility to the cloud services of the case."/><text class="tl" x="212.0" y="95.0" text-anchor="end" data-head="Who protects the cloud?" data-tip="Apply shared responsibility to the cloud services of the case.">Who protects the cloud?</text><text class="ts" x="212.0" y="109.0" text-anchor="end" data-head="Who protects the cloud?" data-tip="Apply shared responsibility to the cloud services of the case.">Week 13 · Class activity</text><rect class="nd neut" x="220.0" y="130.0" width="12" height="90.0" rx="3" data-head="Write the rules" data-tip="Control traffic and protect data in transit."/><text class="tl" x="212.0" y="173.0" text-anchor="end" data-head="Write the rules" data-tip="Control traffic and protect data in transit.">Write the rules</text><text class="ts" x="212.0" y="187.0" text-anchor="end" data-head="Write the rules" data-tip="Control traffic and protect data in transit.">Week 14 · Lab practice</text><rect class="nd neut" x="220.0" y="238.0" width="12" height="30.0" rx="3" data-head="Scope of a test" data-tip="Know how a professional penetration test is agreed and reported."/><text class="tl" x="212.0" y="251.0" text-anchor="end" data-head="Scope of a test" data-tip="Know how a professional penetration test is agreed and reported.">Scope of a test</text><text class="ts" x="212.0" y="265.0" text-anchor="end" data-head="Scope of a test" data-tip="Know how a professional penetration test is agreed and reported.">Week 14 · Class activity</text><rect class="nd neut" x="220.0" y="286.0" width="12" height="90.0" rx="3" data-head="See and respond" data-tip="Detect a blocked attempt and follow the incident steps."/><text class="tl" x="212.0" y="329.0" text-anchor="end" data-head="See and respond" data-tip="Detect a blocked attempt and follow the incident steps.">See and respond</text><text class="ts" x="212.0" y="343.0" text-anchor="end" data-head="See and respond" data-tip="Detect a blocked attempt and follow the incident steps.">Week 15 · Lab practice</text><rect class="nd neut" x="220.0" y="394.0" width="12" height="90.0" rx="3" data-head="Check-in 4" data-tip="Rehearse the final session with feedback."/><text class="tl" x="212.0" y="437.0" text-anchor="end" data-head="Check-in 4" data-tip="Rehearse the final session with feedback.">Check-in 4</text><text class="ts" x="212.0" y="451.0" text-anchor="end" data-head="Check-in 4" data-tip="Rehearse the final session with feedback.">Week 15 · Check-in</text><rect class="nd c6" x="688.0" y="31.0" width="12" height="150.0" rx="3" data-head="Security decision" data-tip="Accuracy of the chosen controls and of the priority in the incident"/><text class="tl" x="708.0" y="104.0" text-anchor="start" data-head="Security decision" data-tip="Accuracy of the chosen controls and of the priority in the incident">Security decision</text><text class="ts" x="708.0" y="118.0" text-anchor="start" data-head="Security decision" data-tip="Accuracy of the chosen controls and of the priority in the incident">CPL-6.3 Decision accuracy · 40%</text><rect class="nd c6" x="688.0" y="199.0" width="12" height="150.0" rx="3" data-head="Proof that it works" data-tip="Completeness and accuracy of configuration records and tests"/><text class="tl" x="708.0" y="272.0" text-anchor="start" data-head="Proof that it works" data-tip="Completeness and accuracy of configuration records and tests">Proof that it works</text><text class="ts" x="708.0" y="286.0" text-anchor="start" data-head="Proof that it works" data-tip="Completeness and accuracy of configuration records and tests">CPL-6.1 Information accuracy · 30%</text><rect class="nd c2" x="688.0" y="367.0" width="12" height="90.0" rx="3" data-head="Adapting to a new situation" data-tip="Initiative and adaptation during practice and in the unseen incident"/><text class="tl" x="708.0" y="410.0" text-anchor="start" data-head="Adapting to a new situation" data-tip="Initiative and adaptation during practice and in the unseen incident">Adapting to a new situation</text><text class="ts" x="708.0" y="424.0" text-anchor="start" data-head="Adapting to a new situation" data-tip="Initiative and adaptation during practice and in the unseen incident">CPL-2.1 Initiative · 30%</text></svg><figcaption>Which activity prepares you for which criterion.</figcaption></figure>
+
+<details class="note">
+<summary>Week 13 · Divide the network</summary>
+<p><span class="lbl kind">Lab practice</span> Separate guests, staff and servers, and remove what is not needed.</p>
+<ol>
+<li>Record the starting state: who can reach what?</li>
+<li>Create separate network segments for guests, staff and servers.</li>
+<li>Switch off unused services and change default settings.</li>
+<li>Test again and record the difference.</li>
+</ol>
+<p><strong>Evidence:</strong> Change log entries 1 and 2 with tests</p>
+<p><strong>Why it helps:</strong></p>
+<ul>
+<li><span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span> Security decision: You choose which segments the business needs and why.</li>
+<li><span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span> Proof that it works: You record a before-and-after test for each change.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Week 13 · Who protects the cloud?</summary>
+<p><span class="lbl kind">Class activity</span> Apply shared responsibility to the cloud services of the case.</p>
+<ol>
+<li>List the cloud services of your case.</li>
+<li>Mark what the provider protects and what the business must protect.</li>
+<li>Choose one setting the business should change first.</li>
+</ol>
+<p><strong>Evidence:</strong> Responsibility table with one decision</p>
+<p><strong>Why it helps:</strong></p>
+<ul>
+<li><span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span> Security decision: You practise choosing one first action and giving the reason.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Week 14 · Write the rules</summary>
+<p><span class="lbl kind">Lab practice</span> Control traffic and protect data in transit.</p>
+<ol>
+<li>Write in plain words what must be allowed. Everything else is blocked.</li>
+<li>Turn the sentences into firewall rules in the right order.</li>
+<li>Protect administration and the link between sites with encryption.</li>
+<li>Test one allowed and one blocked connection per rule.</li>
+</ol>
+<p><strong>Evidence:</strong> Change log entries 3 and 4 with tests</p>
+<p><strong>Why it helps:</strong></p>
+<ul>
+<li><span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span> Proof that it works: You prove that wanted traffic passes and unwanted traffic is blocked.</li>
+<li><span class="lbl ind c2" data-head="CPL-2.1 · Initiative and participation intensity" data-tip="Measures CPL-2, Initiative and Adaptability. Counts for 12.5% of the final grade.">CPL-2.1</span> Adapting to a new situation: A wrong rule order is a common problem that you must find and solve yourself.</li>
+<li><span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span> Security decision: You decide what the business must be able to do.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Week 14 · Scope of a test</summary>
+<p><span class="lbl kind">Class activity</span> Know how a professional penetration test is agreed and reported.</p>
+<ol>
+<li>Read a short sample scope with three mistakes.</li>
+<li>Correct the scope, time, permission and contact person.</li>
+<li>Write one finding in report form: evidence, risk, advice.</li>
+</ol>
+<p><strong>Evidence:</strong> Corrected scope and one finding</p>
+<p><strong>Why it helps:</strong></p>
+<ul>
+<li><span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span> Proof that it works: You practise writing a finding that another person can check.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Week 15 · See and respond</summary>
+<p><span class="lbl kind">Lab practice</span> Detect a blocked attempt and follow the incident steps.</p>
+<ol>
+<li>Switch on logging for the important rules.</li>
+<li>The lecturer creates harmless test traffic. Find it in the log.</li>
+<li>Follow the steps: confirm, contain, remove, recover, learn.</li>
+<li>Explain the first action and what you would tell the owner.</li>
+</ol>
+<p><strong>Evidence:</strong> Change log entry 5; incident note</p>
+<p><strong>Why it helps:</strong></p>
+<ul>
+<li><span class="lbl ind c2" data-head="CPL-2.1 · Initiative and participation intensity" data-tip="Measures CPL-2, Initiative and Adaptability. Counts for 12.5% of the final grade.">CPL-2.1</span> Adapting to a new situation: You react to an event you did not prepare for.</li>
+<li><span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span> Security decision: You choose the first action under time limits.</li>
+<li><span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span> Proof that it works: The log entry proves that detection works.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Week 15 · Check-in 4</summary>
+<p><span class="lbl kind">Check-in</span> Rehearse the final session with feedback.</p>
+<ol>
+<li>Handle a small practice incident in 30 minutes.</li>
+<li>Mark your own work with the ALP rubric.</li>
+<li>Receive feedback from the lecturer.</li>
+<li>Write what you will do differently in week 16.</li>
+</ol>
+<p><strong>Evidence:</strong> Practice memo, self-assessment and feedback log</p>
+<p><strong>Why it helps:</strong></p>
+<ul>
+<li><span class="lbl ind c6" data-head="CPL-6.3 · Accuracy of decision" data-tip="Measures CPL-6, Decision Making. Counts for 10% of the final grade.">CPL-6.3</span> Security decision: You rehearse the decision and the memo.</li>
+<li><span class="lbl ind c6" data-head="CPL-6.1 · Completeness and accuracy of information" data-tip="Measures CPL-6, Decision Making. Counts for 17.5% of the final grade.">CPL-6.1</span> Proof that it works: Feedback shows which tests are missing.</li>
+<li><span class="lbl ind c2" data-head="CPL-2.1 · Initiative and participation intensity" data-tip="Measures CPL-2, Initiative and Adaptability. Counts for 12.5% of the final grade.">CPL-2.1</span> Adapting to a new situation: You adapt your approach after feedback.</li>
+</ul>
+</details>
+<h2 id="check-before-you-submit">Check before you submit<a class="headerlink" href="#check-before-you-submit" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every change has a before-and-after test.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Normal work still functions.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> My memo gives a reason for the first action.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> I signed the No AI statement.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../afl-3/" class="md-footer__link md-footer__link--prev" aria-label="Previous: AFL-3 · Attack Evidence Investigation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                AFL-3 · Attack Evidence Investigation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../ai/" class="md-footer__link md-footer__link--next" aria-label="Next: AI use">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                AI use
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Network Security ISB02503402 · Information Systems, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/vendor/cvss40.js"></script>
+      
+        <script src="../../assets/learn.js"></script>
+      
+        <script src="../../assets/reader.js"></script>
+      
+        <script src="../../assets/tips.js"></script>
+      
+    
+  </body>
+</html>
