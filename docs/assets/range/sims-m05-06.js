@@ -11,7 +11,7 @@
     const id = el.dataset.id;
     EHE.header(el, "", "Password strength lab", "Type a password (it never leaves your browser and is not stored) and see how long each attack type would need.");
     const obj = EHE.objectives(el, [
-      { id: "book", t: "Test three of the book's example passwords (buttons below)" },
+      { id: "book", t: "Test three of the example passwords (buttons below)" },
       { id: "dict", t: "Discover that a 'complex-looking' password can still fall to a dictionary/hybrid attack" },
       { id: "strong", t: "Create a password that survives an offline GPU attack for 1,000+ years and has no dictionary pattern" },
     ], () => EHE.complete(id, 80, "Password strength lab"));
@@ -20,7 +20,7 @@
     const bars = h("div");
     const notes = h("div", { class: "rg-panel", style: { marginTop: ".6rem" } });
     const tested = new Set();
-    const examples = ["meet123", "POTHMYDE", "ap1@52", "bob@&ba", "3December!962", "qwer0987", "Hardtocrackveryeasily", "L8r_L8rNot2day", "TffcievwMi16wiwdm5g"];
+    const examples = ["sate123", "WNGKPURI", "ks7@41", "rini@&an", "7Maret!2019", "asdf4567", "sendalbirunyangkutdigenting", "c_u_Tmrw@9ish", "SpMbPks7uk2dbo"];
     const RATES = [
       ["Online, with lockout (≈10 guesses/s)", 10],
       ["Online, no rate limit (≈1,000/s)", 1e3],
@@ -79,7 +79,7 @@
       if (!a.dictionary && offline > 31557600 * 1000 && !obj.has("strong")) { obj.hit("strong"); EHE.flagReveal(el, "secret-length-beats-complexity"); }
     }
     inp.oninput = upd;
-    el.append(inp, h("div", { class: "rg-hints" }, h("small", { text: "Book examples: " }), examples.map((x) => h("button", { text: x, onclick: () => { inp.value = x; upd(); } }))),
+    el.append(inp, h("div", { class: "rg-hints" }, h("small", { text: "Examples: " }), examples.map((x) => h("button", { text: x, onclick: () => { inp.value = x; upd(); } }))),
       h("div", { style: { marginTop: ".6rem" } }, facts), bars, notes, obj.el);
     upd();
   });

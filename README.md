@@ -21,7 +21,7 @@ The Markdown pages in `docs/` are generated and not committed. Edit the sources 
 | `labs/make_files.py`, `labs/network/` | The invented practice files, and the shop network of weeks 13 to 15. Packed into one zip at every build |
 | `labs/test.py` | Types every command on an Ubuntu 24.04 machine and compares the output. Run it after changing a task |
 | `book/scenes.py`, `book/iso.py` | The drawings, and the small kit that draws them |
-| `book/toc.json` | Heading of each EHE page that a chapter links to |
+| `book/toc.json` | Our own label for each EHE page that a chapter links to |
 | `docs/assets/learn.js`, `reader.js` | Exercises, and the reader that opens the student's own EHE PDF |
 | `docs/assets/tips.js` | The explanation box of the labels and diagrams. Its texts come from `tools/gen_site.py` |
 | `tools/gen_site.py` | Builds the pages |

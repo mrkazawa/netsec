@@ -1,254 +1,254 @@
 {
 "19": [
-"Confidentiality, Integrity, and Availability (CIA Triad)",
+"Confidentiality, integrity, availability",
 1
 ],
 "20": [
-"Confidentiality, Integrity, and Availability (CIA Triad)",
+"Confidentiality, integrity, availability",
 1
 ],
 "21": [
-"Security, Functionality, and Usability Triangle",
+"Safe, useful, easy: the balance",
 1
 ],
 "22": [
-"Authentication, Authorization, and Accounting (AAA)",
+"Who you are, what you may do, what you did",
 1
 ],
 "23": [
-"Authentication, Authorization, and Accounting (AAA)",
+"Who you are, what you may do, what you did",
 1
 ],
 "26": [
-"Network Security Solutions",
+"Firewall, IDS, VPN and other tools",
 1
 ],
 "27": [
-"Network Security Solutions",
+"Firewall, IDS, VPN and other tools",
 1
 ],
 "28": [
-"Network Security Solutions",
+"Firewall, IDS, VPN and other tools",
 1
 ],
 "29": [
-"Defense in Depth",
+"Layers of defence",
 1
 ],
 "30": [
-"Defense in Depth",
+"Layers of defence",
 1
 ],
 "31": [
-"Zero Trust Architecture",
+"Zero trust",
 1
 ],
 "32": [
-"Zero Trust Architecture",
+"Zero trust",
 1
 ],
 "35": [
-"Motives, Goals, and Objectives of Information Security Attacks",
+"Why attackers attack",
 1
 ],
 "37": [
-"What is a Threat?",
+"Threat, explained",
 1
 ],
 "38": [
-"Threat Sources",
+"Where threats come from",
 1
 ],
 "41": [
-"Classification of Attacks",
+"Five kinds of attack",
 1
 ],
 "47": [
-"What is Vulnerability?",
+"Weakness, explained",
 1
 ],
 "49": [
-"Vulnerability Classification",
+"Kinds of weakness",
 1
 ],
 "54": [
-"Cryptographic Algorithm",
+"Ciphers, an overview",
 1
 ],
 "55": [
-"Symmetric-key Algorithm",
+"One shared key",
 1
 ],
 "57": [
-"Asymmetric-key Algorithm",
+"Public and private keys",
 1
 ],
 "59": [
-"Hash Function",
+"Hashing",
 1
 ],
 "63": [
-"How Digital Signature Works?",
+"Digital signatures",
 1
 ],
 "64": [
-"How Digital Signature Works?",
+"Digital signatures",
 1
 ],
 "65": [
-"Information Security Laws, Regulations and Standards",
+"Laws and standards, an overview",
 1
 ],
 "66": [
-"Payment Card Industry Data Security Standard (PCI DSS)",
+"Card payments, PCI DSS",
 1
 ],
 "68": [
-"ISO/IEC 27001:2022",
+"The ISO 27001 standard",
 1
 ],
 "69": [
-"Health Insurance Portability and Accountability Act (HIPAA)",
+"US health data, HIPAA",
 1
 ],
 "72": [
-"Sarbanes-Oxley Act (SOX)",
+"US company accounts, SOX",
 1
 ],
 "75": [
-"Digital Millennium Copyright Act (DMCA)",
+"US copyright law, DMCA",
 1
 ],
 "77": [
-"Federal Information Security Management Act (FISMA)",
+"US government systems, FISMA",
 1
 ],
 "79": [
-"General Data Protection Regulation (GDPR)",
+"European privacy law, GDPR",
 1
 ],
 "85": [
-"Cyber Laws Across Different Countries",
+"Computer crime laws per country",
 1
 ],
 "94": [
-"Who is a Hacker?",
+"The word hacker",
 2
 ],
 "95": [
-"Types of Hackers/Threat Actors",
+"Who the attackers are",
 2
 ],
 "96": [
-"Types of Hackers/Threat Actors",
+"Who the attackers are",
 2
 ],
 "97": [
-"Types of Hackers/Threat Actors",
+"Who the attackers are",
 2
 ],
 "99": [
-"What is Ethical Hacking?",
+"Hacking with permission",
 2
 ],
 "102": [
-"Scope and Limitations of Ethical Hacking",
+"What a test can and cannot do",
 2
 ],
 "103": [
-"Scope and Limitations of Ethical Hacking",
+"What a test can and cannot do",
 2
 ],
 "106": [
-"AI-Driven Ethical Hacking",
+"AI as a helper for testers",
 2
 ],
 "110": [
-"Reconnaissance",
+"Phase 1: looking around",
 2
 ],
 "112": [
-"Vulnerability Scanning",
+"Phase 2: looking for weaknesses",
 2
 ],
 "113": [
-"Gaining Access",
+"Phase 3: getting in",
 2
 ],
 "114": [
-"Maintaining Access",
+"Phase 4: staying in",
 2
 ],
 "115": [
-"Clearing Tracks",
+"Phase 5: hiding the traces",
 2
 ],
 "117": [
-"Tactics, Techniques, and Procedures (TTPs)",
+"How attackers work, TTP",
 2
 ],
 "118": [
-"Tactics, Techniques, and Procedures (TTPs)",
+"How attackers work, TTP",
 2
 ],
 "122": [
-"Indicators of Compromises (IoCs)",
+"Traces of a break-in, IoC",
 2
 ],
 "123": [
-"Categories of IoCs",
+"Kinds of trace",
 2
 ],
 "124": [
-"Categories of IoCs",
+"Kinds of trace",
 2
 ],
 "126": [
-"What is Cyber Kill Chain Framework?",
+"The kill chain, introduction",
 2
 ],
 "127": [
-"7 Stages of Cyber Kill Chain",
+"The kill chain, stage by stage",
 2
 ],
 "134": [
-"MITRE ATT&CK Matrix",
+"The ATT&CK table",
 2
 ],
 "135": [
-"MITRE ATT&CK Matrix",
+"The ATT&CK table",
 2
 ],
 "139": [
-"MITRE ATT&CK Framework vs. Cyber Kill Chain Framework",
+"ATT&CK next to the kill chain",
 2
 ],
 "145": [
-"What is Malware?",
+"Malware, introduction",
 3
 ],
 "146": [
-"Different Ways for Malware to Enter a System",
+"How malware gets in",
 3
 ],
 "150": [
-"Common Techniques Attackers Use to Distribute Malware on the Web",
+"Malware from websites",
 3
 ],
 "158": [
-"What is a Trojan?",
+"Trojans",
 3
 ],
 "160": [
-"Indicators of Trojan Attack",
+"Signs of a Trojan",
 3
 ],
 "173": [
-"What is a Virus?",
+"Viruses",
 3
 ],
 "176": [
-"Indicators of Virus Attack",
+"Signs of a virus",
 3
 ],
 "189": [
@@ -256,11 +256,11 @@
 3
 ],
 "194": [
-"Computer Worms",
+"Worms",
 3
 ],
 "196": [
-"How is a Worm different from a Virus?",
+"Worm or virus?",
 3
 ],
 "205": [
@@ -268,723 +268,723 @@
 3
 ],
 "208": [
-"Keylogger",
+"Keyloggers",
 3
 ],
 "210": [
-"Botnets",
+"Armies of infected devices",
 3
 ],
 "213": [
-"Wiper Malware",
+"Wipers",
 3
 ],
 "214": [
-"Fileless Malware",
+"Malware without a file",
 3
 ],
 "217": [
-"Trojan Countermeasures",
+"Stopping Trojans",
 3
 ],
 "225": [
-"Wiper Malware Countermeasures",
+"Stopping wipers",
 3
 ],
 "226": [
-"Fileless Malware Countermeasures",
+"Stopping fileless malware",
 3
 ],
 "236": [
-"Reconnaissance Types",
+"Passive or active",
 4
 ],
 "237": [
-"Reconnaissance Technique: Footprinting",
+"Reading public sources",
 4
 ],
 "239": [
-"Reconnaissance Technique: Scanning",
+"Scanning hosts and ports",
 4
 ],
 "242": [
-"Reconnaissance Technique: Enumeration",
+"Asking services for names",
 4
 ],
 "263": [
-"Port Scanning",
+"Port scans",
 4
 ],
 "271": [
-"Footprinting Countermeasures",
+"Giving away less in public",
 4
 ],
 "273": [
-"Scanning Countermeasures",
+"Defence against scans",
 4
 ],
 "275": [
-"Enumeration Countermeasures",
+"Giving away fewer names",
 4
 ],
 "277": [
-"What is Vulnerability Scanning?",
+"Vulnerability scans, introduction",
 4
 ],
 "278": [
-"Information Obtained from Vulnerability Scanning",
+"What a scan report tells you",
 4
 ],
 "280": [
-"Vulnerability Scoring Systems and Databases",
+"CVSS, CVE and NVD",
 4
 ],
 "281": [
-"Vulnerability Scoring Systems and Databases",
+"CVSS, CVE and NVD",
 4
 ],
 "282": [
-"Vulnerability Scoring Systems and Databases",
+"CVSS, CVE and NVD",
 4
 ],
 "298": [
-"Gaining Access",
+"Phase 3: getting in",
 4
 ],
 "300": [
-"Gaining Access",
+"Phase 3: getting in",
 4
 ],
 "308": [
-"Gaining Access Countermeasures",
+"Making it hard to get in",
 4
 ],
 "309": [
-"Gaining Access Countermeasures",
+"Making it hard to get in",
 4
 ],
 "316": [
-"Maintaining Access Techniques",
+"Ways to stay in",
 4
 ],
 "326": [
-"Maintaining Access Countermeasures",
+"Finding hidden ways back",
 4
 ],
 "328": [
-"What is Covering Tracks?",
+"Hiding traces, introduction",
 4
 ],
 "333": [
-"Covering Tracks Countermeasures",
+"Protecting the logs",
 4
 ],
 "339": [
-"Password Cracking",
+"Password cracking, introduction",
 5
 ],
 "341": [
-"Microsoft Authentication",
+"How Windows checks a password",
 5
 ],
 "342": [
-"Microsoft Authentication",
+"How Windows checks a password",
 5
 ],
 "343": [
-"Types of Password Attacks",
+"Password attacks, an overview",
 5
 ],
 "344": [
-"Non-Electronic Attacks",
+"Passwords without a computer",
 5
 ],
 "347": [
-"Active Online Attacks",
+"Guessing at the login page",
 5
 ],
 "353": [
-"Active Online Attacks",
+"Guessing at the login page",
 5
 ],
 "355": [
-"Passive Online Attacks",
+"Passwords from network traffic",
 5
 ],
 "356": [
-"Passive Online Attacks",
+"Passwords from network traffic",
 5
 ],
 "357": [
-"Offline Attacks",
+"Working on stolen hashes",
 5
 ],
 "365": [
-"Password Cracking Countermeasures",
+"Protecting passwords",
 5
 ],
 "366": [
-"Password Cracking Countermeasures",
+"Protecting passwords",
 5
 ],
 "367": [
-"Password Cracking Countermeasures",
+"Protecting passwords",
 5
 ],
 "368": [
-"Module Summary",
+"End of the module",
 5
 ],
 "373": [
-"What is Social Engineering?",
+"Social engineering, introduction",
 6
 ],
 "375": [
-"Common Targets of Social Engineering",
+"Who gets the call",
 6
 ],
 "379": [
-"Why is Social Engineering Effective?",
+"Why the tricks work",
 6
 ],
 "381": [
-"Types of Social Engineering",
+"Social engineering, an overview",
 6
 ],
 "384": [
-"Human-based Social Engineering",
+"Tricks face to face or by phone",
 6
 ],
 "385": [
-"Human-based Social Engineering",
+"Tricks face to face or by phone",
 6
 ],
 "394": [
-"Human-based Social Engineering",
+"Tricks face to face or by phone",
 6
 ],
 "396": [
-"Computer-based Social Engineering",
+"Tricks by email and web",
 6
 ],
 "400": [
-"Computer-based Social Engineering: Phishing",
+"Phishing",
 6
 ],
 "403": [
-"Computer-based Social Engineering: Phishing",
+"Phishing",
 6
 ],
 "404": [
-"Computer-based Social Engineering: Phishing",
+"Phishing",
 6
 ],
 "405": [
-"Mobile-based Social Engineering: Publishing Malicious Apps",
+"Fake apps",
 6
 ],
 "414": [
-"Insider Threats and Identity Theft",
+"Insiders and stolen identities",
 6
 ],
 "416": [
-"Insider Threats/Insider Attacks",
+"Insiders",
 6
 ],
 "418": [
-"Types of Insider Threats",
+"Kinds of insider",
 6
 ],
 "422": [
-"Identity Theft",
+"Identity theft, introduction",
 6
 ],
 "423": [
-"Types of Identity Theft",
+"Kinds of identity theft",
 6
 ],
 "425": [
-"Social Engineering Countermeasures",
+"Defence against tricks",
 6
 ],
 "429": [
-"Insider Threats Countermeasures",
+"Limiting insiders",
 6
 ],
 "430": [
-"Insider Threats Countermeasures",
+"Limiting insiders",
 6
 ],
 "431": [
-"Identity Theft Countermeasures",
+"Protecting your identity",
 6
 ],
 "432": [
-"How to Detect Phishing Emails?",
+"Spotting a phishing email",
 6
 ],
 "443": [
-"What is Packet Sniffing?",
+"Sniffing, introduction",
 7
 ],
 "446": [
-"Types of Sniffing",
+"Passive or active sniffing",
 7
 ],
 "447": [
-"Types of Sniffing",
+"Passive or active sniffing",
 7
 ],
 "450": [
-"Protocols Vulnerable to Sniffing",
+"Protocols anyone can read",
 7
 ],
 "453": [
-"MAC Flooding",
+"Filling the switch table",
 7
 ],
 "454": [
-"DHCP Starvation Attack",
+"Using up all addresses",
 7
 ],
 "455": [
-"ARP Spoofing Attack",
+"False ARP answers",
 7
 ],
 "457": [
-"MAC Spoofing/Duplicating",
+"A borrowed MAC address",
 7
 ],
 "458": [
-"DNS Poisoning",
+"False DNS answers",
 7
 ],
 "466": [
-"Sniffing Countermeasures",
+"Defence against sniffing",
 7
 ],
 "467": [
-"Sniffing Countermeasures",
+"Defence against sniffing",
 7
 ],
 "474": [
-"Denial of Service Attack (DoS)",
+"DoS",
 7
 ],
 "475": [
-"Distributed Denial of Service (DDoS) Attack",
+"DDoS",
 7
 ],
 "477": [
-"Difference Between DoS and DDoS",
+"DoS or DDoS?",
 7
 ],
 "480": [
-"HTTP Flood Attack",
+"HTTP floods",
 7
 ],
 "484": [
-"SYN Flood Attack",
+"SYN floods",
 7
 ],
 "490": [
-"DoS/DDoS Attack Countermeasures",
+"Defence against floods",
 7
 ],
 "494": [
-"What is Session Hijacking?",
+"Session theft, introduction",
 7
 ],
 "499": [
-"Types of Session Hijacking",
+"Kinds of session theft",
 7
 ],
 "501": [
-"Spoofing vs. Hijacking",
+"Spoofing or hijacking?",
 7
 ],
 "515": [
-"Session Hijacking Detection Methods",
+"Noticing a stolen session",
 7
 ],
 "516": [
-"Session Hijacking Countermeasures",
+"Protecting sessions",
 7
 ],
 "517": [
-"Session Hijacking Detection Tools",
+"Tools that watch sessions",
 7
 ],
 "518": [
-"Session Hijacking Detection Tools",
+"Tools that watch sessions",
 7
 ],
 "525": [
-"How Web Servers Work?",
+"How a web server answers",
 8
 ],
 "534": [
-"Why are Web Servers Vulnerable to Compromise?",
+"Why servers get hacked",
 8
 ],
 "536": [
-"DNS Server Hijacking",
+"A hijacked DNS server",
 8
 ],
 "537": [
-"Website Defacement",
+"A changed home page",
 8
 ],
 "539": [
-"Web Server Misconfiguration",
+"Wrong server settings",
 8
 ],
 "541": [
-"Web Server Password Cracking",
+"Guessing server passwords",
 8
 ],
 "546": [
-"Web Server Attack Countermeasures",
+"Protecting web servers",
 8
 ],
 "547": [
-"Web Server Attack Countermeasures",
+"Protecting web servers",
 8
 ],
 "553": [
-"How Web Application Works?",
+"What happens behind a web page",
 8
 ],
 "554": [
-"Web Application Architecture",
+"Layers of a web application",
 8
 ],
 "563": [
-"OWASP Top 10 Application Security Risks – 2021",
+"OWASP Top 10, an overview",
 8
 ],
 "564": [
-"A01:2021 – Broken Access Control",
+"OWASP A01",
 8
 ],
 "566": [
-"A02:2021 – Cryptographic Failure",
+"OWASP A02",
 8
 ],
 "569": [
-"A03:2021 – Injection",
+"OWASP A03",
 8
 ],
 "570": [
-"A04:2021 – Insecure Design",
+"OWASP A04",
 8
 ],
 "572": [
-"A05:2021 – Security Misconfiguration",
+"OWASP A05",
 8
 ],
 "576": [
-"A06:2021 – Vulnerable and Outdated Components",
+"OWASP A06",
 8
 ],
 "578": [
-"A07:2021 – Identification and Authentication Failures",
+"OWASP A07",
 8
 ],
 "580": [
-"A08:2021 – Software and Data Integrity Failures",
+"OWASP A08",
 8
 ],
 "581": [
-"A09:2021 – Security Login and Monitoring Failures",
+"OWASP A09",
 8
 ],
 "582": [
-"A10:2021 – Server-Side Request Forgery",
+"OWASP A10",
 8
 ],
 "588": [
-"Web Application Attack Countermeasures",
+"Protecting web applications",
 8
 ],
 "600": [
-"What is SQL Injection?",
+"SQL injection, introduction",
 8
 ],
 "604": [
-"In-Band SQL Injection",
+"SQL injection, answer on the page",
 8
 ],
 "608": [
-"Blind/Inferential SQL Injection",
+"Blind SQL injection",
 8
 ],
 "612": [
-"Out-of-Band SQL Injection",
+"SQL injection, answer elsewhere",
 8
 ],
 "617": [
-"SQL Injection Attack Countermeasures",
+"Stopping SQL injection",
 8
 ],
 "619": [
-"SQL Injection Detection Tools",
+"Tools that find SQL injection",
 8
 ],
 "626": [
-"Wireless Terminology",
+"Wi-Fi words",
 9
 ],
 "633": [
-"Importance of Wireless Security",
+"Why Wi-Fi needs care",
 9
 ],
 "639": [
-"Types of Wireless Encryption Standards",
+"Wi-Fi encryption",
 9
 ],
 "646": [
-"Types of Wireless Encryption Standards",
+"Wi-Fi encryption",
 9
 ],
 "650": [
-"Comparison of WEP, WPA, WPA2, and WPA3",
+"WEP to WPA3 side by side",
 9
 ],
 "652": [
-"Rogue AP Attack",
+"An access point nobody approved",
 9
 ],
 "653": [
-"Honeypot AP Attack",
+"A tempting free network",
 9
 ],
 "655": [
-"Client Mis-association",
+"Joining the wrong network",
 9
 ],
 "656": [
-"Misconfigured AP Attack",
+"A badly set access point",
 9
 ],
 "663": [
-"Jamming Signal Attack",
+"Jamming",
 9
 ],
 "671": [
-"Bluetooth Fundamentals",
+"Bluetooth, introduction",
 9
 ],
 "674": [
-"Common Bluetooth Threats",
+"Bluetooth attacks",
 9
 ],
 "675": [
-"Common Bluetooth Threats",
+"Bluetooth attacks",
 9
 ],
 "678": [
-"Wireless Attack Countermeasures",
+"Safer Wi-Fi",
 9
 ],
 "680": [
-"Bluetooth Attack Countermeasures",
+"Safer Bluetooth",
 9
 ],
 "681": [
-"Wireless Security Tools",
+"Tools for Wi-Fi",
 9
 ],
 "713": [
-"Security Issues Arising from App Stores",
+"Risks of app stores",
 10
 ],
 "716": [
-"SMS Phishing Attack (SMiShing)",
+"Phishing by SMS",
 10
 ],
 "725": [
-"Jailbreaking iOS",
+"Jailbreaking",
 10
 ],
 "731": [
-"Mobile Device Management (MDM)",
+"Managing phones, MDM",
 10
 ],
 "734": [
-"Key BYOD Risks",
+"Private phones at work",
 10
 ],
 "737": [
-"General Guidelines for Mobile Platform Security",
+"Safer phones",
 10
 ],
 "743": [
-"What is IoT?",
+"IoT, introduction",
 10
 ],
 "754": [
-"Security Challenges in IoT",
+"Why IoT is hard to protect",
 10
 ],
 "756": [
-"OWASP Top 10 IoT Threats",
+"OWASP list for IoT",
 10
 ],
 "760": [
-"Types of IoT Attacks: Botnets",
+"IoT botnets",
 10
 ],
 "771": [
-"IoT Attack Countermeasures",
+"Safer IoT",
 10
 ],
 "775": [
-"What is OT?",
+"OT, introduction",
 10
 ],
 "781": [
-"The Purdue Model",
+"The Purdue levels",
 10
 ],
 "787": [
-"Common OT Threats",
+"What threatens a factory",
 10
 ],
 "793": [
-"OT Attack Countermeasures",
+"Safer factories",
 10
 ],
 "801": [
-"What is Cloud Computing?",
+"Cloud, introduction",
 11
 ],
 "803": [
-"Types of Cloud Computing Services",
+"IaaS, PaaS, SaaS and more",
 11
 ],
 "809": [
-"Shared Responsibilities in Cloud",
+"Your part and the provider's part",
 11
 ],
 "813": [
-"Cloud Deployment Models",
+"Public, private, community, hybrid",
 11
 ],
 "816": [
-"Cloud Deployment Models",
+"Public, private, community, hybrid",
 11
 ],
 "825": [
-"What is a Container?",
+"Containers, introduction",
 11
 ],
 "828": [
-"Containers Vs. Virtual Machines",
+"Container or VM?",
 11
 ],
 "838": [
-"Container Security Challenges",
+"Risks of containers",
 11
 ],
 "847": [
-"Cloud Computing Threats",
+"What threatens the cloud",
 11
 ],
 "854": [
-"Cloud Computing Threats",
+"What threatens the cloud",
 11
 ],
 "859": [
-"Cloud Computing Threats",
+"What threatens the cloud",
 11
 ],
 "861": [
-"Cloud Attacks: Side-Channel Attacks",
+"A nosy neighbour VM",
 11
 ],
 "864": [
-"Cloud Attacks: Man-in-the-Cloud (MITC) Attack",
+"A stolen sync token",
 11
 ],
 "866": [
-"Cloud Attacks: Cloud Hopper Attack",
+"In through the IT provider",
 11
 ],
 "869": [
-"Cloud Attacks: Cloud Cryptojacking",
+"Mining on someone else's bill",
 11
 ],
 "870": [
-"Cloud Attacks: Cloudborne Attack",
+"A rented server with a past",
 11
 ],
 "877": [
-"Cloud Attack Countermeasures",
+"Safer cloud",
 11
 ],
 "887": [
-"What is Penetration Testing?",
+"Pen tests, introduction",
 12
 ],
 "890": [
-"Comparing Security Audit, Vulnerability Assessment, and Penetration Testing",
+"Audit, scan or pen test?",
 12
 ],
 "891": [
-"Comparing Security Audit, Vulnerability Assessment, and Penetration Testing",
+"Audit, scan or pen test?",
 12
 ],
 "893": [
-"Approaches to Penetration Testing",
+"Black, gray and white box",
 12
 ],
 "894": [
-"Approaches to Penetration Testing",
+"Black, gray and white box",
 12
 ],
 "896": [
-"Types of Penetration Testing",
+"What gets tested",
 12
 ],
 "897": [
-"Types of Penetration Testing",
+"What gets tested",
 12
 ],
 "898": [
-"Phases of Penetration Testing",
+"Before, during, after",
 12
 ],
 "899": [
-"Phases of Penetration Testing",
+"Before, during, after",
 12
 ],
 "900": [
-"Standard Methodologies in Penetration Testing",
+"Test methods",
 12
 ],
 "901": [
-"Standard Methodologies in Penetration Testing",
+"Test methods",
 12
 ],
 "902": [
-"Standard Methodologies in Penetration Testing",
+"Test methods",
 12
 ],
 "903": [
-"Characteristics of a Good Penetration Test",
+"What makes a test good",
 12
 ],
 "904": [
-"When Should Penetration Testing Be Performed?",
+"When to test",
 12
 ],
 "906": [
-"Ethical Standards of a Penetration Tester",
+"Rules for testers",
 12
 ],
 "911": [
-"Addressing Risks and Avoiding Potential DoS Conditions",
+"Testing without breaking things",
 12
 ]
 }

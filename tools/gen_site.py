@@ -41,7 +41,7 @@ def L_ai(n, name=False): return lbl(f"ai a{n}", f"AI level {n}", AIL[n][1], f"AI
 def L_bloom(n): return lbl(f"bloom b{n}", f"C{n} {BLOOM[n]}", BLOOM_TIP[n], f"C{n} · {BLOOM[n]}")
 def L_wk(n): return lbl("wk", f"Week {n}", WEEKS[n - 1]["topic"])
 def L_ehe(n, link=True):
-    s = lbl("ref", f"EHE {n}", f"{EHE[n][0]}. {EHE[n][2]}% of the EHE exam.", f"EHE module {n}")
+    s = lbl("ref", f"EHE {n}", f"{EHE[n][0]}.", f"EHE module {n}")
     return f"[{s}](exercises/week-{next(w['wk'] for w in WEEKS if n in w['ehe']):02d}.md)" if link else s
 def L_task(m, base=None):
     s = lbl("task alp" if m["name"] == "ALP" else "task", m["name"], f"Week {m['weeks'][1]}, {m['weight']}% of the final grade.", f"{m['name']} · {m['task']}")
@@ -205,9 +205,11 @@ These questions were written for this course from the EHE book. They are not rea
 3. Week 16: take a mock exam. Read the pages behind every wrong answer.
 4. Book the real exam when you reach 80% twice.
 
-## What the exam asks
+## What this mock exam asks
 
-{table(["EHE module", "Questions", "Share", "Chapter"], [[f"{L_ehe(e, False)} {EHE[e][0]}", str(EHE[e][1]), f"{EHE[e][2]}%", f"[Week {wk_of[e]['wk']}]({render.slug(wk_of[e])}.md)"] for e in EHE])}
+We chose these numbers for practice. The real exam may divide its questions differently. EC-Council describes it on its [exam page](https://cert.eccouncil.org/ethical-hacking-essentials.html).
+
+{table(["EHE module", "Questions here", "Chapter"], [[f"{L_ehe(e, False)} {EHE[e][0]}", str(EHE[e][1]), f"[Week {wk_of[e]['wk']}]({render.slug(wk_of[e])}.md)"] for e in EHE])}
 """)
 page("learn/index.md", f"""
 # Learn
@@ -461,11 +463,13 @@ page("ehe.md", f"""
 
 All 12 modules of Ethical Hacking Essentials v2 are used. They are ordered by the outcome they support, not by chapter number.
 
-{table(["EHE module", "Chapter", "Week", "Outcome", "Used in", "Exam share"], [[f"{L_ehe(e)} {EHE[e][0]}", f"[Read](learn/{render.slug(CHAP[wk_of[e]['wk']])}.md)", f"[{wk_of[e]['wk']}](weeks.md#week-{wk_of[e]['wk']})", L_sub(MODULES[wk_of[e]['mod'] - 1]), L_task(MODULES[wk_of[e]['mod'] - 1], "tasks/"), f"{EHE[e][2]}%"] for e in EHE])}
+{table(["EHE module", "Chapter", "Week", "Outcome", "Used in"], [[f"{L_ehe(e)} {EHE[e][0]}", f"[Read](learn/{render.slug(CHAP[wk_of[e]['wk']])}.md)", f"[{wk_of[e]['wk']}](weeks.md#week-{wk_of[e]['wk']})", L_sub(MODULES[wk_of[e]['mod'] - 1]), L_task(MODULES[wk_of[e]['mod'] - 1], "tasks/")] for e in EHE])}
 
 Each chapter is a short version and links to the pages of the [book](book.md). The label of a module opens its exercises.
 
-*Exam share* is the weight of the module in EC-Council exam 112-52 (75 questions). Passing it after week 16 is a goal of this course. It does not count for the course grade. Practise with the [mock exam](learn/exam.md).
+Passing EC-Council exam 112-52 after week 16 is a goal of this course. It does not count for the course grade. Practise with the [mock exam](learn/exam.md).
+
+This site belongs to the course. It is not made or approved by EC-Council, and the book itself is not published here. Ethical Hacking Essentials is a name of EC-Council.
 
 ## Added to EHE
 

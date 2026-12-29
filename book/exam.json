@@ -600,7 +600,7 @@
      "Point-of-sale Trojan",
      "DDoS attack Trojan"
     ],
-    "why": "A remote access Trojan gives the attacker full control of the victim's system from a distance.",
+    "why": "With a remote access Trojan, someone far away uses the machine as if sitting at it.",
     "p": 166
    },
    {
@@ -699,7 +699,7 @@
      "A certificate authority",
      "A backup server"
     ],
-    "why": "The attacker sends commands to all bots through the command and control (C&C) center.",
+    "why": "One server gives every bot its orders: the command and control (C&C) center.",
     "p": 211
    },
    {
@@ -808,7 +808,7 @@
      "Vulnerability scanning",
      "Service enumeration"
     ],
-    "why": "Passive reconnaissance gathers information without direct interaction with the target.",
+    "why": "Passive reconnaissance only reads what is already public. The target receives nothing from you.",
     "p": 236
    },
    {
@@ -1126,11 +1126,11 @@
      "In the NTLM challenge",
      "In the ARP cache"
     ],
-    "why": "The Security Accounts Manager (SAM) database holds user accounts and passwords in hashed form. Tickets and challenges are used during login.",
+    "why": "Windows keeps local accounts and their password hashes in the Security Accounts Manager (SAM). Tickets and challenges are used during login.",
     "p": 341
    },
    {
-    "q": "Kerberos relies on a trusted third party, the Key Distribution Center (KDC). Which two parts does it have?",
+    "q": "In Kerberos, client and server both trust the Key Distribution Center (KDC). Which two parts does it have?",
     "o": [
      "Authentication server and ticket-granting server",
      "Domain name server and dynamic address server",
@@ -1148,7 +1148,7 @@
      "Brute-force attack",
      "Rule-based attack"
     ],
-    "why": "In a replay attack, captured packets or tokens are placed back on the network. Nothing has to be guessed.",
+    "why": "In a replay attack, the attacker sends a recorded login message again. Nothing has to be guessed.",
     "p": 356
    },
    {
@@ -1652,7 +1652,7 @@
      "Physical level",
      "Data link level"
     ],
-    "why": "Stealing or guessing a web session token is application-level hijacking. Network-level hijacking intercepts TCP or UDP packets.",
+    "why": "Taking over a web session token happens in the application. Network-level hijacking works one level lower, on the TCP or UDP packets.",
     "p": 504
    },
    {
@@ -1783,7 +1783,7 @@
      "Brute-force attack",
      "Simple guessing"
     ],
-    "why": "A hybrid attack combines a dictionary attack and a brute-force attack. A pure dictionary attack uses only the prepared list.",
+    "why": "A hybrid attack takes dictionary words and tries digits and symbols around them. A pure dictionary attack stays with the list.",
     "p": 543
    },
    {
@@ -2033,7 +2033,7 @@
    },
    {
     "t": "BluePrinting",
-    "m": "Finding out the make and model of a Bluetooth device before an attack.",
+    "m": "Learning which brand and type a Bluetooth device is, before an attack.",
     "p": 675
    }
   ],
@@ -2614,7 +2614,7 @@
      "Private cloud",
      "Public cloud"
     ],
-    "why": "A hybrid cloud combines two or more cloud types. A community cloud is shared by several similar organisations.",
+    "why": "Hybrid means that different cloud types are joined. A community cloud is shared by several similar organisations.",
     "p": 816
    },
    {

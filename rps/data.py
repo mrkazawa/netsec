@@ -45,20 +45,20 @@ CPL_ORDER = [2, 3, 6]
 IND_ORDER = ["2.1", "3.1", "3.2", "3.3", "6.1", "6.2", "6.3"]
 BLOOM = {2: "Understand", 3: "Apply", 4: "Analyse"}
 
-# EC-Council Ethical Hacking Essentials v2: module name, questions and % in exam 112-52.
+# EC-Council Ethical Hacking Essentials v2: module name, and how many questions our own mock exam takes from it.
 EHE = {
-    1: ("Information Security Fundamentals", 7, 10),
-    2: ("Ethical Hacking Fundamentals", 5, 6),
-    3: ("Malware Threats and Countermeasures", 7, 10),
-    4: ("Ethical Hacking Phases", 8, 11),
-    5: ("Password Cracking Techniques and Countermeasures", 3, 4),
-    6: ("Social Engineering Techniques and Countermeasures", 5, 6),
-    7: ("Network Level Attacks and Countermeasures", 8, 11),
-    8: ("Web Application Attacks and Countermeasures", 9, 12),
-    9: ("Wireless Attacks and Countermeasures", 5, 6),
-    10: ("Mobile, IoT, and OT Attacks and Countermeasures", 9, 12),
-    11: ("Cloud Computing Threats and Countermeasures", 6, 8),
-    12: ("Penetration Testing Fundamentals", 3, 4),
+    1: ("Information Security Fundamentals", 7),
+    2: ("Ethical Hacking Fundamentals", 6),
+    3: ("Malware Threats and Countermeasures", 6),
+    4: ("Ethical Hacking Phases", 7),
+    5: ("Password Cracking Techniques and Countermeasures", 5),
+    6: ("Social Engineering Techniques and Countermeasures", 6),
+    7: ("Network Level Attacks and Countermeasures", 7),
+    8: ("Web Application Attacks and Countermeasures", 7),
+    9: ("Wireless Attacks and Countermeasures", 6),
+    10: ("Mobile, IoT, and OT Attacks and Countermeasures", 7),
+    11: ("Cloud Computing Threats and Countermeasures", 6),
+    12: ("Penetration Testing Fundamentals", 5),
 }
 
 AI_GUIDE = ("UC/GUI/REC/18, Guideline for the Use of Generative Artificial Intelligence, "

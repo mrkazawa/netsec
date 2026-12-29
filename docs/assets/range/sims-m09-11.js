@@ -98,7 +98,7 @@
   const AIR = [
     { ssid: "KopiNusa-Corp", bssid: "A0:11:22:33:44:01", ch: 6, enc: "WPA2-Ent", pwr: -52, kind: "legit", why: "The real corporate AP: enterprise auth, known BSSID, normal signal." },
     { ssid: "KopiNusa-Corp", bssid: "66:55:44:33:22:11", ch: 11, enc: "OPEN", pwr: -40, kind: "evil", why: "Evil twin: same SSID as the corp AP but a different BSSID, open (no auth) and an unusually strong signal to lure clients." },
-    { ssid: "Airport_Free_WiFi", bssid: "12:34:56:78:9A:BC", ch: 1, enc: "OPEN", pwr: -44, kind: "rogue", why: "Rogue/honeypot AP: an inviting open name with a strong beacon, not run by the airport, classic 'Starbucks_WiFi_Free' trick." },
+    { ssid: "Airport_Free_WiFi", bssid: "12:34:56:78:9A:BC", ch: 1, enc: "OPEN", pwr: -44, kind: "rogue", why: "Rogue/honeypot AP: an inviting open name with a strong beacon, not run by the airport, the classic 'free Wi-Fi' trick." },
     { ssid: "Garuda-Lounge", bssid: "08:00:27:AA:BB:CC", ch: 36, enc: "WPA2-PSK", pwr: -67, kind: "legit", why: "A normal lounge network: WPA2-PSK, single BSSID, ordinary signal." },
     { ssid: "Free Public WiFi", bssid: "02:1A:2B:3C:4D:5E", ch: 6, enc: "OPEN", pwr: -58, kind: "rogue", why: "Ad-hoc 'Free Public WiFi' beacon, a well-known trap SSID, not a real hotspot." },
     { ssid: "iPhone de Maria", bssid: "9C:FC:01:22:33:44", ch: 11, enc: "WPA3", pwr: -70, kind: "legit", why: "Someone's personal hotspot: WPA3, weak signal, unique name, not a threat to you." },

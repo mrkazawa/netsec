@@ -196,7 +196,7 @@
      "Distribution attacks",
      "Active attacks"
     ],
-    "why": "Close-in attacks rely on physical proximity to the target.",
+    "why": "In a close-in attack the attacker has to be near the target.",
     "p": 43
    },
    {
@@ -244,7 +244,7 @@
     "p": 58
    },
    {
-    "q": "Which algorithm lets two parties exchange a key over an insecure channel but does not authenticate them?",
+    "q": "Which algorithm lets two strangers agree on a secret key in public, without proving who they are?",
     "o": [
      "Diffie-Hellman",
      "RSA",
@@ -335,7 +335,7 @@
   "terms": [
    {
     "t": "InfoSec",
-    "m": "Protecting information and the systems that store or send it from unauthorized access, disclosure, alteration or destruction.",
+    "m": "Keeping information, and the systems that hold it, safe from people who should not read, change, block or destroy it.",
     "p": 16
    },
    {
@@ -390,7 +390,7 @@
    },
    {
     "t": "Pod slurping",
-    "m": "An insider using a USB device to rapidly copy data off a system.",
+    "m": "Copying company data to a USB stick or music player from the inside.",
     "p": 43
    },
    {
@@ -451,7 +451,7 @@
      "Gray hats",
      "Suicide hackers"
     ],
-    "why": "White hats work under legal agreements and with the consent of the owners.",
+    "why": "White hats have written permission from the owner of the system.",
     "p": 96
    },
    {
@@ -466,7 +466,7 @@
     "p": 96
    },
    {
-    "q": "Which hackers aim to disrupt critical infrastructure for a cause and are not worried about punishment?",
+    "q": "Which hackers attack vital services for a cause and accept going to prison for it?",
     "o": [
      "Suicide hackers",
      "Cyber terrorists",
@@ -735,7 +735,7 @@
    },
    {
     "t": "Enumeration",
-    "m": "Extracting valid usernames, machine names and similar details from a target.",
+    "m": "Asking the services of a target for details such as account names and shared folders.",
     "p": 111
    },
    {
@@ -773,7 +773,7 @@
  "3": {
   "questions": [
    {
-    "q": "Which malware component is a carrier that already contains the malware and does not need to fetch it?",
+    "q": "Which malware component has the malware packed inside, so it downloads nothing?",
     "o": [
      "Dropper",
      "Downloader",
@@ -806,14 +806,14 @@
     "p": 155
    },
    {
-    "q": "Which component inserts malicious code into the memory of legitimate processes?",
+    "q": "Which component hides harmful code inside a program that is already running?",
     "o": [
      "Injector",
      "Packer",
      "Downloader",
      "Obfuscator"
     ],
-    "why": "For example, injecting a malicious DLL into a browser.",
+    "why": "For example, a harmful DLL loaded into the browser.",
     "p": 155
    },
    {
@@ -1138,12 +1138,12 @@
    },
    {
     "t": "Injector",
-    "m": "Inserts malicious code into the memory of a legitimate process.",
+    "m": "Hides harmful code inside a normal program that is running.",
     "p": 155
    },
    {
     "t": "Packer (UPX)",
-    "m": "Compresses or encrypts an executable. UPX = Ultimate Packer for Executables.",
+    "m": "Packs or encrypts a program file so scanners recognise it less easily. UPX is a well-known packer.",
     "p": 155
    },
    {
@@ -1173,7 +1173,7 @@
    },
    {
     "t": "Worm",
-    "m": "Standalone malware that spreads across networks by itself: exploit, replicate, execute payload, propagate.",
+    "m": "Malware that needs no host file and no click: it finds the next machine and copies itself there.",
     "p": 195
    },
    {
@@ -1183,7 +1183,7 @@
    },
    {
     "t": "Spyware",
-    "m": "Secretly records user activity and sends it to the attacker.",
+    "m": "Watches what the user does and quietly reports it to someone else.",
     "p": 205
    },
    {
@@ -1260,7 +1260,7 @@
     "p": 241
    },
    {
-    "q": "Which flag tells the receiver to hand data to the application without waiting for the buffer to fill?",
+    "q": "Which flag asks the receiver to pass the data to the application at once?",
     "o": [
      "PSH",
      "URG",
@@ -1550,7 +1550,7 @@
    },
    {
     "t": "Vulnerability scanning",
-    "m": "Checking whether a system is exploitable by identifying and classifying its weaknesses.",
+    "m": "Looking for known weaknesses in a system and sorting them by severity.",
     "p": 277
    },
    {
@@ -1575,7 +1575,7 @@
    },
    {
     "t": "Metasploit",
-    "m": "A penetration-testing framework with many exploits, used in the book to brute force RDP.",
+    "m": "A framework with many ready-made exploits, used by penetration testers.",
     "p": 307
    },
    {
@@ -1742,7 +1742,7 @@
     "p": 360
    },
    {
-    "q": "Which tool is billed as the fastest password recovery tool, with 300+ hash algorithms and GPU acceleration?",
+    "q": "Which password recovery tool uses the graphics card and supports more than 300 hash types?",
     "o": [
      "HashCat",
      "John the Ripper",
@@ -1764,7 +1764,7 @@
     "p": 355
    },
    {
-    "q": "An attacker pretends to be a janitor after hours to search the trash for password notes. Which attack?",
+    "q": "Someone walks past a closed restaurant at night and takes the paper bin, hoping for notes with passwords. Which attack?",
     "o": [
      "Dumpster diving",
      "Shoulder surfing",
@@ -1837,7 +1837,7 @@
  "6": {
   "questions": [
    {
-    "q": "Which organization's definition does the book use: 'the psychological manipulation of people into performing actions or divulging confidential information'?",
+    "q": "Which organization's definition of social engineering does the book quote?",
     "o": [
      "OWASP",
      "NIST",
@@ -1855,7 +1855,7 @@
      "Consensus",
      "Commitment"
     ],
-    "why": "Posing as a legitimate end user needing a small favor exploits reciprocation.",
+    "why": "A caller who asks for one small favour counts on people wanting to help back.",
     "p": 385
    },
    {
@@ -1881,7 +1881,7 @@
     "p": 391
    },
    {
-    "q": "A fabricated, detailed scenario ('Mark from IT Services needs your credentials for a routine upgrade') is called...",
+    "q": "A made-up story with convincing details ('Andi from head office needs your login for the stock report') is called...",
     "o": [
      "Pretexting",
      "Baiting",
@@ -1947,7 +1947,7 @@
     "p": 399
    },
    {
-    "q": "Phishing aimed at CEOs, CFOs, politicians and celebrities is called...",
+    "q": "Phishing aimed at the director of a company is called...",
     "o": [
      "Whaling",
      "Spear phishing",
@@ -1971,7 +1971,7 @@
    {
     "q": "Which two methods does the book describe for pharming?",
     "o": [
-     "DNS cache poisoning and host file modification",
+     "Fake DNS answers and a changed hosts file",
      "ARP spoofing and MAC flooding",
      "SQL injection and XSS",
      "Port scanning and banner grabbing"
@@ -1998,7 +1998,7 @@
      "Accidental insider",
      "Compromised insider"
     ],
-    "why": "A professional insider sells to competitors or the black market.",
+    "why": "A professional insider joins a company in order to sell its data.",
     "p": 419
    },
    {
@@ -2042,14 +2042,14 @@
      "PhishTank",
      "Evilginx"
     ],
-    "why": "Methods include Entice to Click, Credential Harvesting, Send Attachment, Training, Vishing, Smishing.",
+    "why": "It sends harmless practice phishing to your own staff and shows who clicked.",
     "p": 437
    }
   ],
   "terms": [
    {
     "t": "Impersonation",
-    "m": "Pretending to be a legitimate or authorized person such as a courier, technician, client or colleague.",
+    "m": "Playing the role of someone you would let in, such as a courier or a technician.",
     "p": 384
    },
    {
@@ -2064,7 +2064,7 @@
    },
    {
     "t": "Tailgating",
-    "m": "Following an authorized person through a secure entrance without their consent.",
+    "m": "Slipping in behind someone who has a key, without that person knowing.",
     "p": 392
    },
    {
@@ -2148,7 +2148,7 @@
      "Kismet",
      "XArp"
     ],
-    "why": "macof floods the switch with random MAC and IP addresses.",
+    "why": "macof fills the switch's address table with invented senders.",
     "p": 460
    },
    {
@@ -2258,7 +2258,7 @@
      "10,000 packets per second",
      "500 packets per second"
     ],
-    "why": "Beyond the threshold the router rejects further ICMP echo requests from the same security zone.",
+    "why": "Above a set limit the router simply stops answering pings.",
     "p": 483
    },
    {
@@ -2644,7 +2644,7 @@
    },
    {
     "t": "SSRF",
-    "m": "Server-Side Request Forgery: tricking the server into making unintended requests, e.g. to localhost/admin. XSPA scans ports this way.",
+    "m": "Server-Side Request Forgery: the server opens an address the attacker chose, e.g. localhost/admin. Used to scan ports, it is called XSPA.",
     "p": 583
    },
    {
@@ -2674,7 +2674,7 @@
      "OFDM",
      "MIMO"
     ],
-    "why": "FHSS (also called FH-CDMA) hops frequencies; DSSS multiplies data with a pseudo-random noise code.",
+    "why": "DSSS covers a wide band all the time; FHSS (or FH-CDMA) keeps jumping between narrow channels.",
     "p": 628
    },
    {
@@ -2975,7 +2975,7 @@
     "p": 668
    },
    {
-    "q": "Which Aircrack-ng tool captures raw 802.11 frames and gathers WEP IVs?",
+    "q": "Which Aircrack-ng tool records the Wi-Fi frames in the air?",
     "o": [
      "Airodump-ng",
      "Airmon-ng",
@@ -3008,7 +3008,7 @@
     "p": 675
    },
    {
-    "q": "Which Bluetooth attack footprints the make and model of a device?",
+    "q": "Which Bluetooth attack only finds out which brand and type a device is?",
     "o": [
      "BluePrinting",
      "BlueSniff",
@@ -3044,7 +3044,7 @@
   "terms": [
    {
     "t": "DSSS / FHSS",
-    "m": "Spread-spectrum techniques: DSSS multiplies data with a pseudo-random noise code; FHSS hops between channels in a pseudorandom sequence.",
+    "m": "Two ways to spread a radio signal: DSSS covers a wide band all the time, FHSS jumps between channels in an agreed order.",
     "p": 628
    },
    {
@@ -3173,7 +3173,7 @@
      "Dynamic runtime injection",
      "SSLStrip"
     ],
-    "why": "Clickjacking is also known as a user interface redress attack.",
+    "why": "Another name for clickjacking is UI redressing.",
     "p": 698
    },
    {
@@ -3316,7 +3316,7 @@
      "Bluetooth pairing plus MITM",
      "SQLi plus XSS"
     ],
-    "why": "Jamming stops the car from receiving the code while the sniffer records it.",
+    "why": "The car never hears the code, so it stays valid, and the attacker now has a copy.",
     "p": 764
    },
    {
@@ -3382,7 +3382,7 @@
      "NIST CSF",
      "ISO 9001"
     ],
-    "why": "It is also known as the Industrial Automation and Control System reference model.",
+    "why": "Its levels run from the machines at 0 up to the office network at 4 and 5.",
     "p": 780
    },
    {
@@ -3463,7 +3463,7 @@
    },
    {
     "t": "IoT / IoE",
-    "m": "Internet of Things (or Everything): web-enabled devices that sense, collect and transmit data.",
+    "m": "Internet of Things: ordinary objects with a sensor and a network connection.",
     "p": 743
    },
    {
@@ -3573,14 +3573,14 @@
     "p": 806
    },
    {
-    "q": "Which model 'inherits features of both IaaS and PaaS'?",
+    "q": "Which service model runs your containers for you and sits between IaaS and PaaS?",
     "o": [
      "CaaS",
      "SaaS",
      "FaaS",
      "SECaaS"
     ],
-    "why": "Container-as-a-Service: containers and clusters as a service.",
+    "why": "Container-as-a-Service: you bring the container, the provider runs the cluster.",
     "p": 807
    },
    {
@@ -3597,12 +3597,12 @@
    {
     "q": "In the book's shared responsibility description, what does the provider take on?",
     "o": [
-     "Physical hardware and the cloud platform",
+     "The building, the servers and the platform on them",
      "Customer passwords",
      "User access permissions",
      "Customer encryption choices"
     ],
-    "why": "Even so, you must set strong passwords, manage permissions and enable encryption.",
+    "why": "Passwords, permissions and encryption stay your job.",
     "p": 809
    },
    {
@@ -3619,12 +3619,12 @@
    {
     "q": "A disadvantage specific to community cloud is...",
     "o": [
-     "Lack of a legal entity in case of liability",
+     "Nobody is clearly liable when something goes wrong",
      "High cost and on-site maintenance",
      "Total dependency on the internet",
      "Vendor lock-in through proprietary APIs"
     ],
-    "why": "A shared community cloud has no single legal entity to answer for liability.",
+    "why": "The members share it, so there is no single owner to hold responsible.",
     "p": 815
    },
    {
@@ -3650,7 +3650,7 @@
     "p": 819
    },
    {
-    "q": "Which storage type stores data as objects with metadata and unique IDs?",
+    "q": "Which storage type gives every file its own ID and description?",
     "o": [
      "Object storage",
      "Block storage",
@@ -3663,7 +3663,7 @@
    {
     "q": "Which container property differs from VMs?",
     "o": [
-     "Containers share a single host operating system",
+     "Containers share the kernel of the host",
      "Each container has its own hypervisor",
      "Containers boot in minutes",
      "Containers use hardware-level isolation"
@@ -3804,7 +3804,7 @@
     "p": 858
    },
    {
-    "q": "Which attack needs a malicious VM on the same physical host as the victim?",
+    "q": "Which attack works only from a neighbour VM on the victim's server?",
     "o": [
      "Side-channel attack",
      "Wrapping attack",
@@ -3866,7 +3866,7 @@
    },
    {
     "t": "Hybrid cloud",
-    "m": "Two or more cloud types (private, public, community) working together as separate entities.",
+    "m": "A private, public or community cloud linked with another type, while each stays its own cloud.",
     "p": 816
    },
    {
@@ -3915,14 +3915,14 @@
     "p": 891
    },
    {
-    "q": "Pen testing is especially beneficial for organizations with...",
+    "q": "Who learns most from a pen test? A company with...",
     "o": [
-     "A mature security posture",
+     "Its basic protection in order",
      "No security controls",
      "Only cloud workloads",
      "No IT staff"
     ],
-    "why": "Mature organizations get the most from attack simulation.",
+    "why": "If the doors are still open, a simple checklist finds more for less money.",
     "p": 891
    },
    {
@@ -4155,7 +4155,7 @@
    },
    {
     "t": "Remediation validation",
-    "m": "A follow-up test to confirm fixes work; the last stage of the post-attack phase.",
+    "m": "Testing again after the repairs, to see that they really work.",
     "p": 900
    },
    {

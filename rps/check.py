@@ -97,9 +97,9 @@ def run():
     from render import EXAM, MOD_START
     ends = dict(zip(range(1, 13), [MOD_START[m] for m in range(2, 13)] + [914]))
     Q = [(m, q) for m in EXAM for q in EXAM[m]["questions"]]
-    t("The mock exam follows the EC-Council blueprint: 75 questions in 12 modules", sum(v[1] for v in EHE.values()) == 75 and set(EXAM) == set(EHE))
+    t("The mock exam has 75 questions, from all 12 modules", sum(v[1] for v in EHE.values()) == 75 and set(EXAM) == set(EHE))
     few = {m: len(EXAM[m]["questions"]) for m in EHE if len(EXAM[m]["questions"]) < max(10, 2 * EHE[m][1])}
-    t("Every module has at least 10 questions, and twice as many as the exam asks", not few, str(few))
+    t("Every module has at least 10 questions, and twice as many as the mock exam asks", not few, str(few))
     bad = [q["q"][:50] for m, q in Q if len(set(q["o"])) != 4 or not q["why"] or not MOD_START[m] <= q["p"] < ends[m]]
     t("Every question has four different options, a reason and a page inside its module", not bad, str(bad))
     t("No question appears twice", len({q["q"] for _, q in Q}) == len(Q))
